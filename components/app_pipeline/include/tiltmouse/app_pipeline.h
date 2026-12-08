@@ -90,6 +90,9 @@ typedef struct {
     bool boot_down;
     bool inhibit_motion_once;
     bool safety_release_latched;
+    /* A touch fault must replace retained button state before service can
+     * complete old work and publish a previously blocked press. */
+    bool touch_release_pending;
     bool switch_pending;
     bool switch_rearm;
     bool initialized;
@@ -144,12 +147,16 @@ void tm_app_touch_error(tm_app_pipeline_t *app);
 void tm_app_boot_sample(tm_app_pipeline_t *app, bool pressed, uint64_t now_us);
 
 /* At most one terminal logical report per due slot; false after a latched
- * safety release (service retained release obligations separately). */
+ * safety release. make_report creates the logical candidate only; owners use
+ * dispatch to publish it and transfer safety obligations to the transport. */
 bool tm_app_make_report(tm_app_pipeline_t *app, uint64_t now_us,
                         tm_mouse_report_t *report);
 bool tm_app_dispatch(tm_app_pipeline_t *app, uint64_t now_us,
                      tm_mouse_publish_result_t *result);
 void tm_app_service(tm_app_pipeline_t *app);
+/* Target/replay owners use the current post-acquisition clock to guard
+ * retained button repair. Normal reports still use their scheduled slots. */
+void tm_app_service_at(tm_app_pipeline_t *app, uint64_t now_us);
 
 /* Runtime handoff is opt-in. The already initialized old transport first
  * quiesces behind an all-up barrier. New output is installed only after that

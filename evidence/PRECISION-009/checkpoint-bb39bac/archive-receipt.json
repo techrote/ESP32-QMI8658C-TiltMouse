@@ -1,0 +1,23 @@
+{
+  "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+  "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0",
+  "run_id": 48127676505,
+  "artifact_id": 16196858665,
+  "archive_sha256": "35aa9156e09a2d619e0448125c47edb71f7bb79cd16964d64e9aa04c9052e6be",
+  "archive_bytes": 55393283,
+  "extracted": {
+    "precision-fixtures/manifest.json": "e67a548758bc8f15483a76563ca36cf1d9681761749f83665d7c4aee508638f3",
+    "precision-comparison/comparison.json": "25f57ecec68225690bf1782ec6d7d29ca8dba8728d8a6683dfd3a829da87a5d7",
+    "precision-comparison/comparison.csv": "cfb5c914c92b2fa8508b6af7d6b36fb66f24b1bdc1c2e4793077292fb2b7b970",
+    "precision-touch-adaptive/comparison.json": "95389d1120ce2c99b3b4122b2077956a355486381eab64ba31b75aae8a8864cb",
+    "precision-touch-adaptive/comparison.csv": "ad3ff51601997dbdd88ec717e893147432db236eb8a775f39981890b93cb59cc",
+    "target-acquisition/summary.json": "b7deabfc4b0733409f4e41c232987a97963126ef763616fd7c118d97f3aa88f6",
+    "target-acquisition/trials.csv": "562f6d7a2e6e7243041adcbe46a48d394ac53142e1b2855ff8ad231fa6abed4c",
+    "receiver-interoperability/receiver-interop.json": "f87f77417cb1a94e489965edd94446d4352d4934c23abfe51cbf5e77911d1903",
+    "receiver-interoperability/receiver-interop.csv": "93df6cc7d3fe4c57a3f1a4f925bc230770d5c5c0975368c1b315f25ea2aaff79",
+    "host/touch-comparison/touch-comparison.json": "a5ed8b0d687cce6ff05638f68ae8eca0f6cf94bc1684d7ebd7d4528bc2a10fbd",
+    "host/touch-comparison/touch-metrics.csv": "2a98bf56ce0a246a3a1dc96e72e330ba3d2792c857e22ae4687b54bb5725ca1f",
+    "host/Testing/Temporary/LastTest.log": "270e5f6db4c2fa09d2d54cf7f48aabbb7baba65d16b26a85783cd1a6cf5803b3"
+  },
+  "evidence": "Hosted deterministic synthetic replay and host tests, not physical or RF acceptance."
+}

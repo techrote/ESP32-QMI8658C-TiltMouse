@@ -141,11 +141,20 @@ jobs:
           cmake --build build/replay --parallel 3
           cmake -S tools/replay -B build/replay-frozen -G Ninja -DTM_REFERENCE_ONLY=ON -DTM_SOURCE_ROOT="$PWD/build/frozen-reference"
           cmake --build build/replay-frozen --parallel 3
+          git rev-parse HEAD > build/replay-source.txt
+          git rev-parse 'HEAD^{tree}' >> build/replay-source.txt
+          sha256sum build/replay/tm_replay build/replay-frozen/tm_replay > build/replay-sha256.txt
+          uname -a > build/replay-platform.txt
+          cc --version >> build/replay-platform.txt
           python3 tools/precision_replay.py generate --out build/precision-fixtures
           python3 tools/precision_replay.py run --runner build/replay/tm_replay --fixtures build/precision-fixtures --out build/precision-comparison --profiles reference precision rapid steady adaptive --touch reference --baseline-runner build/replay-frozen/tm_replay --plots
           python3 tools/precision_replay.py run --runner build/replay/tm_replay --fixtures build/precision-fixtures --out build/precision-touch-adaptive --profiles reference precision rapid steady adaptive --touch adaptive
           python3 tools/target_acquisition.py --runner build/replay/tm_replay --output-dir build/target-acquisition --plots
+          python3 tools/target_acquisition_identified.py --runner build/replay/tm_replay --output-dir build/target-acquisition-identified --plots
           python3 tools/run_receiver_interop.py --receiver build/receiver --output build/receiver-interoperability
+          mkdir -p build/capture-roundtrip
+          build/host/app_main_capture --dump-capture build/capture-roundtrip/synthetic-app-main.bin
+          python3 tools/decode_capture.py build/capture-roundtrip/synthetic-app-main.bin --output build/capture-roundtrip/input.csv --metadata build/capture-roundtrip/metadata.json --observations build/capture-roundtrip/observed-reports.csv
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -156,6 +165,15 @@ jobs:
             build/precision-comparison/
             build/precision-touch-adaptive/
             build/target-acquisition/
+            build/target-acquisition-identified/
+            build/capture-roundtrip/
+            build/replay/tm_replay
+            build/replay/CMakeCache.txt
+            build/replay-frozen/tm_replay
+            build/replay-frozen/CMakeCache.txt
+            build/replay-source.txt
+            build/replay-sha256.txt
+            build/replay-platform.txt
             build/receiver-interoperability/
             build/host/Testing/Temporary/LastTest.log
             build/host/touch-comparison/

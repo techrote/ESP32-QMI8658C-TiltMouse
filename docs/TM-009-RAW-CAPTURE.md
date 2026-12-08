@@ -87,7 +87,11 @@ was extended before any physical capture or release; it is not accepted by
 this decoder. Subsequent incompatible formats must receive a new version.
 
 Profile numbers must be interpreted with the exact build's profile registry
-and configuration manifest. Confidence group order differs from the owner
+and configuration manifest. TMR1 does not embed custom speed/deadzone/exponent
+values. When custom tuning is enabled, provide all three settings from that
+build's sdkconfig to the replay runner using its
+[explicit tuning options](PRECISION-009-REPLAY.md#replaying-custom-tuning).
+Confidence group order differs from the owner
 button placement: GPIO5..7 is canonical left; GPIO1..3 is canonical right.
 The canonical button byte has already had that placement applied exactly once.
 Publication reasons preserve the existing `tm_mouse_publish_reason_t` values:
@@ -207,6 +211,32 @@ remaining iterations respecting pending-frame abandonment. These numbers are
 deterministic host results for the reference profile and synthetic fixtures;
 they establish application behavior under the callback contract, not target
 CPU cost, real CDC throughput or USB host receipt.
+
+`capture_replay_roundtrip` asks that actual-main fixture to save its complete
+frames to a regular temporary file, decodes them through the command-line
+decoder in strict mode, and supplies the resulting shared CSV to `tm_replay`
+with reference motion and touch. All 850 generation flags, neutral flags,
+physical-group confidence values and logical report deltas/buttons agree;
+396 reports are generated. A replay row without generation retains its last
+logical button state in its `buttons` column, while capture explicitly writes
+zero for an absent report; the test compares the actual generated button
+reports using that documented distinction. The eight publication-busy events
+remain observations rather than simulated host-delivery results.
+
+The same path is also qualified for a precision build with 50% speed, a 1.25°
+deadzone and exponent 2.3. `capture_replay_roundtrip_tuned` supplies those exact
+overrides to the shared C runner and requires matching reports, neutral and
+touch confidence. Its negative control replays the same input with the untuned
+precision preset and requires different pointer motion, so silently ignoring
+both implementations' overrides cannot produce a false pass.
+
+This roundtrip covers the fixture's single no-data and source-error events,
+not every target driver retry/reinitialization lifecycle. In particular, a
+long no-data interval can reset the target's gyro-bias runtime internally;
+replay resets its bias when the next acquisition reveals the stale gap.
+Intermediate readiness and retry counters are not asserted identical. Saved
+traces that start after initialization, contain gaps or omit lifecycle history
+must not be presented as complete reconstruction of the running device.
 
 When operator-present testing is authorized again, save the CDC stream as raw
 bytes rather than a terminal's reformatted text. Decode and inspect the JSON

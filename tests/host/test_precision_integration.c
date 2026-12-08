@@ -290,11 +290,157 @@ static void rejected_configuration_does_not_replace_live_state(void)
     }
 }
 
+static void shared_tuning_preserves_units_bounds_and_other_contracts(void)
+{
+    const tm_app_tuning_t selected = {
+        .set_speed = true, .set_deadzone = true, .set_exponent = true,
+        .speed_percent = 50U, .deadzone_mdeg = 1250U, .exponent_milli = 2300U,
+    };
+    const tm_app_tuning_t limits[] = {
+        {.set_speed = true, .set_deadzone = true, .set_exponent = true,
+         .speed_percent = 25U, .deadzone_mdeg = 0U, .exponent_milli = 1000U},
+        {.set_speed = true, .set_deadzone = true, .set_exponent = true,
+         .speed_percent = 200U, .deadzone_mdeg = 10000U, .exponent_milli = 4000U},
+    };
+    const tm_app_tuning_t invalid[] = {
+        {.set_speed = true, .speed_percent = 24U},
+        {.set_speed = true, .speed_percent = 201U},
+        {.set_speed = true, .speed_percent = UINT32_MAX},
+        {.set_deadzone = true, .deadzone_mdeg = 10001U},
+        {.set_deadzone = true, .deadzone_mdeg = UINT32_MAX},
+        {.set_exponent = true, .exponent_milli = 999U},
+        {.set_exponent = true, .exponent_milli = 4001U},
+        {.set_exponent = true, .exponent_milli = UINT32_MAX},
+    };
+    for (int profile = 0; profile < TILTMOUSE_MOTION_PROFILE_COUNT; ++profile) {
+        tm_app_config_t baseline;
+        assert(tm_app_profile_config((tiltmouse_motion_profile_t)profile, true, &baseline));
+        tm_app_config_t candidate = baseline;
+        assert(tm_app_apply_tuning(&candidate, &selected));
+        assert(candidate.motion.x.gain_counts_per_s == baseline.motion.x.gain_counts_per_s * 0.5f);
+        assert(candidate.motion.y.gain_counts_per_s == baseline.motion.y.gain_counts_per_s * 0.5f);
+        assert(candidate.motion.x.linear_gain_counts_per_s_per_deg == baseline.motion.x.linear_gain_counts_per_s_per_deg * 0.5f);
+        assert(candidate.motion.y.linear_gain_counts_per_s_per_deg == baseline.motion.y.linear_gain_counts_per_s_per_deg * 0.5f);
+        assert(candidate.motion.x.max_velocity_counts_per_s == baseline.motion.x.max_velocity_counts_per_s * 0.5f);
+        assert(candidate.motion.y.max_velocity_counts_per_s == baseline.motion.y.max_velocity_counts_per_s * 0.5f);
+        assert(candidate.motion.x.deadzone_deg == 1250.0f / 1000.0f);
+        assert(candidate.motion.y.deadzone_deg == candidate.motion.x.deadzone_deg);
+        assert(candidate.motion.x.response_exponent == 2300.0f / 1000.0f);
+        assert(candidate.motion.y.response_exponent == candidate.motion.x.response_exponent);
+        assert(candidate.motion.x.invert == baseline.motion.x.invert);
+        assert(candidate.motion.y.invert == baseline.motion.y.invert);
+        assert(candidate.swap_touch_buttons && candidate.touch.conditioning == TILTMOUSE_TOUCH_CONDITIONING_ADAPTIVE);
+        assert(candidate.orientation.estimator == baseline.orientation.estimator);
+        assert(candidate.confidence_neutral == baseline.confidence_neutral);
+        assert(candidate.robust_gyro_bias == baseline.robust_gyro_bias);
+
+        for (unsigned i = 0U; i < sizeof(limits) / sizeof(limits[0]); ++i) {
+            candidate = baseline;
+            assert(tm_app_apply_tuning(&candidate, &limits[i]));
+            assert(tiltmouse_mouse_motion_config_valid(&candidate.motion));
+            if (i == 0U) {
+                assert(candidate.motion.neutral_hysteresis_deg == 0.0f);
+            }
+        }
+        for (unsigned i = 0U; i < sizeof(invalid) / sizeof(invalid[0]); ++i) {
+            candidate = baseline;
+            tm_app_config_t snapshot;
+            memcpy(&snapshot, &candidate, sizeof(snapshot));
+            assert(!tm_app_apply_tuning(&candidate, &invalid[i]));
+            assert(memcmp(&candidate, &snapshot, sizeof(snapshot)) == 0);
+        }
+        candidate = baseline;
+        const tm_app_tuning_t partial = {.set_speed = true, .speed_percent = 75U};
+        assert(tm_app_apply_tuning(&candidate, &partial));
+        assert(candidate.motion.x.deadzone_deg == baseline.motion.x.deadzone_deg);
+        assert(candidate.motion.y.response_exponent == baseline.motion.y.response_exponent);
+        const tm_app_tuning_t untouched = {
+            .speed_percent = UINT32_MAX, .deadzone_mdeg = UINT32_MAX, .exponent_milli = UINT32_MAX,
+        };
+        assert(tm_app_apply_tuning(&candidate, &untouched));
+        assert(candidate.motion.x.gain_counts_per_s == baseline.motion.x.gain_counts_per_s * 0.75f);
+    }
+    assert(!tm_app_apply_tuning(NULL, &selected));
+    tm_app_config_t invalid_base = tm_app_default_config();
+    assert(!tm_app_apply_tuning(&invalid_base, NULL));
+    invalid_base.motion.x.gain_counts_per_s = NAN;
+    assert(!tm_app_apply_tuning(&invalid_base, &selected));
+    assert(isnan(invalid_base.motion.x.gain_counts_per_s));
+}
+
+static void rapid_tuning_clips_long_slots_without_catch_up(void)
+{
+    tm_app_config_t config;
+    assert(tm_app_profile_config(TILTMOUSE_MOTION_PROFILE_RAPID, false, &config));
+    const tiltmouse_orientation_pose_t pose = {
+        .roll_deg = config.motion.x.max_tilt_deg, .neutral_valid = true,
+    };
+    tiltmouse_mouse_motion_state_t state = {0};
+    tiltmouse_mouse_delta_t delta;
+    tiltmouse_mouse_velocity_t velocity;
+    assert(tiltmouse_mouse_motion_step(&state, &config.motion, &pose, 0.05f,
+        &delta, &velocity) == TILTMOUSE_MOUSE_MOTION_OK);
+    assert(velocity.x_counts_per_s == -1800.0f && delta.x == -90);
+
+    const tm_app_tuning_t doubled = {.set_speed = true, .speed_percent = 200U};
+    assert(tm_app_apply_tuning(&config, &doubled));
+    tiltmouse_mouse_motion_reset(&state);
+    assert(tiltmouse_mouse_motion_step(&state, &config.motion, &pose, 0.008f,
+        &delta, &velocity) == TILTMOUSE_MOUSE_MOTION_OK);
+    assert(velocity.x_counts_per_s == -3600.0f && delta.x == -28);
+    assert(fabsf(state.residual_x + 0.8f) < 0.0001f);
+    assert(tiltmouse_mouse_motion_step(&state, &config.motion, &pose, 0.05f,
+        &delta, &velocity) == TILTMOUSE_MOUSE_MOTION_OK);
+    assert(delta.x == -127 && state.residual_x == 0.0f);
+    assert(tiltmouse_mouse_motion_step(&state, &config.motion, &pose, 0.008f,
+        &delta, &velocity) == TILTMOUSE_MOUSE_MOTION_OK);
+    assert(delta.x == -28 && fabsf(state.residual_x + 0.8f) < 0.0001f);
+
+    /* Keep source acquisitions fresh while withholding report dispatch.
+     * The application's >50-ms slot guard must inhibit movement rather than
+     * passing a larger interval to the bounded integrator above. */
+    fixture_t fixture;
+    setup(&fixture, TILTMOUSE_MOTION_PROFILE_RAPID, false);
+    assert(tm_app_apply_tuning(&fixture.app.config, &doubled));
+    for (unsigned i = 0U; i < 80U; ++i) {
+        estimator_frame(&fixture, 0.0f, 0.0f, true, 4000U);
+    }
+    for (unsigned i = 1U; i <= 70U; ++i) {
+        estimator_frame(&fixture, (float)i * 0.5f, 125.0f, true, 4000U);
+    }
+    for (unsigned i = 0U; i < 80U; ++i) {
+        estimator_frame(&fixture, 35.0f, 0.0f, true, 4000U);
+    }
+    assert(fixture.app.touch_valid && fixture.app.orientation.neutral_valid);
+    const uint64_t previous_report = fixture.app.last_report_us;
+    const uint32_t untouched[7] = {1000U, 1000U, 1000U, 1000U, 1000U, 1000U, 1000U};
+    do {
+        fixture.now_us += 4000U;
+        const tiltmouse_imu_sample_t sample = roll_sample(fixture.now_us, 35.0f, 0.0f);
+        assert(tm_app_on_imu(&fixture.app, &sample));
+        if (fixture.now_us - fixture.app.last_touch_us >= 8000U) {
+            assert(tm_app_on_touch(&fixture.app, untouched, fixture.now_us));
+        }
+    } while (fixture.now_us - previous_report <= fixture.app.config.max_report_gap_us);
+    tm_mouse_report_t report;
+    assert(tm_app_make_report(&fixture.app, fixture.now_us, &report));
+    assert(report.dx == 0 && report.dy == 0);
+    assert(fixture.app.motion.residual_x == 0.0f);
+    fixture.now_us += 8000U;
+    const tiltmouse_imu_sample_t next = roll_sample(fixture.now_us, 35.0f, 0.0f);
+    assert(tm_app_on_imu(&fixture.app, &next));
+    assert(tm_app_on_touch(&fixture.app, untouched, fixture.now_us));
+    assert(tm_app_make_report(&fixture.app, fixture.now_us, &report));
+    assert(report.dx >= -29 && report.dx <= -28 && report.dy == 0);
+}
+
 int main(void)
 {
     gap_recovery_has_no_stale_neutral();
     native_bias_stationarity_and_fault_recovery();
     rejected_configuration_does_not_replace_live_state();
+    shared_tuning_preserves_units_bounds_and_other_contracts();
+    rapid_tuning_clips_long_slots_without_catch_up();
     puts("precision integration: five profiles, both touch modes, gap dwell, "
          "60s idle, bounded offset and active-motion fault recovery pass");
     return 0;

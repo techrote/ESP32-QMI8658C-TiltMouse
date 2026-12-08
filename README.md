@@ -38,6 +38,10 @@ Selectable motion/touch experiments, raw diagnostic replay, transport recovery
 and exact-source build qualification are documented in
 [docs/PRECISION-009.md](docs/PRECISION-009.md). No new physical acceptance or
 two-second startup pass is claimed; the owner-directed hardware stop remains.
+The [comparison and admission report](docs/PRECISION-009-RESULTS.md) includes
+measured software tradeoffs, retained failures and reproducible data. The
+[standalone host instrument](docs/PRECISION-009-REPLAY.md) runs without ESP-IDF
+or hardware.
 
 The project is pinned to ESP-IDF **v6.1**, with `espressif/esp_tinyusb` **2.3.0** and `espressif/tinyusb` **0.21.0~1**.
 

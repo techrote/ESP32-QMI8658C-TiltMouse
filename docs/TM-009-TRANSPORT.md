@@ -91,10 +91,46 @@ driver timing remains part of owner qualification.
 The 100-ms deadline deliberately bounds a previously unbounded software state;
 its suitability under actual RF contention still requires owner measurement.
 
+### Invalid touch cannot escape through retained-state service
+
+The final integration review reproduced a separate fault on integrated source
+`f97d118e84f0f6e0c35bd3b1246edc9d13b0e9c7`: a touch press retained behind an
+in-flight report was submitted by foreground service after touch failure and
+before the next scheduled safety-release dispatch. The production application
+and publisher reproduction observed `touch_valid=0, buttons=1, dx=0`. An
+all-up report after that press does not undo the unintended click.
+
+[The application pipeline](../components/app_pipeline/app_pipeline.c) now keeps
+a touch-release obligation across explicit read errors, conditioner rejection,
+acquisition gaps and recovery before the next report slot. Its clock-aware
+service entry checks the post-acquisition clock before permitting retained-state
+repair. While an obligation remains, service waits for the normal due-slot
+dispatch to replace the retained press with `RELEASE_ALL`; the publisher then
+owns the release through BUSY, NOT_READY or submission failure. No extra report
+slot is created. A quiescing old route can still drain its existing all-up fence,
+and a safety release does not satisfy the new route's fresh-all-up rearm gate.
+
+[The regression](../tests/host/test_app_transport_fault_fence.c) compiles the
+actual application, touch conditioner and publisher. It covers completion before
+and after the fault release, rapid recalibration, missing acquisitions, the exact
+inclusive 100-ms freshness boundary, backwards time, raw-invalid acquisition,
+adaptive common-mode overflow with preserved baselines, sink refusal and handoff.
+Its accepted `(21,-7)` movement remains exactly `(21,-7)` after every repair;
+neither callback completion nor the release resubmits that delta. An IMU-only
+fault preserves independently valid held buttons, avoiding a forced release and
+repress. An already accepted packet cannot be cancelled; the guarantee concerns
+new submissions after invalidation. This is deterministic software evidence.
+
+[Main](../main/app_main.c) and [replay](../tools/replay/replay.c) use the same
+clock-aware guard. The frozen PR #25 replay keeps its original API under
+`TM_REFERENCE_ONLY`. Normal 8-ms publication and initial release-first behavior
+remain intact. The owner must keep servicing scheduled dispatch; the guard
+deliberately does not invent an out-of-band report or replay missed slots.
+
 ## Executable qualification
 
 The parent host CMake file includes `tests/host/transport_precision.cmake`.
-It adds the pure recovery regression and the real ESP-NOW adapter harness to
+It adds the pure recovery and application fault-fence regressions and the real ESP-NOW adapter harness to
 the existing suite. The adapter harness covers missing callbacks, exact deadline
 and backoff boundaries, 100 rapid reports during interruption, late/duplicate
 callbacks, wrong-interface/peer callbacks, API failures, failed reinitialization,

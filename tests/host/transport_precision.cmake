@@ -9,6 +9,27 @@ target_compile_features(transport_recovery PRIVATE c_std_11)
 target_compile_options(transport_recovery PRIVATE -Wall -Wextra -Wpedantic -Werror)
 add_test(NAME transport_recovery COMMAND transport_recovery)
 
+add_executable(app_transport_fault_fence
+    ${CMAKE_CURRENT_LIST_DIR}/test_app_transport_fault_fence.c
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/app_pipeline/app_pipeline.c
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/orientation/orientation.c
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/orientation/neutral_confidence.c
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/mouse_motion/mouse_motion.c
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/touch_buttons/touch_buttons.c
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/mouse_report/mouse_report.c
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/mouse_report/mouse_transport.c)
+target_include_directories(app_transport_fault_fence PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/app_pipeline/include
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/orientation/include
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/mouse_motion/include
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/touch_buttons/include
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/touch_input/include
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/mouse_report/include)
+target_compile_features(app_transport_fault_fence PRIVATE c_std_11)
+target_compile_options(app_transport_fault_fence PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_link_libraries(app_transport_fault_fence PRIVATE m)
+add_test(NAME app_transport_fault_fence COMMAND app_transport_fault_fence)
+
 add_executable(espnow_adapter
     ${CMAKE_CURRENT_LIST_DIR}/test_espnow_adapter.c
     ${CMAKE_CURRENT_LIST_DIR}/../../components/espnow_mouse/espnow_mouse.c

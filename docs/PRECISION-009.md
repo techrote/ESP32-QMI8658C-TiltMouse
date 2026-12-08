@@ -96,6 +96,19 @@ Select motion and touch independently. Optional tuning changes speed from
 near-neutral linear term and the large-motion gain/limit. These settings never
 change axis directions, physical button assignment or wire contracts.
 
+The target and offline replay use one shared tuning implementation with exact
+integer percent/millidegree/thousandth units. Replay accepts explicit speed,
+deadzone and exponent overrides; see [the configuration mapping](PRECISION-009-REPLAY.md#replaying-custom-tuning).
+Keep the exact sdkconfig and manifest with raw captures. TMR1 profile IDs alone
+do not identify customized values, and enabling custom tuning applies all
+three menuconfig settings even when some were left at their menu defaults.
+
+The upper speed range can reach the inherited signed 8-bit report limit after
+a long accepted report interval. For example, rapid at 200% can request 3600
+counts/s: an ordinary 8-ms slot stays below 29 counts, while 40–50 ms at that
+speed exceeds 127 counts. The existing bounded integrator clips excess motion;
+tuning does not enlarge the HID contract or silently queue a catch-up burst.
+
 Checked-in defaults under `config/profiles/` support reproducible builds. In
 the pinned ESP-IDF v6.1 environment, from a clean checkout:
 
@@ -119,6 +132,11 @@ image**. Real-pair firmware still requires the existing private provisioning
 workflow. No private pairing was requested or copied into this campaign.
 
 ## Replay, capture and quantitative evidence
+
+[The results and admission report](PRECISION-009-RESULTS.md) collects the
+quantitative comparisons, retained failures, source identities and owner
+evaluation priorities. The underlying JSON, CSV and archive receipts remain
+available independently of the narrative.
 
 [The replay contract](PRECISION-009-REPLAY.md) defines native sensor values,
 tri-state acquisition events, separate sensor/BOOT/publication clocks, raw
@@ -148,6 +166,11 @@ Closed-loop target experiments use a fixed simulated controller; they do not
 measure human targeting time, Fitts throughput or hardware latency.
 Their [model, negative results and raw trajectory outputs](PRECISION-009-TARGET-ACQUISITION.md)
 remain separate from the identical-input open-loop comparisons.
+The [separate identified-controller study](PRECISION-009-IDENTIFIED-CONTROLLER.md)
+measures every profile's stationary curve through the same C runner and common
+procedure. Compensating that static curve removed the fixed-controller failures
+without changing the firmware. The remaining response costs and all original
+failures are retained; neither experiment measures how a person adapts.
 
 ## Transport reliability and qualification
 

@@ -286,6 +286,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/raw_capture.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/raw_main.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/transport_precision.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/precision_replay.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/target_acquisition.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/firmware_evidence.cmake)
 
 get_target_property(TM_PROFILE_MAIN_SOURCES app_main_timing SOURCES)

@@ -1,0 +1,198 @@
+{
+  "schema": "tiltmouse-replay-fixtures-v1",
+  "generator": "tools/precision_replay.py",
+  "seed_policy": "Python Random(9000 + fixed case index); bounded Gaussian noise",
+  "interpretation": "Synthetic stimuli only. The reconstruction is not an archived raw trace.",
+  "fixtures": [
+    {
+      "name": "stationary",
+      "file": "stationary.csv",
+      "sha256": "6fd1d8b49338e13a24e5064ea12949d46ecbd0e439ef882c10f90e5ad3b5036f",
+      "origin": "synthetic",
+      "duration_seconds": 65,
+      "sample_interval_us": 4000,
+      "description": "Long stationary period with bounded sensor noise.",
+      "physical_source": null
+    },
+    {
+      "name": "fine_targeting",
+      "file": "fine_targeting.csv",
+      "sha256": "bacb06ca5afc2c0b0ee402dc8cbf891e174a5d9e8614e06c90b16c9dde8dadba",
+      "origin": "synthetic",
+      "duration_seconds": 22,
+      "sample_interval_us": 4000,
+      "description": "Symmetric 1.6 and 4 degree targeting/return inputs.",
+      "physical_source": null
+    },
+    {
+      "name": "rapid_navigation",
+      "file": "rapid_navigation.csv",
+      "sha256": "8cb701f56785ebd8f69165617f416441b3db3abd4312f167cf98a27b710a67e1",
+      "origin": "synthetic",
+      "duration_seconds": 18,
+      "sample_interval_us": 4000,
+      "description": "Symmetric 25 degree sweeps with fast returns.",
+      "physical_source": null
+    },
+    {
+      "name": "tremor",
+      "file": "tremor.csv",
+      "sha256": "9d103edb2eb316181fd5ba22552ef5848c587b4802e3c117e44c109215251f56",
+      "origin": "synthetic",
+      "duration_seconds": 14,
+      "sample_interval_us": 4000,
+      "description": "4 degree intended hold plus 6 Hz, 1.4 degree physical tremor.",
+      "physical_source": null
+    },
+    {
+      "name": "translation",
+      "file": "translation.csv",
+      "sha256": "a2f650266dfbfea0da50325055c76659a79314d5134b5b05a8b7a823a3c8e259",
+      "origin": "synthetic",
+      "duration_seconds": 12,
+      "sample_interval_us": 4000,
+      "description": "0.35 g horizontal translation without rotation.",
+      "physical_source": null
+    },
+    {
+      "name": "unit_norm_translation",
+      "file": "unit_norm_translation.csv",
+      "sha256": "c3a338b38300bc5a2c437a9a74aa23e15527360ca7a4d61d634c002c5d40ba35",
+      "origin": "synthetic",
+      "duration_seconds": 12,
+      "sample_interval_us": 4000,
+      "description": "Unit-norm false gravity direction; zero true rotation.",
+      "physical_source": null
+    },
+    {
+      "name": "impact",
+      "file": "impact.csv",
+      "sha256": "71d9ea5e8f56f8a9665907dfcc901e357da30580f30850591133e75dd79722c3",
+      "origin": "synthetic",
+      "duration_seconds": 12,
+      "sample_interval_us": 4000,
+      "description": "30 ms acceleration/gyro disturbance followed by rest.",
+      "physical_source": null
+    },
+    {
+      "name": "sustained_tilt",
+      "file": "sustained_tilt.csv",
+      "sha256": "16286acb2483faf49af036184f5d42261b9ec35efe8635e37097b5473976b3c8",
+      "origin": "synthetic",
+      "duration_seconds": 30,
+      "sample_interval_us": 4000,
+      "description": "Sustained 12 degree roll; must not silently recenter.",
+      "physical_source": null
+    },
+    {
+      "name": "recenter",
+      "file": "recenter.csv",
+      "sha256": "a8d385070d55aa5d71445408cccd118337d70758d6de640c264b2acee90202a6",
+      "origin": "synthetic",
+      "duration_seconds": 16,
+      "sample_interval_us": 4000,
+      "description": "Deliberate BOOT recenter while holding 8 degrees.",
+      "physical_source": null
+    },
+    {
+      "name": "sensor_fault",
+      "file": "sensor_fault.csv",
+      "sha256": "07938495abf9c22855b4834dfbc82ecc8c27e7f171479a7965915b05fb04b54c",
+      "origin": "synthetic",
+      "duration_seconds": 15,
+      "sample_interval_us": 4000,
+      "description": "Read failure, recalibration, and later fresh movement.",
+      "physical_source": null
+    },
+    {
+      "name": "touch",
+      "file": "touch.csv",
+      "sha256": "5dd4a7922c98aa212902178a8574e714bd8aa2e193eef4434372c47957ae8076",
+      "origin": "synthetic",
+      "duration_seconds": 18,
+      "sample_interval_us": 4000,
+      "description": "Independent/both/GPIO4 contacts and broad common-mode noise.",
+      "physical_source": null
+    },
+    {
+      "name": "backpressure",
+      "file": "backpressure.csv",
+      "sha256": "3d4621f87a1c010697f887267e5ee5fececf4fa72f5262dfb14ae89f4537fe27",
+      "origin": "synthetic",
+      "duration_seconds": 14,
+      "sample_interval_us": 4000,
+      "description": "1.2 second sink outage during sustained movement.",
+      "physical_source": null
+    },
+    {
+      "name": "startup_outliers",
+      "file": "startup_outliers.csv",
+      "sha256": "ea4e9736b16f87cd65620fecab809578f0e09615e1eafda4f42180941802851b",
+      "origin": "synthetic",
+      "duration_seconds": 8,
+      "sample_interval_us": 4000,
+      "description": "Two isolated startup gyro span outliers; bounded offset.",
+      "physical_source": null
+    },
+    {
+      "name": "startup_motion",
+      "file": "startup_motion.csv",
+      "sha256": "d7bae6dc956f5f2c32df9ba5b1972ff798bf9f9a9d0ce7e1ab2077b9a75b99c6",
+      "origin": "synthetic",
+      "duration_seconds": 8,
+      "sample_interval_us": 4000,
+      "description": "Continuous initial rocking; calibration must wait for rest.",
+      "physical_source": null
+    },
+    {
+      "name": "archived_bias_reconstruction",
+      "file": "archived_bias_reconstruction.csv",
+      "sha256": "6cd95c4798d59f0a70dc702bc24a2ccd67b0b1d5e3d19b2df53a6c43b9d98b2c",
+      "origin": "synthetic_reconstruction",
+      "duration_seconds": 12,
+      "sample_interval_us": 4000,
+      "description": "Synthetic stationary noise centred on TM-008 archived means.",
+      "physical_source": "evidence/TM-008/x-sign-stationary-result.json"
+    },
+    {
+      "name": "gyro_disturbance",
+      "file": "gyro_disturbance.csv",
+      "sha256": "a6aa0e5d2530c92d7d3cff6d7cef254f56f078ab35ebdc583a8113ccebeee3ea",
+      "origin": "synthetic",
+      "duration_seconds": 28,
+      "sample_interval_us": 4000,
+      "description": "40 ms 500 degree/s gyro-only disturbance; gravity remains stationary.",
+      "physical_source": null
+    },
+    {
+      "name": "tilted_yaw",
+      "file": "tilted_yaw.csv",
+      "sha256": "0b458529027449931e2193d2f37eb0f0b6b7a42d82f515a1f2e9fa56bc3b727c",
+      "origin": "synthetic",
+      "duration_seconds": 14,
+      "sample_interval_us": 4000,
+      "description": "30 degree roll with a coherent yaw turn; tests cross-axis kinematics.",
+      "physical_source": null
+    },
+    {
+      "name": "gyro_bias_wander",
+      "file": "gyro_bias_wander.csv",
+      "sha256": "489c937d8fb0917426b555312fb9a7fe937dc8cec3723512de28a734c66efb58",
+      "origin": "synthetic",
+      "duration_seconds": 120,
+      "sample_interval_us": 4000,
+      "description": "Synthetic post-calibration gyro offset ramp to 2.5 degree/s, then recovery.",
+      "physical_source": null
+    },
+    {
+      "name": "two_axis_targeting",
+      "file": "two_axis_targeting.csv",
+      "sha256": "fdd29fc7090115f0184288e7dc80598bcfcfb1d5c039b8d7c72b646488ba1c37",
+      "origin": "synthetic",
+      "duration_seconds": 20,
+      "sample_interval_us": 4000,
+      "description": "Coherent pitch and diagonal targeting with both signs.",
+      "physical_source": null
+    }
+  ]
+}

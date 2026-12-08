@@ -49,6 +49,7 @@ static tiltmouse_touch_raw_sample_t last_native_touch;
 static int8_t expected_imu_event;
 static int8_t expected_touch_event;
 static tm_mouse_publish_result_t expected_publication;
+static FILE *capture_dump;
 
 static uint64_t get_u64(const uint8_t *bytes)
 {
@@ -274,6 +275,9 @@ size_t tinyusb_cdcacm_write_queue(
         current.suppressed_slots += bytes[95] != 0U;
     }
     assert(get_u32(bytes + 108U) == 0U);
+    if (capture_dump != NULL) {
+        assert(fwrite(bytes, 1U, length, capture_dump) == length);
+    }
     ++current.capture_frames;
     return length;
 }
@@ -312,9 +316,24 @@ static test_result_t run(bool block_writer)
     return current;
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+    if (argc != 1 && (argc != 3 || strcmp(argv[1], "--dump-capture") != 0)) {
+        fprintf(stderr, "usage: %s [--dump-capture SAVED.bin]\n", argv[0]);
+        return 2;
+    }
+    if (argc == 3) {
+        capture_dump = fopen(argv[2], "wb");
+        if (capture_dump == NULL) {
+            perror(argv[2]);
+            return 2;
+        }
+    }
     const test_result_t full = run(false);
+    if (capture_dump != NULL) {
+        assert(fclose(capture_dump) == 0);
+        capture_dump = NULL;
+    }
     const test_result_t stalled = run(true);
     assert(full.capture_frames == TEST_ITERATIONS);
     assert(full.queue_calls == TEST_ITERATIONS);

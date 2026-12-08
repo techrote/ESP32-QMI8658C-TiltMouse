@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "kind": "hosted-CI-audit",
+  "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+  "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0",
+  "run_id": 48127676505,
+  "run_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505",
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "physical_or_rf_evidence": false,
+  "toolchain": {
+    "idf": "v6.1",
+    "compiler": "GNU 15.2.0"
+  },
+  "jobs": [
+    {
+      "id": 147695030980,
+      "name": "ESP32-S3 firmware build",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147695031113,
+      "name": "USB profile (adaptive)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147695031114,
+      "name": "Host unit tests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147695031185,
+      "name": "ESP32-S3 wireless-mode build (public test fixture, reference)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147695031306,
+      "name": "USB profile (rapid)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147695031367,
+      "name": "USB profile (steady)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147695031494,
+      "name": "Text and style sanity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147695031734,
+      "name": "USB profile (precision)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147695032145,
+      "name": "ESP32-S3 wireless-mode build (public test fixture, adaptive)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "host": {
+    "job_id": 147695031114,
+    "tests_passed": 37,
+    "tests_failed": 0,
+    "receiver_axis_button_mappings": 260100,
+    "receiver_single_bit_corruptions": 352,
+    "receiver_schedules": 9
+  },
+  "firmware_builds": [
+    {
+      "job_id": 147695030980,
+      "job_name": "ESP32-S3 firmware build",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695030980",
+      "application_bin_sha256": "dcd894a691c14207b0334a6f9f4d3e9bfbaf8d6ddcdd2645e82706cf08d515c0",
+      "application_elf_sha256": "ae4898d62101b12c989a7f0885b384142354cf472b10e52c9bddc2481246023c",
+      "role": "usb",
+      "sdkconfig_sha256": "a05ca90998f054d22527ef8d8bcc004f2c3c219ba40874842d5dc9e9f1f371e6",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    },
+    {
+      "job_id": 147695030980,
+      "job_name": "ESP32-S3 firmware build",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695030980",
+      "application_bin_sha256": "9d77179572925de77f0bc34b247c5c1ac2efb90ea4025175ebd6dd6953063d67",
+      "application_elf_sha256": "c988e811181318b32aabfe04e668e992ae4eb08f49e4439010300b5d92a0274f",
+      "role": "usb-diagnostic",
+      "sdkconfig_sha256": "78bc6d83227d149c7420b6b01ad9244b9aeccff7973f6f4377812bbdd4044fdf",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    },
+    {
+      "job_id": 147695030980,
+      "job_name": "ESP32-S3 firmware build",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695030980",
+      "application_bin_sha256": "c6665d28da9b5147c4a2593c238bb64e1db7fe1b60222b80bea956c606390edf",
+      "application_elf_sha256": "0ffa3fc7e2eed9243fd21f2368eef0c1df6304d00b94b41bcf761c7122ba2d55",
+      "role": "usb-raw",
+      "sdkconfig_sha256": "65c4d093712a6594b7def4a025e6de7417de3547d3380faef036f8b867095545",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    },
+    {
+      "job_id": 147695031113,
+      "job_name": "USB profile (adaptive)",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695031113",
+      "application_bin_sha256": "4329ca781df0d080b586c3d0013a9c7dc68d37bdee10a815cb41c16d5e35e356",
+      "application_elf_sha256": "2b738f3827fb7441b34dfaac1cb51fa836ac8838c4dcbfd8157cee1cff78da5d",
+      "role": "usb",
+      "sdkconfig_sha256": "0a45ff226ff787bf4b3801bbcc9969ba49f93920786e838b3be351398e3dd9fc",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    },
+    {
+      "job_id": 147695031185,
+      "job_name": "ESP32-S3 wireless-mode build (public test fixture, reference)",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695031185",
+      "application_bin_sha256": "5892f0a01c70716f582b9f604f42f75e1f8e0fbe4747f62073dcc3f30d1abe41",
+      "application_elf_sha256": "3df4df6cd218ee4db3d15578c750c64c9a8699ce031e3d53859fc06757a884fd",
+      "role": "espnow-public-fixture",
+      "sdkconfig_sha256": "62d96d5e167765a53eacfaa59bc6a6498d4929bde8758e00c4ac5e7e65acbfa2",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    },
+    {
+      "job_id": 147695031306,
+      "job_name": "USB profile (rapid)",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695031306",
+      "application_bin_sha256": "17c38503050257ae62fdbc9b21a72f345d50b6be4abdb6c78c5171a1d2aed3d0",
+      "application_elf_sha256": "da5dd7d073436a256ae27f1c786d8f66c7bd0cd4d8305c82745e61a685ca8992",
+      "role": "usb",
+      "sdkconfig_sha256": "dca6bffffcca096b35ecc7f7b4eb4985d0f1a9133a9cfdc7a1a5d614aa2aaa06",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    },
+    {
+      "job_id": 147695031367,
+      "job_name": "USB profile (steady)",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695031367",
+      "application_bin_sha256": "5b7b45ee7aef53d146b18aa447e465e8a7a9bff81a221a5418b3cbf48bd5639b",
+      "application_elf_sha256": "fdda9a9a4a188750be0601befd0d4ee2032c06c356b341835984b7109383dafb",
+      "role": "usb",
+      "sdkconfig_sha256": "f6e4984e0aba7cc6a2491dfa538abfe988ccec5b02f04dc4009cbcf242e30faa",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    },
+    {
+      "job_id": 147695031734,
+      "job_name": "USB profile (precision)",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695031734",
+      "application_bin_sha256": "672302b841a648b25affc3b7445373e7018820219c8930e73e5e6c39a39cc911",
+      "application_elf_sha256": "89e747eb36a83a205b6626b1c675913deadf9c7b69cc0ae84e08ee787f9658af",
+      "role": "usb",
+      "sdkconfig_sha256": "919bd9616e4f61163832613f118c1b16a17d66c3d159d153ba7eaf6793914849",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    },
+    {
+      "job_id": 147695032145,
+      "job_name": "ESP32-S3 wireless-mode build (public test fixture, adaptive)",
+      "job_url": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/actions/runs/48127676505/job/147695032145",
+      "application_bin_sha256": "7aa632da650a2148b27bbe87e241633e76f8580e088f2458ef670eec52b2c581",
+      "application_elf_sha256": "ccc282b39a2fc6737f80f755b5f2bf058dcdf0aab0d951b41bcd27b078ee7cc6",
+      "role": "espnow-public-fixture",
+      "sdkconfig_sha256": "990884223bd868f6351584ec069fc4b34bc407f56703f6fbb70779c9eba65214",
+      "source_commit": "bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "source_tree": "81fc14a2ade6032f6ef6ff3cbf203735d8cf6de0"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16199260800,
+      "name": "usb-firmware-bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "size_bytes": 7342575,
+      "digest": "sha256:e1f48dc65f32271ce0f8f9fe038704de5e551a0b9ec87301ff03ea42fa79d93b",
+      "expired": false
+    },
+    {
+      "id": 16199220985,
+      "name": "PUBLIC-FIXTURE-wireless-reference-bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "size_bytes": 4055423,
+      "digest": "sha256:08e7089cb19f07e6c608136a28357cd0eec5e3cfc39d05505c346667fb900a23",
+      "expired": false
+    },
+    {
+      "id": 16199121119,
+      "name": "profile-steady-bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "size_bytes": 2314694,
+      "digest": "sha256:91ec9b2e9cd10d3483003bf9ef45e0ef3dcc8941af6c11c9ad50e38b2f605216",
+      "expired": false
+    },
+    {
+      "id": 16198837100,
+      "name": "PUBLIC-FIXTURE-wireless-adaptive-bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "size_bytes": 4055447,
+      "digest": "sha256:55c96bb9243c65ef56c4ac7dbc747fac876af3e8c2f86d24f1bcc9c79576b8da",
+      "expired": false
+    },
+    {
+      "id": 16198131695,
+      "name": "profile-precision-bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "size_bytes": 2314691,
+      "digest": "sha256:934cb80a4a64f4daefd5a8f57cf95461cff3feaea87530dbe6ddd5ca9bff5693",
+      "expired": false
+    },
+    {
+      "id": 16197986876,
+      "name": "profile-rapid-bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "size_bytes": 2314687,
+      "digest": "sha256:446bf1dbd5a4e0a0ba74255abdd46b69bf0f24a65cb4009a3aab22d2f86ab30e",
+      "expired": false
+    },
+    {
+      "id": 16196858665,
+      "name": "host-replay-bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "size_bytes": 55393283,
+      "digest": "sha256:35aa9156e09a2d619e0448125c47edb71f7bb79cd16964d64e9aa04c9052e6be",
+      "expired": false
+    },
+    {
+      "id": 16196104679,
+      "name": "profile-adaptive-bb39bacbc1e50ec873dbda693215008dad030f6b",
+      "size_bytes": 2314689,
+      "digest": "sha256:7787e5a47fa32fcf2dd6755e38cbf46c53aae0df4ae43e7147f7d2451b75bbe5",
+      "expired": false
+    }
+  ],
+  "compiler_warnings": [
+    {
+      "job_id": 147695031185,
+      "message": "2026-12-08T18:16:25.6915760Z /__w/ESP32-QMI8658C-TiltMouse/ESP32-QMI8658C-TiltMouse/main/app_main.c:175:13: warning: 'usb_is_quiesced' defined but not used [-Wunused-function]"
+    },
+    {
+      "job_id": 147695031185,
+      "message": "2026-12-08T18:16:25.6917656Z /__w/ESP32-QMI8658C-TiltMouse/ESP32-QMI8658C-TiltMouse/main/app_main.c:169:13: warning: 'usb_begin_quiesce' defined but not used [-Wunused-function]"
+    },
+    {
+      "job_id": 147695031185,
+      "message": "2026-12-08T18:16:25.6919327Z /__w/ESP32-QMI8658C-TiltMouse/ESP32-QMI8658C-TiltMouse/main/app_main.c:163:34: warning: 'usb_service' defined but not used [-Wunused-function]"
+    },
+    {
+      "job_id": 147695031185,
+      "message": "2026-12-08T18:16:25.6920671Z /__w/ESP32-QMI8658C-TiltMouse/ESP32-QMI8658C-TiltMouse/main/app_main.c:155:34: warning: 'usb_publish' defined but not used [-Wunused-function]"
+    },
+    {
+      "job_id": 147695032145,
+      "message": "2026-12-08T18:17:31.5470732Z /__w/ESP32-QMI8658C-TiltMouse/ESP32-QMI8658C-TiltMouse/main/app_main.c:175:13: warning: 'usb_is_quiesced' defined but not used [-Wunused-function]"
+    },
+    {
+      "job_id": 147695032145,
+      "message": "2026-12-08T18:17:31.5472865Z /__w/ESP32-QMI8658C-TiltMouse/ESP32-QMI8658C-TiltMouse/main/app_main.c:169:13: warning: 'usb_begin_quiesce' defined but not used [-Wunused-function]"
+    },
+    {
+      "job_id": 147695032145,
+      "message": "2026-12-08T18:17:31.5474617Z /__w/ESP32-QMI8658C-TiltMouse/ESP32-QMI8658C-TiltMouse/main/app_main.c:163:34: warning: 'usb_service' defined but not used [-Wunused-function]"
+    },
+    {
+      "job_id": 147695032145,
+      "message": "2026-12-08T18:17:31.5476669Z /__w/ESP32-QMI8658C-TiltMouse/ESP32-QMI8658C-TiltMouse/main/app_main.c:155:34: warning: 'usb_publish' defined but not used [-Wunused-function]"
+    }
+  ],
+  "prior_run_failure": {
+    "run_id": 48126445542,
+    "source_commit": "cb2395a8957b6b4da4fed067f355185b10ac3157",
+    "observed_jobs": [
+      147690605667,
+      147690605681,
+      147690605721
+    ],
+    "stage": "pre-compilation source snapshot",
+    "reason": "Git dubious ownership inside the pinned container; check-ignore fatal exit was initially misreported as an ignore-policy error",
+    "helper_fix_commit": "ed24fd7617f2526da629b2a671afba1ba28a4a62",
+    "resolution": "Exact checkout trusted in active container environment; helper preserves real Git error; fixed run fully qualified"
+  }
+}

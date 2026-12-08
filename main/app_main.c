@@ -119,21 +119,15 @@ static bool build_configuration(tm_app_config_t *config)
         return false;
     }
 #if defined(CONFIG_TILTMOUSE_CUSTOM_TUNING)
-    const float scale = (float)CONFIG_TILTMOUSE_SPEED_PERCENT / 100.0f;
-    config->motion.x.gain_counts_per_s *= scale;
-    config->motion.y.gain_counts_per_s *= scale;
-    config->motion.x.linear_gain_counts_per_s_per_deg *= scale;
-    config->motion.y.linear_gain_counts_per_s_per_deg *= scale;
-    config->motion.x.max_velocity_counts_per_s *= scale;
-    config->motion.y.max_velocity_counts_per_s *= scale;
-    config->motion.x.deadzone_deg =
-        (float)CONFIG_TILTMOUSE_DEADZONE_MDEG / 1000.0f;
-    config->motion.y.deadzone_deg = config->motion.x.deadzone_deg;
-    config->motion.x.response_exponent =
-        (float)CONFIG_TILTMOUSE_EXPONENT_MILLI / 1000.0f;
-    config->motion.y.response_exponent = config->motion.x.response_exponent;
-    config->motion.neutral_hysteresis_deg = fminf(
-        config->motion.neutral_hysteresis_deg, config->motion.x.deadzone_deg);
+    const tm_app_tuning_t tuning = {
+        .set_speed = true, .set_deadzone = true, .set_exponent = true,
+        .speed_percent = CONFIG_TILTMOUSE_SPEED_PERCENT,
+        .deadzone_mdeg = CONFIG_TILTMOUSE_DEADZONE_MDEG,
+        .exponent_milli = CONFIG_TILTMOUSE_EXPONENT_MILLI,
+    };
+    if (!tm_app_apply_tuning(config, &tuning)) {
+        return false;
+    }
 #endif
     return tiltmouse_mouse_motion_config_valid(&config->motion);
 }
@@ -642,7 +636,9 @@ void app_main(void)
             touch_poll_us = now_us;
             read_touch(&touch, &touch_runtime, now_us);
         }
-        tm_app_service(&s_app);
+        /* State-only transport repair must not emit a retained press after
+         * acquisition failure or expiry. Relative reports keep their 8-ms slot. */
+        tm_app_service_at(&s_app, (uint64_t)esp_timer_get_time());
         /* Acquisitions timestamp their successful completion, after loop entry.
          * Keep slot scheduling above on the original clock, but assess freshness
          * and publish only against a clock sampled after those acquisitions. */

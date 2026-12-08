@@ -95,6 +95,32 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(output[-1]["neutral_valid"], "1")
         self.assertEqual(output[-1]["cursor_x"], "0")
 
+    def test_tuning_ranges_and_menuconfig_units(self):
+        trace = encode(stationary(2))
+        for args in (("--speed-percent", "25", "--deadzone-deg", "0", "--exponent", "1"),
+                     ("--speed-percent", "200", "--deadzone-deg", "10", "--exponent", "4"),
+                     ("--speed-percent", "50", "--deadzone-deg", "1.2500", "--exponent", "2.3000")):
+            result = invoke(trace, *args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("override speed_percent=50", result.stderr)
+        self.assertIn("override deadzone_mdeg=1250", result.stderr)
+        self.assertIn("override exponent_milli=2300", result.stderr)
+        first = invoke(trace, "--deadzone-deg", ".125", "--exponent", "2.345")
+        second = invoke(trace, "--deadzone-deg", "0.1250", "--exponent", "2.34500")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual(first.stdout, second.stdout)
+        self.assertEqual(first.stderr, second.stderr)
+        for option, values in (
+                ("--speed-percent", ("24", "201", "50.5", "nan", "4294967296")),
+                ("--deadzone-deg", ("-0.001", "10.001", "nan", "inf", "0.0001", "1.2501", "1e0")),
+                ("--exponent", ("0.999", "4.001", "nan", "inf", "2.3001", "."))):
+            for value in values:
+                with self.subTest(option=option, value=value):
+                    result = invoke(trace, option, value)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+        self.assertEqual(invoke(trace, "--speed-percent", "50", "--speed-percent", "75").returncode, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

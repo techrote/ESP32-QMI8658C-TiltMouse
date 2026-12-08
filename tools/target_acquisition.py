@@ -82,14 +82,20 @@ class Model:
             raise ValueError("invalid controller deadzone or acquisition dwell")
 
 
-def command(model, target, width, delayed_cursor):
-    """One controller for every profile; inverse is the original static curve."""
+def requested_velocity(model, target, width, delayed_cursor):
+    """Common outer policy, also used by the separate identification study."""
     error = target - delayed_cursor
     if abs(error) <= width / 2:
+        return 0.0
+    return max(-model.reference_gain_counts_per_s,
+               min(model.reference_gain_counts_per_s, model.position_gain_per_s * error))
+
+
+def command(model, target, width, delayed_cursor):
+    """One controller for every profile; inverse is the original static curve."""
+    velocity = requested_velocity(model, target, width, delayed_cursor)
+    if velocity == 0:
         return 0.0, 0.0
-    velocity = max(-model.reference_gain_counts_per_s,
-                   min(model.reference_gain_counts_per_s,
-                       model.position_gain_per_s * error))
     span = model.reference_max_tilt_deg - model.reference_deadzone_deg
     angle = model.reference_deadzone_deg + span * (
         abs(velocity) / model.reference_gain_counts_per_s) ** (1 / model.reference_exponent)
@@ -298,7 +304,7 @@ def trial_id(profile, feedback_us, target):
     return f"{profile}-delay{feedback_us // 1000}ms-{sign}{abs(target)}"
 
 
-def run_trial(runner, profile, target, width, model, output_dir=None):
+def run_trial(runner, profile, target, width, model, output_dir=None, controller=None):
     model.validate()
     monitor = Acquisition(target, width, model.dwell_us, model.deadline_us)
     identifier = trial_id(profile, model.feedback_us, target)
@@ -307,6 +313,7 @@ def run_trial(runner, profile, target, width, model, output_dir=None):
     startup_path = 0
     reason = "deadline"
     warm_steps = model.startup_us // model.sample_us
+    policy = command if controller is None else controller
     with ExitStack() as stack:
         replay = stack.enter_context(StreamReplay(runner, profile))
         writers = None
@@ -343,7 +350,7 @@ def run_trial(runner, profile, target, width, model, output_dir=None):
             roll = 0.0
             for step in range(1, model.deadline_us // model.sample_us + 1):
                 feedback = history[0]
-                velocity, requested_roll = command(model, target, width, feedback)
+                velocity, requested_roll = policy(model, target, width, feedback)
                 roll, rate = motor_step(model, roll, requested_roll)
                 observed = emit(sensor_row(model, warm_steps + step, roll, rate,
                     target, width, "control", feedback, velocity, requested_roll))
@@ -395,7 +402,7 @@ def aggregate(trials, deadline_s):
     return groups
 
 
-def plot_trials(output_dir, trials, model):
+def plot_trials(output_dir, trials, model, controller_label="Fixed reference-trained controller"):
     try:
         import matplotlib
         matplotlib.use("Agg")
@@ -436,7 +443,7 @@ def plot_trials(output_dir, trials, model):
         for axis in list(axes.flat)[len(targets):]:
             axis.set_visible(False)
         axes[0, 0].legend(fontsize=8)
-        figure.suptitle(f"Fixed reference-trained controller: {feedback} ms feedback, "
+        figure.suptitle(f"{controller_label}: {feedback} ms feedback, "
                         f"{model.motor_tau_us / 1000:g} ms motor lag\n"
                         f"Synthetic closed loop; circle marks completion of {model.dwell_us / 1000:g} ms dwell")
         path = output_dir / f"trajectories-delay{feedback}ms.svg"

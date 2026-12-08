@@ -168,10 +168,52 @@ static bool parse_flag(const char *text, int *out)
     return true;
 }
 
+#if defined(TM_REPLAY_PROFILES)
+/* Decimal settings use menuconfig's exact thousandth units. Parse digits
+ * directly so 1.25 and 1.2500 produce the same integer, while 1.2501, NaN,
+ * infinity or a value outside the configured range cannot be rounded in. */
+static bool parse_milli_setting(const char *text, uint32_t maximum, uint32_t *out)
+{
+    if (text == NULL || *text == '\0') {
+        return false;
+    }
+    const char *cursor = text;
+    uint32_t whole = 0U, fraction = 0U, place = 100U;
+    bool digit = false;
+    while (*cursor >= '0' && *cursor <= '9') {
+        digit = true;
+        whole = whole * 10U + (uint32_t)(*cursor++ - '0');
+        if (whole > maximum / 1000U) {
+            return false;
+        }
+    }
+    if (*cursor == '.') {
+        ++cursor;
+        while (*cursor >= '0' && *cursor <= '9') {
+            digit = true;
+            const uint32_t value = (uint32_t)(*cursor++ - '0');
+            if (place == 0U && value != 0U) {
+                return false;
+            }
+            fraction += value * place;
+            place /= 10U;
+        }
+    }
+    const uint32_t units = whole * 1000U + fraction;
+    if (!digit || *cursor != '\0' || units > maximum) {
+        return false;
+    }
+    *out = units;
+    return true;
+}
+#endif
+
 static void usage(const char *program)
 {
     fprintf(stderr, "usage: %s --input TRACE.csv --output RESULT.csv "
-            "[--profile reference] [--touch reference]\n", program);
+            "[--profile reference] [--touch reference] "
+            "[--speed-percent 25..200] [--deadzone-deg 0..10] "
+            "[--exponent 1..4]\n", program);
 }
 
 int main(int argc, char **argv)
@@ -180,6 +222,9 @@ int main(int argc, char **argv)
     const char *output_path = NULL;
     const char *profile = "reference";
     const char *touch = "reference";
+#if defined(TM_REPLAY_PROFILES)
+    tm_app_tuning_t tuning = {0};
+#endif
     for (int i = 1; i < argc; i += 2) {
         if (i + 1 >= argc) {
             usage(argv[0]);
@@ -193,6 +238,30 @@ int main(int argc, char **argv)
             profile = argv[i + 1];
         } else if (strcmp(argv[i], "--touch") == 0) {
             touch = argv[i + 1];
+#if defined(TM_REPLAY_PROFILES)
+        } else if (strcmp(argv[i], "--speed-percent") == 0) {
+            uint64_t value;
+            if (tuning.set_speed || !parse_unsigned(argv[i + 1], 200U, &value)) {
+                usage(argv[0]);
+                return 2;
+            }
+            tuning.set_speed = true;
+            tuning.speed_percent = (uint32_t)value;
+        } else if (strcmp(argv[i], "--deadzone-deg") == 0) {
+            if (tuning.set_deadzone ||
+                !parse_milli_setting(argv[i + 1], 10000U, &tuning.deadzone_mdeg)) {
+                usage(argv[0]);
+                return 2;
+            }
+            tuning.set_deadzone = true;
+        } else if (strcmp(argv[i], "--exponent") == 0) {
+            if (tuning.set_exponent ||
+                !parse_milli_setting(argv[i + 1], 4000U, &tuning.exponent_milli)) {
+                usage(argv[0]);
+                return 2;
+            }
+            tuning.set_exponent = true;
+#endif
         } else {
             usage(argv[0]);
             return 2;
@@ -213,6 +282,19 @@ int main(int argc, char **argv)
             strcmp(touch, "adaptive") == 0, &config)) {
         fprintf(stderr, "unknown or invalid profile\n");
         return 2;
+    }
+    if (!tm_app_apply_tuning(&config, &tuning)) {
+        fprintf(stderr, "invalid tuning; use speed 25..200%%, deadzone 0..10 degrees, exponent 1..4\n");
+        return 2;
+    }
+    if (tuning.set_speed) {
+        fprintf(stderr, "override speed_percent=%" PRIu32 "\n", tuning.speed_percent);
+    }
+    if (tuning.set_deadzone) {
+        fprintf(stderr, "override deadzone_mdeg=%" PRIu32 "\n", tuning.deadzone_mdeg);
+    }
+    if (tuning.set_exponent) {
+        fprintf(stderr, "override exponent_milli=%" PRIu32 "\n", tuning.exponent_milli);
     }
 #else
     if (strcmp(profile, "reference") != 0 || strcmp(touch, "reference") != 0) {
@@ -378,7 +460,11 @@ int main(int argc, char **argv)
         } else if (touch_valid > 0 && !tm_app_on_touch(&state.app, raw, touch_us)) {
             tm_app_touch_error(&state.app);
         }
+#if defined(TM_REPLAY_PROFILES)
+        tm_app_service_at(&state.app, now_us);
+#else
         tm_app_service(&state.app);
+#endif
         tm_mouse_publish_result_t published = {0};
         bool generated = false;
         const bool due = report_col >= 0 ? report_flag != 0 :

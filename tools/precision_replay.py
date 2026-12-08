@@ -13,8 +13,10 @@ import json
 import math
 from pathlib import Path
 import random
+import shutil
 import statistics
 import subprocess
+import tempfile
 
 
 SCHEMA = [
@@ -268,6 +270,7 @@ def generate(out):
         })
     manifest = {
         "schema": "tiltmouse-replay-fixtures-v1", "generator": "tools/precision_replay.py",
+        "generator_sha256": digest(Path(__file__)),
         "seed_policy": "Python Random(9000 + fixed case index); bounded Gaussian noise",
         "interpretation": "Synthetic stimuli only. The reconstruction is not an archived raw trace.",
         "fixtures": entries,
@@ -363,6 +366,8 @@ def plot_case(case, stimulus, runs, out):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     fig, axes = plt.subplots(2, 2, figsize=(12, 7), constrained_layout=True)
     times = [int(row["timestamp_us"]) / 1e6 for row in stimulus]
+    has_buttons = any(int(row.get("expected_buttons", 0)) for row in stimulus)
+    two_axis = case == "two_axis_targeting"
     axes[0, 0].plot(times, [float(row["truth_roll_deg"]) for row in stimulus],
                     color="#222", linestyle="--", label="synthetic true roll")
     for profile, rows in runs.items():
@@ -377,11 +382,28 @@ def plot_case(case, stimulus, runs, out):
                 binned_time.append(times[start + 10])
                 rates.append(sum(int(row["accepted_dx"]) for row in block) / 0.08)
         axes[1, 0].plot(binned_time, rates, label=profile, color=color)
-        axes[1, 1].plot(times, [int(row["accepted_buttons"]) for row in rows], label=profile, color=color, alpha=0.8)
+        if two_axis:
+            axes[1, 1].plot([int(row["cursor_x"]) for row in rows],
+                            [int(row["cursor_y"]) for row in rows],
+                            label=profile, color=color, alpha=0.8)
+        elif has_buttons:
+            axes[1, 1].plot(times, [int(row["accepted_buttons"]) for row in rows],
+                            label=profile, color=color, alpha=0.8)
+        elif "velocity_x" in rows[0]:
+            axes[1, 1].plot(times, [float(row["velocity_x"]) for row in rows],
+                            label=profile, color=color, alpha=0.8)
     axes[0, 0].set(ylabel="Reconstructed roll (degrees)")
     axes[0, 1].set(ylabel="Simulated accepted cursor X (counts)")
     axes[1, 0].set(ylabel="Accepted X count rate (80 ms bins)", xlabel="Device time (seconds)")
-    axes[1, 1].set(ylabel="Full button state (0 / 1 / 2 / 3)", xlabel="Device time (seconds)")
+    if two_axis:
+        axes[1, 1].set(ylabel="Accepted cursor Y (counts)", xlabel="Accepted cursor X (counts)")
+        axes[1, 1].set_aspect("equal", adjustable="datalim")
+    elif has_buttons:
+        axes[1, 1].set(ylabel="Full button state", xlabel="Device time (seconds)",
+                        ylim=(-0.15, 3.15), yticks=[0, 1, 2, 3])
+    else:
+        axes[1, 1].set(ylabel="C velocity before quantization (counts/s)",
+                        xlabel="Device time (seconds)")
     for ax in axes.flat:
         ax.grid(alpha=0.2)
     axes[0, 0].legend(fontsize=8, ncols=2)
@@ -456,7 +478,7 @@ def inspect_trace(input_path, result_path, figure_path):
     plt.close(fig)
 
 
-def run(args):
+def compare_frozen(args):
     manifest = json.loads((args.fixtures / "manifest.json").read_text())
     args.out.mkdir(parents=True, exist_ok=True)
     raw_out = args.out / "outputs"
@@ -514,6 +536,17 @@ def run(args):
             plot_case(entry["name"], stimulus, runs, args.out)
     report = {"schema": "tiltmouse-precision-comparison-v1",
               "evidence": "Host synthetic replay; no physical or RF acceptance.",
+              "analysis_script_sha256": digest(Path(__file__)),
+              "metric_definitions": {
+                  "accepted_path_counts": "Sum of absolute accepted X plus absolute accepted Y counts (L1 path), not net travel or screen pixels.",
+                  "phase_counts": "Signed accepted X counts grouped by the fixture phase; Y is retained in the per-frame CSV.",
+                  "stationary_path_counts": "L1 accepted path only in phases labelled idle, after 2.5 seconds; disturbance phases such as bias_wander are excluded.",
+                  "orientation_rmse_deg": "Joint roll/pitch root mean square error against synthetic truth after 2.5 seconds while neutral is valid.",
+                  "first_output_delay_ms": "Phase start to first nonzero accepted integer count; includes fixture ramp, mapping and quantization, not hardware latency.",
+                  "post_return_motion_ms": "Phase start to last nonzero accepted integer count in each return phase, not an orientation settling threshold.",
+                  "phase_velocity": "Statistics of the production C X velocity observer before integer quantization; held between report slots.",
+                  "directional_symmetry_ratio": "Smaller/larger total absolute signed X phase displacement across matching _pos and _neg labels; not a sensor accuracy measure.",
+              },
               "runner_sha256": digest(args.runner), "fixture_manifest_sha256": digest(args.fixtures / "manifest.json"),
               "metrics": metrics, "frozen_reference_comparison": parity}
     (args.out / "comparison.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
@@ -525,6 +558,26 @@ def run(args):
     print(f"Compared {len(metrics)} case/profile pairs; outputs in {args.out}")
     if any(item["unexpected_different_frames"] for item in parity):
         raise RuntimeError("Reference replay changed beyond the explicit initial neutral status")
+
+
+def run(args):
+    # Each campaign uses immutable executable copies. A concurrent build must
+    # not silently compare different implementations under one binary hash.
+    with tempfile.TemporaryDirectory(prefix="tiltmouse-comparison-") as directory:
+        frozen = argparse.Namespace(**vars(args))
+        for name in ("runner", "baseline_runner"):
+            source = getattr(args, name)
+            if source is None:
+                continue
+            source = source.resolve()
+            before = digest(source)
+            destination = Path(directory) / name
+            shutil.copyfile(source, destination)
+            destination.chmod(0o700)
+            if digest(destination) != before or digest(source) != before:
+                raise RuntimeError(f"Executable changed while freezing: {source}")
+            setattr(frozen, name, destination)
+        compare_frozen(frozen)
 
 
 def main():

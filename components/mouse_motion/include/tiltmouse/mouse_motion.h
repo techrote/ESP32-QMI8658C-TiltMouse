@@ -22,6 +22,9 @@ typedef struct {
     float response_exponent;
     float gain_counts_per_s;
     float max_velocity_counts_per_s;
+    /* Optional continuous near-neutral control. Zero keeps TM-008 mapping. */
+    float soft_deadzone_deg;
+    float linear_gain_counts_per_s_per_deg;
 } tiltmouse_motion_axis_config_t;
 
 typedef struct {
@@ -29,11 +32,30 @@ typedef struct {
     tiltmouse_motion_axis_config_t y;
     float max_report_dt_s;
     uint8_t max_delta_per_report;
+    /* Zero disables all added filtering/residual-hysteresis behavior. The
+     * speed coefficient has units Hz/(degree/s); cutoff is bounded above. */
+    float min_cutoff_hz;
+    float max_cutoff_hz;
+    float speed_coefficient;
+    float derivative_cutoff_hz;
+    float neutral_hysteresis_deg;
 } tiltmouse_mouse_motion_config_t;
 
 typedef struct {
     float residual_x;
     float residual_y;
+    float previous_angle_x;
+    float previous_angle_y;
+    float filtered_angle_x;
+    float filtered_angle_y;
+    float filtered_speed_x;
+    float filtered_speed_y;
+    /* Exact post-filter request from the most recent successful step. */
+    float last_velocity_x;
+    float last_velocity_y;
+    bool filter_initialized;
+    bool engaged_x;
+    bool engaged_y;
 } tiltmouse_mouse_motion_state_t;
 
 typedef struct {

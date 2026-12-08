@@ -1,0 +1,15 @@
+{
+  "plot_tool_sha256": "3ea411c1c47e54c3c64e6cf412909356c32fcaaa52c7b95691173654a5582da4",
+  "input_archive_sha256": "35aa9156e09a2d619e0448125c47edb71f7bb79cd16964d64e9aa04c9052e6be",
+  "evidence": "Synthetic hosted C outputs; plots regenerated with explicit velocity and XY panels.",
+  "plots": {
+    "fine_targeting.svg": "785567d2919e01646c6be9359d152b0a15cc5d10bc9d9cc92ad49769011f14a9",
+    "gyro_disturbance.svg": "efe467e83336b437d8b0e720aeee001585d5d00154479dbe30dca32c363549b1",
+    "unit_norm_translation.svg": "f127bad4136d183eaa3c148f1bd99f604413500c9bc0e74869ce5bafd757699a",
+    "two_axis_targeting.svg": "a1f2af664f160f70fde06d3977fed1f5b1717831ad7947320a1394a38c7ef263",
+    "touch-comparison.svg": "cbcc28324f6516b8034bcfdc16f933db69bd3b6f1805b9532aee996b39f476c5"
+  },
+  "postprocessing": "Trailing spaces removed from SVG lines for repository text hygiene; plotted coordinates and values unchanged.",
+  "touch_plot_source_sha256": "3f5c30589a3d8a5845fd2c8fea423739e9241e35b5f2ca820327859b5eafc026",
+  "touch_plot_basis": "All17 scenario hashes and both-profile metrics independently match the checkpoint touch-comparison JSON."
+}

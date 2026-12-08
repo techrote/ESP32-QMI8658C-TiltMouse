@@ -1,5 +1,10 @@
 # Building and testing
 
+Precision-instrument builds use the same pinned SDK and dependency contract.
+See [profile configuration and build-only commands](PRECISION-009.md) and
+[exact-source artifact qualification](TM-009-FIRMWARE-EVIDENCE.md). The helper
+never flashes or opens a device; the owner-directed physical stop still applies.
+
 ## Pinned toolchain
 
 TM-001 pins:

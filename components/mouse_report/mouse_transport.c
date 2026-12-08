@@ -32,6 +32,7 @@ bool tm_mouse_transport_activate(
     transport->release_revision = 1u;
     transport->state_revision = 1u;
     transport->dirty = true;
+    transport->neutral_required = true;
     return true;
 }
 
@@ -54,6 +55,7 @@ bool tm_mouse_transport_begin_quiesce(tm_mouse_transport_t *transport)
         transport->fault_latched = true;
         transport->desired_buttons = 0u;
         transport->release_debt = TM_MOUSE_BUTTON_ALL;
+        transport->neutral_required = true;
         ++transport->state_revision;
         ++transport->release_revision;
         transport->dirty = true;
@@ -82,15 +84,17 @@ static tm_mouse_publish_result_t try_submit(
         return result;
     }
 
-    const bool barrier =
+    const bool barrier = transport->neutral_required ||
         (transport->desired_buttons & transport->release_debt) != 0u;
-    const uint8_t buttons = barrier
+    const uint8_t buttons = transport->neutral_required ? 0u : barrier
         ? (uint8_t)(transport->desired_buttons & ~transport->release_debt)
         : transport->desired_buttons;
     if (barrier) {
         dx = 0;
         dy = 0;
-        result.reason = TM_MOUSE_REASON_RELEASE_FIRST;
+        if (result.reason == TM_MOUSE_REASON_OK) {
+            result.reason = TM_MOUSE_REASON_RELEASE_FIRST;
+        }
     }
 
     if (dx == 0 && dy == 0 && !force_report && !transport->dirty &&
@@ -117,6 +121,7 @@ static tm_mouse_publish_result_t try_submit(
         (uint8_t)(transport->release_debt & ~buttons);
     transport->pending_state_revision = transport->state_revision;
     transport->pending_release_revision = transport->release_revision;
+    transport->pending_neutral = transport->neutral_required;
     transport->in_flight = true;
 
     if (!transport->sink.submit(transport->sink.context, &outgoing)) {
@@ -158,6 +163,7 @@ tm_mouse_publish_result_t tm_mouse_transport_publish(
         transport->fault_latched = true;
         transport->desired_buttons = 0u;
         transport->release_debt = TM_MOUSE_BUTTON_ALL;
+        transport->neutral_required = true;
         transport->dirty = true;
         return try_submit(transport, 0, 0, result, true);
     }
@@ -171,6 +177,7 @@ tm_mouse_publish_result_t tm_mouse_transport_publish(
         transport->fault_latched = true;
         transport->desired_buttons = 0u;
         transport->release_debt = TM_MOUSE_BUTTON_ALL;
+        transport->neutral_required = true;
         transport->dirty = true;
         return try_submit(transport, 0, 0, result, true);
     }
@@ -237,6 +244,9 @@ bool tm_mouse_transport_complete(
         transport->pending_release_revision == transport->release_revision) {
         transport->release_debt &=
             (uint8_t)~transport->pending_clear_mask;
+        if (transport->pending_neutral) {
+            transport->neutral_required = false;
+        }
     }
 
     if (success &&

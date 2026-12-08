@@ -13,12 +13,30 @@ typedef struct {
     float gyro_dps[3];
 } tiltmouse_imu_sample_t;
 
+typedef enum {
+    /* TM-008 implementation, including its original independent X/Y rates. */
+    TILTMOUSE_ORIENTATION_COMPLEMENTARY = 0,
+    TILTMOUSE_ORIENTATION_ADAPTIVE_COMPLEMENTARY,
+    /* Body-frame gravity propagation uses all three rates without inventing
+     * an observable yaw heading. Roll/pitch remain the public outputs. */
+    TILTMOUSE_ORIENTATION_GRAVITY_VECTOR,
+} tiltmouse_orientation_estimator_t;
+
 typedef struct {
     float complementary_tau_s;
     float accel_min_g;
     float accel_max_g;
     float max_dt_s;
     float angle_limit_deg;
+    tiltmouse_orientation_estimator_t estimator;
+    /* Adaptive estimators only. Trust fades continuously between these
+     * bounds. A small innovation floor permits eventual error recovery;
+     * implausible acceleration magnitude still receives zero correction. */
+    float accel_full_trust_error_g;
+    float accel_zero_trust_error_g;
+    float innovation_full_trust_deg;
+    float innovation_zero_trust_deg;
+    float innovation_min_trust;
 } tiltmouse_orientation_config_t;
 
 typedef enum {
@@ -48,6 +66,15 @@ typedef struct {
     float neutral_pitch_deg;
     bool initialized;
     bool neutral_valid;
+    /* A stale interval without usable acceleration cannot establish pose.
+     * Updates report GAP_REBASED and neutral capture fails until a usable
+     * gravity sample completes the rebase. */
+    bool gravity_rebase_pending;
+    float gravity_unit[3];
+    /* Measurement quality only; never silently moves the neutral pose. */
+    float accel_confidence;
+    /* Zero means not evaluated in the reference estimator. */
+    float accel_innovation_deg;
 } tiltmouse_orientation_state_t;
 
 tiltmouse_orientation_config_t tiltmouse_orientation_default_config(void);

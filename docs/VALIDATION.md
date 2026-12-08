@@ -1,5 +1,12 @@
 # Validation strategy
 
+Precision-instrument-009 extends these gates with exact-source firmware
+manifests, all selectable USB profiles, raw diagnostic isolation, frozen-source
+replay comparison and the pinned companion receiver's actual host components.
+The [integrated campaign](PRECISION-009.md) remains Experimental / Draft / HOLD.
+The [owner procedure](PRECISION-009-PHYSICAL.md) is not permission to resume
+hardware work and makes no claim of newly established USB/RF acceptance.
+
 ## Required automated checks
 
 TM-001 established these CI checks; later PRs preserve them:
@@ -89,8 +96,8 @@ The following require real hardware evidence and must not be inferred from CI.
 - X/Y axes correspond to intended board tilt;
 - neutral drift is acceptable;
 - cursor has no objectionable stepping/hunting;
-- GPIO1–3 reliably produces left state;
-- GPIO5–7 reliably produces right state;
+- GPIO5–7 reliably produces left state (TM-008 placement);
+- GPIO1–3 reliably produces right state (TM-008 placement);
 - GPIO4 never clicks;
 - hold/drag works;
 - clicking does not cause unacceptable cursor jumps.

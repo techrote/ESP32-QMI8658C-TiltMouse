@@ -7,4 +7,85 @@ menu "TiltMouse output"
         config TILTMOUSE_OUTPUT_ESPNOW
             bool "Provisioned ESP-NOW to faikeow receiver"
     endchoice
+
+    config TILTMOUSE_USB_DIAGNOSTICS
+        bool "USB HID + CDC telemetry for physical qualification"
+        depends on TILTMOUSE_OUTPUT_USB
+        select TINYUSB_CDC_ENABLED
+        default n
+        help
+            Add a diagnostic serial interface and redirect the existing bounded
+            application logs to it. Normal wired firmware remains mouse-only.
+            This interface accepts no application commands or synthetic input.
+
+    config TILTMOUSE_SENSOR_INDICATOR
+        bool "Very dim tilt dot for USB physical qualification"
+        depends on TILTMOUSE_USB_DIAGNOSTICS
+        default n
+        help
+            Drive the GPIO14 matrix with at most one colour channel at code 1
+            on one pixel. A blue dot means calibration/freshness is pending;
+            green shows recentered tilt. Updates are bounded and nonblocking.
+            Normal USB and ESP-NOW defaults keep the matrix data quiescent.
+endmenu
+
+menu "TiltMouse precision profiles (experimental)"
+    choice TILTMOUSE_PROFILE
+        prompt "Motion profile"
+        default TILTMOUSE_PROFILE_REFERENCE
+        config TILTMOUSE_PROFILE_REFERENCE
+            bool "Reference: physically motivated TM-008 defaults"
+        config TILTMOUSE_PROFILE_PRECISION
+            bool "Precision desktop: fine movement and continuous onset"
+        config TILTMOUSE_PROFILE_RAPID
+            bool "Rapid navigation: higher speed with bounded filtering"
+        config TILTMOUSE_PROFILE_STEADY
+            bool "Steady: stronger low-motion/tremor filtering"
+        config TILTMOUSE_PROFILE_ADAPTIVE
+            bool "Adaptive: gravity-vector fusion and robust startup experiment"
+    endchoice
+
+    choice TILTMOUSE_TOUCH_PROFILE
+        prompt "Touch conditioning (independent of motion)"
+        default TILTMOUSE_TOUCH_REFERENCE
+        config TILTMOUSE_TOUCH_REFERENCE
+            bool "Reference thresholds and fusion"
+        config TILTMOUSE_TOUCH_ADAPTIVE
+            bool "Experimental bounded common-mode rejection"
+    endchoice
+
+    config TILTMOUSE_CUSTOM_TUNING
+        bool "Override selected profile speed, deadzone and curve"
+        default n
+        help
+            These are explicit build settings, not physically qualified defaults.
+            Adjust through menuconfig without editing C source. Axis directions,
+            GPIO assignment, HID descriptor and wireless contract remain fixed.
+
+    config TILTMOUSE_SPEED_PERCENT
+        int "Speed relative to selected profile (percent)"
+        depends on TILTMOUSE_CUSTOM_TUNING
+        range 25 200
+        default 100
+
+    config TILTMOUSE_DEADZONE_MDEG
+        int "Both-axis deadzone (millidegrees)"
+        depends on TILTMOUSE_CUSTOM_TUNING
+        range 0 10000
+        default 3000
+
+    config TILTMOUSE_EXPONENT_MILLI
+        int "Both-axis response exponent (thousandths)"
+        depends on TILTMOUSE_CUSTOM_TUNING
+        range 1000 4000
+        default 1600
+
+    config TILTMOUSE_RAW_STREAM
+        bool "Bounded raw sensor replay stream over diagnostic CDC"
+        depends on TILTMOUSE_USB_DIAGNOSTICS
+        default n
+        help
+            Diagnostic-only capture of existing acquisitions, with a bounded
+            nonblocking writer and loss counters. No extra sensor acquisitions
+            or application input commands. Capture overhead needs owner testing.
 endmenu

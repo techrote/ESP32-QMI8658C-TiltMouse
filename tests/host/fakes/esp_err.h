@@ -6,5 +6,6 @@ enum {
     ESP_FAIL = -1,
     ESP_ERR_INVALID_ARG = 0x102,
     ESP_ERR_INVALID_STATE = 0x103,
+    ESP_ERR_TIMEOUT = 0x107,
 };
 #endif

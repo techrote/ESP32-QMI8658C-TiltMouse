@@ -1,0 +1,2 @@
+# Conservative default: the established TM-008 finite-input response.
+CONFIG_TILTMOUSE_PROFILE_REFERENCE=y

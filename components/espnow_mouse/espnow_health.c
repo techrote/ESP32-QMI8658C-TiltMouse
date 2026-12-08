@@ -5,6 +5,7 @@
 #define TM_ESPNOW_FAILURE_THRESHOLD 3u
 #define TM_ESPNOW_INITIAL_BACKOFF_US UINT64_C(50000)
 #define TM_ESPNOW_MAX_BACKOFF_US UINT64_C(1000000)
+#define TM_ESPNOW_CALLBACK_TIMEOUT_US UINT64_C(100000)
 
 tm_espnow_health_config_t tm_espnow_health_default_config(void)
 {
@@ -12,6 +13,7 @@ tm_espnow_health_config_t tm_espnow_health_default_config(void)
         .failure_threshold = TM_ESPNOW_FAILURE_THRESHOLD,
         .initial_backoff_us = TM_ESPNOW_INITIAL_BACKOFF_US,
         .max_backoff_us = TM_ESPNOW_MAX_BACKOFF_US,
+        .callback_timeout_us = TM_ESPNOW_CALLBACK_TIMEOUT_US,
     };
 }
 
@@ -19,7 +21,8 @@ static bool config_valid(const tm_espnow_health_config_t *config)
 {
     return config != NULL && config->failure_threshold > 0u &&
            config->initial_backoff_us > 0u &&
-           config->max_backoff_us >= config->initial_backoff_us;
+           config->max_backoff_us >= config->initial_backoff_us &&
+           config->callback_timeout_us > 0u;
 }
 
 bool tm_espnow_health_init(
@@ -66,15 +69,19 @@ void tm_espnow_health_submit(
             ++health->immediate_failures;
         }
         note_failure(health, now_us);
+    } else if (!health->awaiting_callback) {
+        health->awaiting_callback = true;
+        health->pending_since_us = now_us;
     }
 }
 
-void tm_espnow_health_callback(
+bool tm_espnow_health_callback(
     tm_espnow_health_t *health, bool success, uint64_t now_us)
 {
-    if (health == NULL) {
-        return;
+    if (health == NULL || !health->awaiting_callback) {
+        return false;
     }
+    health->awaiting_callback = false;
     if (success) {
         if (health->callback_successes != UINT32_MAX) {
             ++health->callback_successes;
@@ -83,12 +90,36 @@ void tm_espnow_health_callback(
         health->recovery_pending = false;
         health->next_recovery_us = 0u;
         health->backoff_us = health->config.initial_backoff_us;
-        return;
+        return true;
     }
     if (health->callback_failures != UINT32_MAX) {
         ++health->callback_failures;
     }
     note_failure(health, now_us);
+    return true;
+}
+
+bool tm_espnow_health_poll(tm_espnow_health_t *health, uint64_t now_us)
+{
+    if (health == NULL || !health->awaiting_callback) {
+        return false;
+    }
+    if (now_us >= health->pending_since_us &&
+        now_us - health->pending_since_us < health->config.callback_timeout_us) {
+        return false;
+    }
+    health->awaiting_callback = false;
+    if (health->callback_timeouts != UINT32_MAX) {
+        ++health->callback_timeouts;
+    }
+    note_failure(health, now_us);
+    /* No additional sends can be attempted while the missing callback owns
+     * the only pending slot; waiting for three failures would deadlock. */
+    if (!health->recovery_pending) {
+        health->recovery_pending = true;
+        health->next_recovery_us = saturating_add(now_us, health->backoff_us);
+    }
+    return true;
 }
 
 bool tm_espnow_health_recovery_due(
@@ -115,6 +146,7 @@ void tm_espnow_health_recovery_result(
         health->recovery_pending = false;
         health->next_recovery_us = 0u;
         health->backoff_us = health->config.initial_backoff_us;
+        health->awaiting_callback = false;
         return;
     }
     if (health->recovery_failures != UINT32_MAX) {

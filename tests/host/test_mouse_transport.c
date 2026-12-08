@@ -80,6 +80,9 @@ static void test_busy_and_no_stale_replay(void)
     fake_t fake = {.ready = true, .accepts = true};
     tm_mouse_transport_t pub = {0};
     activate(&pub, &fake, TM_MOUSE_TRANSPORT_USB);
+    (void)tm_mouse_transport_service(&pub, TM_MOUSE_TRANSPORT_USB);
+    complete(&pub, true);
+    fake.count = 0u;
     tm_mouse_report_t r = report(12, -7, 0u);
     tm_mouse_publish_result_t result = tm_mouse_transport_publish(
         &pub, TM_MOUSE_TRANSPORT_USB, &r, 100u, 200u);

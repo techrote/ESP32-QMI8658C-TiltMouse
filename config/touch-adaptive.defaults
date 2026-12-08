@@ -1,0 +1,2 @@
+# Independent experimental touch selection; physical button mapping is fixed.
+CONFIG_TILTMOUSE_TOUCH_ADAPTIVE=y

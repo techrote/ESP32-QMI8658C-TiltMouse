@@ -1,0 +1,5729 @@
+{
+  "schema": "tiltmouse-precision-comparison-v1",
+  "evidence": "Host synthetic replay; no physical or RF acceptance.",
+  "runner_sha256": "e6fc8b1516b3a832f524463574b7ac8dad1b9ba5057d3ae10225f317932dd562",
+  "fixture_manifest_sha256": "e67a548758bc8f15483a76563ca36cf1d9681761749f83665d7c4aee508638f3",
+  "metrics": [
+    {
+      "case": "stationary",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "ebecf50fb9b91fa72c28ea8ad27cdb1c4c112ccb637f09bf0f02e8db7c17d088",
+      "frames": 16250,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 8087,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004079351716312332,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "stationary",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "09682d4819dfc25f1de90210c4217074f8d46345fd46054504f40b61289ace4c",
+      "frames": 16250,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 8087,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004079351716312332,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "stationary",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "09682d4819dfc25f1de90210c4217074f8d46345fd46054504f40b61289ace4c",
+      "frames": 16250,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 8087,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004079351716312332,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "stationary",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "09682d4819dfc25f1de90210c4217074f8d46345fd46054504f40b61289ace4c",
+      "frames": 16250,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 8087,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004079351716312332,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "stationary",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "3e28c4c0708e88178683ea5c24ea3fffd8b4824c673d274c76d2cb3b73737b12",
+      "frames": 16250,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 8087,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0040793566923049834,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "fine_targeting",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "4074eadaa99894e5a5c545e10cf45749bf8ef542ca7be8a6e36632799dff627e",
+      "frames": 5500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 18,
+      "accepted_path_counts": 18,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.008213193834426242,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "fine_pos": 0,
+        "return": 0,
+        "fine_neg": 0,
+        "small_pos": -9,
+        "small_neg": 9
+      },
+      "first_output_delay_ms": {
+        "fine_pos:3": null,
+        "fine_neg:6": null,
+        "small_pos:9": 420.0,
+        "small_neg:12": 668.0
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "fine_pos": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0020786729124999993,
+          "std_x_counts_per_s": 0.4287891913535164,
+          "peak_abs_x_counts_per_s": 3.60264349
+        },
+        "fine_neg": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "small_pos": {
+          "mean_x_counts_per_s": -3.2788516448648,
+          "std_x_counts_per_s": 0.6644771712329878,
+          "peak_abs_x_counts_per_s": 3.45118403
+        },
+        "small_neg": {
+          "mean_x_counts_per_s": 3.4242986970941334,
+          "std_x_counts_per_s": 0.6918648424672316,
+          "peak_abs_x_counts_per_s": 3.61006045
+        }
+      },
+      "directional_symmetry_ratio": 1.0,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "fine_targeting",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "671b1818fff7dcc7e4cf7430cab87a40af6b76488c4699c5b9db481aded3ffef",
+      "frames": 5500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 125,
+      "accepted_path_counts": 125,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.008213193834426242,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "fine_pos": -10,
+        "return": 0,
+        "fine_neg": 10,
+        "small_pos": -51,
+        "small_neg": 52
+      },
+      "first_output_delay_ms": {
+        "fine_pos:3": 396.0,
+        "fine_neg:6": 388.0,
+        "small_pos:9": 164.0,
+        "small_neg:12": 164.0
+      },
+      "post_return_motion_ms": {
+        "return:10": 20.0,
+        "return:13": 44.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "fine_pos": {
+          "mean_x_counts_per_s": -3.4646988991733334,
+          "std_x_counts_per_s": 0.6668406407466827,
+          "peak_abs_x_counts_per_s": 3.6355412
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.010932708418724995,
+          "std_x_counts_per_s": 3.5534883417328706,
+          "peak_abs_x_counts_per_s": 18.095211
+        },
+        "fine_neg": {
+          "mean_x_counts_per_s": 3.5648654213048,
+          "std_x_counts_per_s": 0.6833708551704649,
+          "peak_abs_x_counts_per_s": 3.73682857
+        },
+        "small_pos": {
+          "mean_x_counts_per_s": -17.178175908336,
+          "std_x_counts_per_s": 3.1076316141769205,
+          "peak_abs_x_counts_per_s": 17.8927345
+        },
+        "small_neg": {
+          "mean_x_counts_per_s": 17.377739742096,
+          "std_x_counts_per_s": 3.1344690219847533,
+          "peak_abs_x_counts_per_s": 18.1088409
+        }
+      },
+      "directional_symmetry_ratio": 0.9838709677419355,
+      "final_cursor_x": 1,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "fine_targeting",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "cde38e5a41eab8a2c930d1d78d07631398c16e07898bc9b7bec4488e64704961",
+      "frames": 5500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 183,
+      "accepted_path_counts": 183,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.008213193834426242,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "fine_pos": 0,
+        "return": -1,
+        "fine_neg": 0,
+        "small_pos": -89,
+        "small_neg": 91
+      },
+      "first_output_delay_ms": {
+        "fine_pos:3": null,
+        "fine_neg:6": null,
+        "small_pos:9": 148.0,
+        "small_neg:12": 148.0
+      },
+      "post_return_motion_ms": {
+        "return:10": 52.0,
+        "return:13": 28.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "fine_pos": {
+          "mean_x_counts_per_s": -0.03027418061512,
+          "std_x_counts_per_s": 0.007435804943752005,
+          "peak_abs_x_counts_per_s": 0.0364651978
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.014463288622775012,
+          "std_x_counts_per_s": 5.266934160890271,
+          "peak_abs_x_counts_per_s": 31.7150211
+        },
+        "fine_neg": {
+          "mean_x_counts_per_s": 0.05066501534509334,
+          "std_x_counts_per_s": 0.012026979733727024,
+          "peak_abs_x_counts_per_s": 0.0587489083
+        },
+        "small_pos": {
+          "mean_x_counts_per_s": -29.839243763701333,
+          "std_x_counts_per_s": 5.739770481682624,
+          "peak_abs_x_counts_per_s": 31.180542
+        },
+        "small_neg": {
+          "mean_x_counts_per_s": 30.361190195138665,
+          "std_x_counts_per_s": 5.825281161720728,
+          "peak_abs_x_counts_per_s": 31.7474022
+        }
+      },
+      "directional_symmetry_ratio": 0.978021978021978,
+      "final_cursor_x": 1,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "fine_targeting",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "48a6a5d297764c82b103e2fa3489fbf78ef8c6402bf62eae838c860c48510eb9",
+      "frames": 5500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 28,
+      "accepted_path_counts": 28,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.008213193834426242,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "fine_pos": 0,
+        "return": -1,
+        "fine_neg": 0,
+        "small_pos": -13,
+        "small_neg": 14
+      },
+      "first_output_delay_ms": {
+        "fine_pos:3": null,
+        "fine_neg:6": null,
+        "small_pos:9": 412.0,
+        "small_neg:12": 404.0
+      },
+      "post_return_motion_ms": {
+        "return:10": 68.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "fine_pos": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.003527267753500001,
+          "std_x_counts_per_s": 0.9766377259981694,
+          "peak_abs_x_counts_per_s": 5.03166008
+        },
+        "fine_neg": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "small_pos": {
+          "mean_x_counts_per_s": -4.563957425361333,
+          "std_x_counts_per_s": 1.1369219932448078,
+          "peak_abs_x_counts_per_s": 4.92699337
+        },
+        "small_neg": {
+          "mean_x_counts_per_s": 4.664634909716266,
+          "std_x_counts_per_s": 1.1575522953293529,
+          "peak_abs_x_counts_per_s": 5.04090214
+        }
+      },
+      "directional_symmetry_ratio": 0.9285714285714286,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "fine_targeting",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "b4e5122c6960bf8b14e871aca05059dc3015d43bfb7d512c21933360f5c5c5ee",
+      "frames": 5500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 135,
+      "accepted_path_counts": 135,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.008218887922541088,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "fine_pos": -8,
+        "return": -1,
+        "fine_neg": 9,
+        "small_pos": -57,
+        "small_neg": 58
+      },
+      "first_output_delay_ms": {
+        "fine_pos:3": 468.0,
+        "fine_neg:6": 452.0,
+        "small_pos:9": 172.0,
+        "small_neg:12": 172.0
+      },
+      "post_return_motion_ms": {
+        "return:10": 76.0,
+        "return:13": 28.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "fine_pos": {
+          "mean_x_counts_per_s": -2.9269887451232,
+          "std_x_counts_per_s": 0.6202139907054925,
+          "peak_abs_x_counts_per_s": 3.10268188
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.012824068089750017,
+          "std_x_counts_per_s": 4.044419704225987,
+          "peak_abs_x_counts_per_s": 20.3526173
+        },
+        "fine_neg": {
+          "mean_x_counts_per_s": 3.0387336020014692,
+          "std_x_counts_per_s": 0.6412377971801337,
+          "peak_abs_x_counts_per_s": 3.2161057
+        },
+        "small_pos": {
+          "mean_x_counts_per_s": -19.209545266008533,
+          "std_x_counts_per_s": 3.6913725280314345,
+          "peak_abs_x_counts_per_s": 20.1042004
+        },
+        "small_neg": {
+          "mean_x_counts_per_s": 19.454046444252,
+          "std_x_counts_per_s": 3.7281622835956245,
+          "peak_abs_x_counts_per_s": 20.3703556
+        }
+      },
+      "directional_symmetry_ratio": 0.9701492537313433,
+      "final_cursor_x": 1,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "rapid_navigation",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "ce6ed23a78a9f32c223d1207ec719661fb0d3429755427b130927285fa8026c0",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 2930,
+      "accepted_path_counts": 2930,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.055083781851259825,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "rapid_pos": -1442,
+        "return": 1,
+        "rapid_neg": 1445
+      },
+      "first_output_delay_ms": {
+        "rapid_pos:3": 52.0,
+        "rapid_neg:6": 60.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 60.0,
+        "return:7": 76.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "rapid_pos": {
+          "mean_x_counts_per_s": -480.14205495368,
+          "std_x_counts_per_s": 71.47595700722945,
+          "peak_abs_x_counts_per_s": 493.503082
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.03046755101333326,
+          "std_x_counts_per_s": 76.49987529545693,
+          "peak_abs_x_counts_per_s": 494.846863
+        },
+        "rapid_neg": {
+          "mean_x_counts_per_s": 481.50445971554666,
+          "std_x_counts_per_s": 71.64824444593079,
+          "peak_abs_x_counts_per_s": 494.870453
+        }
+      },
+      "directional_symmetry_ratio": 0.9979238754325259,
+      "final_cursor_x": 4,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "rapid_navigation",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "272ea07c4cd6bcdfdc1e5b691010437eacb453a9386a50f3cb4444e0814d61d4",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 2812,
+      "accepted_path_counts": 2812,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.055083781851259825,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "rapid_pos": -1377,
+        "return": 0,
+        "rapid_neg": 1381
+      },
+      "first_output_delay_ms": {
+        "rapid_pos:3": 60.0,
+        "rapid_neg:6": 60.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 108.0,
+        "return:7": 100.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "rapid_pos": {
+          "mean_x_counts_per_s": -458.53855133991465,
+          "std_x_counts_per_s": 73.53650356088033,
+          "peak_abs_x_counts_per_s": 473.392334
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.03518799334933339,
+          "std_x_counts_per_s": 83.51596880959403,
+          "peak_abs_x_counts_per_s": 474.7276
+        },
+        "rapid_neg": {
+          "mean_x_counts_per_s": 459.856878636824,
+          "std_x_counts_per_s": 73.72109762455271,
+          "peak_abs_x_counts_per_s": 474.738708
+        }
+      },
+      "directional_symmetry_ratio": 0.997103548153512,
+      "final_cursor_x": 4,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "rapid_navigation",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "3aa658042cfc930fbad05aebd1c021725006a8ae5ba2a2a9319c0b0f77dfd90f",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 6140,
+      "accepted_path_counts": 6140,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.055083781851259825,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "rapid_pos": -3011,
+        "return": 1,
+        "rapid_neg": 3018
+      },
+      "first_output_delay_ms": {
+        "rapid_pos:3": 52.0,
+        "rapid_neg:6": 52.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 92.0,
+        "return:7": 92.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "rapid_pos": {
+          "mean_x_counts_per_s": -1002.3246664413866,
+          "std_x_counts_per_s": 154.4407403806878,
+          "peak_abs_x_counts_per_s": 1032.18018
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.06786913599893385,
+          "std_x_counts_per_s": 178.44877943275006,
+          "peak_abs_x_counts_per_s": 1034.72485
+        },
+        "rapid_neg": {
+          "mean_x_counts_per_s": 1004.86075332376,
+          "std_x_counts_per_s": 154.7653547766294,
+          "peak_abs_x_counts_per_s": 1034.75293
+        }
+      },
+      "directional_symmetry_ratio": 0.9976805831676607,
+      "final_cursor_x": 8,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "rapid_navigation",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "93e4bb72b2954a85e6f9dc6083636f82753d4b86d63d3c29ab0af30880f11774",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 2414,
+      "accepted_path_counts": 2414,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.055083781851259825,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "rapid_pos": -1178,
+        "return": 0,
+        "rapid_neg": 1182
+      },
+      "first_output_delay_ms": {
+        "rapid_pos:3": 84.0,
+        "rapid_neg:6": 84.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 100.0,
+        "return:7": 100.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "rapid_pos": {
+          "mean_x_counts_per_s": -392.38490009509866,
+          "std_x_counts_per_s": 71.81447515907449,
+          "peak_abs_x_counts_per_s": 409.205933
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.03883024162399992,
+          "std_x_counts_per_s": 78.65729092145985,
+          "peak_abs_x_counts_per_s": 410.576904
+        },
+        "rapid_neg": {
+          "mean_x_counts_per_s": 393.683204341472,
+          "std_x_counts_per_s": 72.03405784269731,
+          "peak_abs_x_counts_per_s": 410.576904
+        }
+      },
+      "directional_symmetry_ratio": 0.9966159052453468,
+      "final_cursor_x": 4,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "rapid_navigation",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "1cc90cc43d0f5ea934b456015b2013462aa177730ff5273115d03da711d7a38c",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 3705,
+      "accepted_path_counts": 3705,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.055094793615358156,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "rapid_pos": -1814,
+        "return": -1,
+        "rapid_neg": 1820
+      },
+      "first_output_delay_ms": {
+        "rapid_pos:3": 60.0,
+        "rapid_neg:6": 60.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 100.0,
+        "return:7": 84.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "rapid_pos": {
+          "mean_x_counts_per_s": -604.0894923978134,
+          "std_x_counts_per_s": 98.01500113592739,
+          "peak_abs_x_counts_per_s": 623.923035
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.046902080613333445,
+          "std_x_counts_per_s": 111.67270249595441,
+          "peak_abs_x_counts_per_s": 625.733093
+        },
+        "rapid_neg": {
+          "mean_x_counts_per_s": 605.8612237445067,
+          "std_x_counts_per_s": 98.27127431540183,
+          "peak_abs_x_counts_per_s": 625.740112
+        }
+      },
+      "directional_symmetry_ratio": 0.9967032967032967,
+      "final_cursor_x": 5,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tremor",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "a96dc81bcd0acb79d1ad7d8465c9dc4e173d99c434911f9eca302a93516e7f7a",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 40,
+      "accepted_path_counts": 40,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.042340714581322735,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tremor_onset": 0,
+        "tremor_hold": -40,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "tremor_onset:3": null,
+        "tremor_hold:4": 224.0
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tremor_onset": {
+          "mean_x_counts_per_s": -0.6335847673626667,
+          "std_x_counts_per_s": 1.1333054813657786,
+          "peak_abs_x_counts_per_s": 3.49342752
+        },
+        "tremor_hold": {
+          "mean_x_counts_per_s": -5.265905219310433,
+          "std_x_counts_per_s": 5.215492984044991,
+          "peak_abs_x_counts_per_s": 14.358098
+        },
+        "return": {
+          "mean_x_counts_per_s": -0.06962003480426099,
+          "std_x_counts_per_s": 0.432971207306865,
+          "peak_abs_x_counts_per_s": 3.56418228
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -40,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tremor",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "fc9270a3fe177fbb87e1157f88b5ed110df871fc4a9a9ba6932c436a7ce9ccc0",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 146,
+      "accepted_path_counts": 146,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.042340714581322735,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tremor_onset": -1,
+        "tremor_hold": -142,
+        "return": -3
+      },
+      "first_output_delay_ms": {
+        "tremor_onset:3": 252.0,
+        "tremor_hold:4": 8.0
+      },
+      "post_return_motion_ms": {
+        "return:5": 180.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tremor_onset": {
+          "mean_x_counts_per_s": -5.868888105741867,
+          "std_x_counts_per_s": 6.1005626788173055,
+          "peak_abs_x_counts_per_s": 17.1389332
+        },
+        "tremor_hold": {
+          "mean_x_counts_per_s": -18.42269800322078,
+          "std_x_counts_per_s": 5.5953201833672725,
+          "peak_abs_x_counts_per_s": 26.9518509
+        },
+        "return": {
+          "mean_x_counts_per_s": -0.832366227229028,
+          "std_x_counts_per_s": 3.2977760586358413,
+          "peak_abs_x_counts_per_s": 17.9661922
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -146,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tremor",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "de91558a0fda86af4065d90ba35c941160238d09f70f0a6243814aeda4f2c8e5",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 261,
+      "accepted_path_counts": 261,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.042340714581322735,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tremor_onset": -2,
+        "tremor_hold": -255,
+        "return": -4
+      },
+      "first_output_delay_ms": {
+        "tremor_onset:3": 244.0,
+        "tremor_hold:4": 16.0
+      },
+      "post_return_motion_ms": {
+        "return:5": 156.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tremor_onset": {
+          "mean_x_counts_per_s": -8.160039572954666,
+          "std_x_counts_per_s": 10.773473716105341,
+          "peak_abs_x_counts_per_s": 30.3840714
+        },
+        "tremor_hold": {
+          "mean_x_counts_per_s": -33.15417908987013,
+          "std_x_counts_per_s": 16.859271660327472,
+          "peak_abs_x_counts_per_s": 59.2182579
+        },
+        "return": {
+          "mean_x_counts_per_s": -1.0905958159390146,
+          "std_x_counts_per_s": 5.074298913957564,
+          "peak_abs_x_counts_per_s": 31.4388847
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -261,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tremor",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "89253bbb584325a1d436807f2cea67cf938effd1946f4dd62642e355af645c2a",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 39,
+      "accepted_path_counts": 39,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.042340714581322735,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tremor_onset": 0,
+        "tremor_hold": -39,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "tremor_onset:3": null,
+        "tremor_hold:4": 216.0
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tremor_onset": {
+          "mean_x_counts_per_s": -0.36059296790084,
+          "std_x_counts_per_s": 0.7329672081666313,
+          "peak_abs_x_counts_per_s": 2.63632965
+        },
+        "tremor_hold": {
+          "mean_x_counts_per_s": -5.075178700228571,
+          "std_x_counts_per_s": 1.390547159229691,
+          "peak_abs_x_counts_per_s": 7.1838069
+        },
+        "return": {
+          "mean_x_counts_per_s": -0.2121302681153129,
+          "std_x_counts_per_s": 0.9066694867518312,
+          "peak_abs_x_counts_per_s": 5.04631424
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -39,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tremor",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "648d4a0a14db2cfbb78dd3a0e6a8b19bc6f95ca0b2dd618b76e7de7283f20225",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 163,
+      "accepted_path_counts": 163,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0423398007089118,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tremor_onset": -1,
+        "tremor_hold": -159,
+        "return": -3
+      },
+      "first_output_delay_ms": {
+        "tremor_onset:3": 260.0,
+        "tremor_hold:4": 16.0
+      },
+      "post_return_motion_ms": {
+        "return:5": 116.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tremor_onset": {
+          "mean_x_counts_per_s": -5.5924117313706665,
+          "std_x_counts_per_s": 6.449018290963413,
+          "peak_abs_x_counts_per_s": 18.4336205
+        },
+        "tremor_hold": {
+          "mean_x_counts_per_s": -20.66438187298701,
+          "std_x_counts_per_s": 5.793515129418757,
+          "peak_abs_x_counts_per_s": 29.4173431
+        },
+        "return": {
+          "mean_x_counts_per_s": -0.9419377944540079,
+          "std_x_counts_per_s": 3.7499702535471418,
+          "peak_abs_x_counts_per_s": 20.2350826
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -163,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "translation",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "64b959d1b393ac49163199e8edc66ee078d0d8be573d281d5f84c8c438abd3cd",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 166,
+      "accepted_path_counts": 166,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 3.329645955788649,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "translation:3": 188.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 756.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": -166,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "translation",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "b2ef51dd97f3cd51ab6cfc58fc0f0d7d7a85d0cc4dfdeca7225cfd15d80badc1",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 180,
+      "accepted_path_counts": 180,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 3.329645955788649,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "translation:3": 140.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 1372.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": -180,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "translation",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "4f18de7cfaa8c212ac7599b15351b192544a76c9cc974589158b5f04a4634b7e",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 419,
+      "accepted_path_counts": 419,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 3.329645955788649,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "translation:3": 124.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 1004.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": -419,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "translation",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "e6210d97259606ca5ea58dcc32a0cb53627c0a901671c458739c04d8dcf26c52",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 116,
+      "accepted_path_counts": 116,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 3.329645955788649,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "translation:3": 252.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 804.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": -116,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "translation",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "aaa6cdb47e82744df569508d055c63a00d14519714f182694b747916bd4dad5b",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.12078439086705332,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "translation:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "unit_norm_translation",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "62c67ad66042139f37c60b725e01904b0c31f7add2155dfb3a4f1aa61978e338",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 109,
+      "accepted_path_counts": 109,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 2.76325710426974,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": -77,
+        "return": -32
+      },
+      "first_output_delay_ms": {
+        "translation:3": 228.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 564.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": -76.86994670473126,
+          "std_x_counts_per_s": 53.82216619957599,
+          "peak_abs_x_counts_per_s": 158.8741
+        },
+        "return": {
+          "mean_x_counts_per_s": -10.867201356284534,
+          "std_x_counts_per_s": 28.921222064230317,
+          "peak_abs_x_counts_per_s": 158.8741
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -109,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "unit_norm_translation",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "3858a0ac86366ae354c251819597d9efc2740dca3c1d8cb3474fd9766914c6f4",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 128,
+      "accepted_path_counts": 128,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 2.76325710426974,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": -81,
+        "return": -47
+      },
+      "first_output_delay_ms": {
+        "translation:3": 156.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 1324.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": -80.9347924553752,
+          "std_x_counts_per_s": 49.951859738273164,
+          "peak_abs_x_counts_per_s": 155.646774
+        },
+        "return": {
+          "mean_x_counts_per_s": -15.747018188308632,
+          "std_x_counts_per_s": 32.43514444660688,
+          "peak_abs_x_counts_per_s": 155.646774
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -128,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "unit_norm_translation",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "de66bd7c5f8e05197bbd8762a5d55270c789eb6853b4bfb187fff09b96fe37e8",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 296,
+      "accepted_path_counts": 296,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 2.76325710426974,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": -197,
+        "return": -99
+      },
+      "first_output_delay_ms": {
+        "translation:3": 148.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 852.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": -195.5260974665648,
+          "std_x_counts_per_s": 123.69127463284572,
+          "peak_abs_x_counts_per_s": 375.629089
+        },
+        "return": {
+          "mean_x_counts_per_s": -33.69514304630516,
+          "std_x_counts_per_s": 76.89403655250626,
+          "peak_abs_x_counts_per_s": 375.629089
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -296,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "unit_norm_translation",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "fa5f0362a9551afbbd5e8e374600f207525885f0ebce0db82f123d06eef12f2e",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 75,
+      "accepted_path_counts": 75,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 2.76325710426974,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": -46,
+        "return": -29
+      },
+      "first_output_delay_ms": {
+        "translation:3": 284.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 764.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": -46.14362610010833,
+          "std_x_counts_per_s": 35.51148384968754,
+          "peak_abs_x_counts_per_s": 105.068237
+        },
+        "return": {
+          "mean_x_counts_per_s": -9.708554377621065,
+          "std_x_counts_per_s": 23.283923660698658,
+          "peak_abs_x_counts_per_s": 105.268433
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -75,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "unit_norm_translation",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "4e4d3d6c8d154b9103528fb02ff79c2b5a034783849c755ba1157b0c56e85678",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.10915561749524999,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "translation": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "translation:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "translation": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "impact",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "650348ab05a8d9a84f16cc2f5acd8045dc763b9c060366fb4ac3f7eb6c50654f",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.06941476260779145,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "impact": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "impact:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "impact": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "impact",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "e0df3c127e3c9cda2f3434f1e8ffef7b8a34f831401dbb2fa269d77e18e05097",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.06941476260779145,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "impact": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "impact:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "impact": {
+          "mean_x_counts_per_s": -1.194006487375,
+          "std_x_counts_per_s": 1.0043563244919205,
+          "peak_abs_x_counts_per_s": 2.29015398
+        },
+        "return": {
+          "mean_x_counts_per_s": -0.0016626474272237197,
+          "std_x_counts_per_s": 0.0356673265837676,
+          "peak_abs_x_counts_per_s": 0.952009559
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "impact",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "70b4ee37b0e56abdcb85d2a284175273a66632146a8da9eef400f91ef33abcd0",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.06941476260779145,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "impact": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "impact:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "impact": {
+          "mean_x_counts_per_s": -0.010862300465,
+          "std_x_counts_per_s": 0.016980414566611226,
+          "peak_abs_x_counts_per_s": 0.0401823856
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "impact",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "79dcd3212c7246e7c7141b7dca17c2ff365e6cf79f369ffdf7a7140711a2ab9d",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.06941476260779145,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "impact": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "impact:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "impact": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "impact",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "c8a2f3c327eb60c99ae3985b547c1efb4eb7dbc3ecdc5ac9df83aaec29cded5c",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.06941477614410922,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "impact": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "impact:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "impact": {
+          "mean_x_counts_per_s": -0.30163209625,
+          "std_x_counts_per_s": 0.30796841498044353,
+          "peak_abs_x_counts_per_s": 0.770467222
+        },
+        "return": {
+          "mean_x_counts_per_s": -0.00015619088948787063,
+          "std_x_counts_per_s": 0.004251721430624077,
+          "peak_abs_x_counts_per_s": 0.11589364
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "sustained_tilt",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "86be3458bb03d4527102c782027f30f54a7e64c8a96f4436eaeca2f4c7aa0582",
+      "frames": 7500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 2818,
+      "accepted_path_counts": 2818,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0113183999887825,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -2810,
+        "return": -8
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 124.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 76.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -117.10417251473366,
+          "std_x_counts_per_s": 8.183932561346845,
+          "peak_abs_x_counts_per_s": 117.981499
+        },
+        "return": {
+          "mean_x_counts_per_s": -2.775345140505992,
+          "std_x_counts_per_s": 15.494997150994745,
+          "peak_abs_x_counts_per_s": 117.872261
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -2818,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "sustained_tilt",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "a00b922cefbbf109a5db7d9ebc4f4bb0dc5b9e1684ed96e67b680f9c2df1e254",
+      "frames": 7500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 2905,
+      "accepted_path_counts": 2905,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0113183999887825,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -2894,
+        "return": -11
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 116.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 148.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -120.56507331294166,
+          "std_x_counts_per_s": 8.461132169225086,
+          "peak_abs_x_counts_per_s": 121.455452
+        },
+        "return": {
+          "mean_x_counts_per_s": -3.874575319472703,
+          "std_x_counts_per_s": 18.586083252439508,
+          "peak_abs_x_counts_per_s": 121.366745
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -2905,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "sustained_tilt",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "d55e8a081e52935667e5680372bc3f3e8d7211074b6134c496327c8b725f75fd",
+      "frames": 7500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 7032,
+      "accepted_path_counts": 7032,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0113183999887825,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -7008,
+        "return": -24
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 100.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 124.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -291.95436068401,
+          "std_x_counts_per_s": 20.368717326198272,
+          "peak_abs_x_counts_per_s": 294.058929
+        },
+        "return": {
+          "mean_x_counts_per_s": -8.558578915312916,
+          "std_x_counts_per_s": 43.24937621574506,
+          "peak_abs_x_counts_per_s": 293.843933
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -7032,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "sustained_tilt",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "b883ac4049e60b1a7e1b41dc52b793c7659e6ec64a97757953420a7fcd8a0684",
+      "frames": 7500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 1917,
+      "accepted_path_counts": 1917,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0113183999887825,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -1909,
+        "return": -8
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 172.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 132.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -79.536935244392,
+          "std_x_counts_per_s": 6.526894839871476,
+          "peak_abs_x_counts_per_s": 80.3111343
+        },
+        "return": {
+          "mean_x_counts_per_s": -2.861710435291611,
+          "std_x_counts_per_s": 13.196157245576872,
+          "peak_abs_x_counts_per_s": 80.2531586
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -1917,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "sustained_tilt",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "23b8dd443aaf99b3a446df8ccf589b5245839141f5aa23356adddb7c9eb9364a",
+      "frames": 7500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 3679,
+      "accepted_path_counts": 3679,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.01130831270979618,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -3665,
+        "return": -14
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 116.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 124.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -152.69816431037432,
+          "std_x_counts_per_s": 11.010294243440004,
+          "peak_abs_x_counts_per_s": 153.867905
+        },
+        "return": {
+          "mean_x_counts_per_s": -5.018783006852197,
+          "std_x_counts_per_s": 23.996592209627497,
+          "peak_abs_x_counts_per_s": 153.755524
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -3679,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "recenter",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "9ca1ed4833af99a857834bfe4c1ea5f887561f3bd28d16a667c96a4485ad12bb",
+      "frames": 4000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 221,
+      "accepted_path_counts": 221,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0068770404916714736,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_recenter": -221,
+        "after_recenter": 0
+      },
+      "first_output_delay_ms": {
+        "before_recenter:3": 212.0,
+        "after_recenter:4": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_recenter": {
+          "mean_x_counts_per_s": -44.25445794237898,
+          "std_x_counts_per_s": 8.726011757821228,
+          "peak_abs_x_counts_per_s": 46.2986183
+        },
+        "after_recenter": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -221,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "recenter",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "505e9cc58510826e15bf1ffd3ec7e22287b760ef3d81700dc616f491253a0967",
+      "frames": 4000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 283,
+      "accepted_path_counts": 283,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0068770404916714736,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_recenter": -283,
+        "after_recenter": 0
+      },
+      "first_output_delay_ms": {
+        "before_recenter:3": 180.0,
+        "after_recenter:4": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_recenter": {
+          "mean_x_counts_per_s": -56.7095427694336,
+          "std_x_counts_per_s": 10.562021347581755,
+          "peak_abs_x_counts_per_s": 59.1715164
+        },
+        "after_recenter": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -283,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "recenter",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "8a508990a9d9eb5b429cc31e11ab098f25a9c284e7257486b76f9702c1aab9f3",
+      "frames": 4000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 671,
+      "accepted_path_counts": 671,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0068770404916714736,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_recenter": -671,
+        "after_recenter": 0
+      },
+      "first_output_delay_ms": {
+        "before_recenter:3": 164.0,
+        "after_recenter:4": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_recenter": {
+          "mean_x_counts_per_s": -134.2672128509344,
+          "std_x_counts_per_s": 25.65824916672636,
+          "peak_abs_x_counts_per_s": 140.206802
+        },
+        "after_recenter": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -671,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "recenter",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "b697b37516d81f462926ec978cba3f8353988437aac148d424a06b046cdd795c",
+      "frames": 4000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 148,
+      "accepted_path_counts": 148,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0068770404916714736,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_recenter": -148,
+        "after_recenter": 0
+      },
+      "first_output_delay_ms": {
+        "before_recenter:3": 276.0,
+        "after_recenter:4": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_recenter": {
+          "mean_x_counts_per_s": -29.71948632637136,
+          "std_x_counts_per_s": 6.5546565708818045,
+          "peak_abs_x_counts_per_s": 31.4830341
+        },
+        "after_recenter": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -148,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "recenter",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "bc220a833ba3f64f9b854fdde81ee571fe890ed01b789c619a6d7b45fef04d09",
+      "frames": 4000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 346,
+      "accepted_path_counts": 346,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.006890901995629142,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_recenter": -346,
+        "after_recenter": 0
+      },
+      "first_output_delay_ms": {
+        "before_recenter:3": 188.0,
+        "after_recenter:4": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_recenter": {
+          "mean_x_counts_per_s": -69.3378978887968,
+          "std_x_counts_per_s": 13.356915640948223,
+          "peak_abs_x_counts_per_s": 72.5123596
+        },
+        "after_recenter": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -346,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "sensor_fault",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "c53125570947030e1c3a6204e0c2db9070259d96d914b009f8d8ea895e310e9a",
+      "frames": 3750,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 526,
+      "accepted_path_counts": 526,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1837,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.02604928766803216,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_fault": -162,
+        "fault_recovery": 0,
+        "fresh_motion": -351,
+        "return": -13
+      },
+      "first_output_delay_ms": {
+        "before_fault:3": 108.0,
+        "fault_recovery:4": null,
+        "fresh_motion:6": 108.0
+      },
+      "post_return_motion_ms": {
+        "return:7": 108.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_fault": {
+          "mean_x_counts_per_s": -161.945046410752,
+          "std_x_counts_per_s": 57.66394450426806,
+          "peak_abs_x_counts_per_s": 186.723999
+        },
+        "fault_recovery": {
+          "mean_x_counts_per_s": -0.24896533199999998,
+          "std_x_counts_per_s": 6.813649438213328,
+          "peak_abs_x_counts_per_s": 186.723999
+        },
+        "fresh_motion": {
+          "mean_x_counts_per_s": -175.194684782444,
+          "std_x_counts_per_s": 42.796339048332854,
+          "peak_abs_x_counts_per_s": 187.815765
+        },
+        "return": {
+          "mean_x_counts_per_s": -4.602763348069241,
+          "std_x_counts_per_s": 25.12224047788433,
+          "peak_abs_x_counts_per_s": 187.732925
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -526,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 3
+    },
+    {
+      "case": "sensor_fault",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "eafd21698663f104dc7fe751b350e75a2298a718def1c08b860bcfad2d1b1710",
+      "frames": 3750,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 514,
+      "accepted_path_counts": 514,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1837,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.026051052086246557,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_fault": -157,
+        "fault_recovery": 0,
+        "fresh_motion": -340,
+        "return": -17
+      },
+      "first_output_delay_ms": {
+        "before_fault:3": 108.0,
+        "fault_recovery:4": null,
+        "fresh_motion:6": 108.0
+      },
+      "post_return_motion_ms": {
+        "return:7": 132.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_fault": {
+          "mean_x_counts_per_s": -156.385954149552,
+          "std_x_counts_per_s": 56.85669602328707,
+          "peak_abs_x_counts_per_s": 182.223541
+        },
+        "fault_recovery": {
+          "mean_x_counts_per_s": -0.24296472133333336,
+          "std_x_counts_per_s": 6.6494255393699735,
+          "peak_abs_x_counts_per_s": 182.223541
+        },
+        "fresh_motion": {
+          "mean_x_counts_per_s": -170.08924651184,
+          "std_x_counts_per_s": 42.39451310133156,
+          "peak_abs_x_counts_per_s": 183.216858
+        },
+        "return": {
+          "mean_x_counts_per_s": -5.798524430595739,
+          "std_x_counts_per_s": 27.930231499420817,
+          "peak_abs_x_counts_per_s": 183.159271
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -514,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 3
+    },
+    {
+      "case": "sensor_fault",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "ce0f4239befe58d709fe0acc5bfeb95542e075970c00df24d4c8fa5f7cb8289b",
+      "frames": 3750,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 1227,
+      "accepted_path_counts": 1227,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1837,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.026051052086246557,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_fault": -376,
+        "fault_recovery": 0,
+        "fresh_motion": -814,
+        "return": -37
+      },
+      "first_output_delay_ms": {
+        "before_fault:3": 92.0,
+        "fault_recovery:4": null,
+        "fresh_motion:6": 92.0
+      },
+      "post_return_motion_ms": {
+        "return:7": 132.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_fault": {
+          "mean_x_counts_per_s": -375.168814613624,
+          "std_x_counts_per_s": 134.13160535400402,
+          "peak_abs_x_counts_per_s": 434.153076
+        },
+        "fault_recovery": {
+          "mean_x_counts_per_s": -0.578870768,
+          "std_x_counts_per_s": 15.84245666453399,
+          "peak_abs_x_counts_per_s": 434.153076
+        },
+        "fresh_motion": {
+          "mean_x_counts_per_s": -406.422740722072,
+          "std_x_counts_per_s": 99.68426187569705,
+          "peak_abs_x_counts_per_s": 436.377563
+        },
+        "return": {
+          "mean_x_counts_per_s": -12.908007447059921,
+          "std_x_counts_per_s": 64.61254260667187,
+          "peak_abs_x_counts_per_s": 436.239166
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -1227,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 3
+    },
+    {
+      "case": "sensor_fault",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "2d1b2be22abde0ed7cf517f0c3f2bc9d4e38f62ad50ecc9f4ae336884dffed19",
+      "frames": 3750,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 363,
+      "accepted_path_counts": 363,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1837,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.026051052086246557,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_fault": -108,
+        "fault_recovery": 0,
+        "fresh_motion": -242,
+        "return": -13
+      },
+      "first_output_delay_ms": {
+        "before_fault:3": 148.0,
+        "fault_recovery:4": null,
+        "fresh_motion:6": 148.0
+      },
+      "post_return_motion_ms": {
+        "return:7": 132.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_fault": {
+          "mean_x_counts_per_s": -107.663245676512,
+          "std_x_counts_per_s": 45.91537159356974,
+          "peak_abs_x_counts_per_s": 132.519272
+        },
+        "fault_recovery": {
+          "mean_x_counts_per_s": -0.17669236266666666,
+          "std_x_counts_per_s": 4.835692616112186,
+          "peak_abs_x_counts_per_s": 132.519272
+        },
+        "fresh_motion": {
+          "mean_x_counts_per_s": -120.773790943112,
+          "std_x_counts_per_s": 34.945156889685876,
+          "peak_abs_x_counts_per_s": 133.398438
+        },
+        "return": {
+          "mean_x_counts_per_s": -4.734951436700399,
+          "std_x_counts_per_s": 21.881011095490564,
+          "peak_abs_x_counts_per_s": 133.371582
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -363,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 3
+    },
+    {
+      "case": "sensor_fault",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "7b50fb6b05f030677afe8d5a3dd4a23b90388c849b15e5754d640592368e24b2",
+      "frames": 3750,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 658,
+      "accepted_path_counts": 658,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1837,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.02604849349620296,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "before_fault": -200,
+        "fault_recovery": 0,
+        "fresh_motion": -437,
+        "return": -21
+      },
+      "first_output_delay_ms": {
+        "before_fault:3": 108.0,
+        "fault_recovery:4": null,
+        "fresh_motion:6": 108.0
+      },
+      "post_return_motion_ms": {
+        "return:7": 124.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "before_fault": {
+          "mean_x_counts_per_s": -199.861676012848,
+          "std_x_counts_per_s": 74.51578099817775,
+          "peak_abs_x_counts_per_s": 234.224487
+        },
+        "fault_recovery": {
+          "mean_x_counts_per_s": -0.312299316,
+          "std_x_counts_per_s": 8.546965322134918,
+          "peak_abs_x_counts_per_s": 234.224487
+        },
+        "fresh_motion": {
+          "mean_x_counts_per_s": -218.0823854085516,
+          "std_x_counts_per_s": 55.65191413282133,
+          "peak_abs_x_counts_per_s": 235.541
+        },
+        "return": {
+          "mean_x_counts_per_s": -7.601068332202397,
+          "std_x_counts_per_s": 36.551344796250575,
+          "peak_abs_x_counts_per_s": 235.473557
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -658,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 2
+    },
+    {
+      "case": "touch",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "47ba46d33cb998dad4e72cf6a7441e7f312e43ecddaac4a9821e7976ecd3e055",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004125076039604369,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "left": 0,
+        "right": 0,
+        "both": 0,
+        "gpio4": 0,
+        "common_mode": 0
+      },
+      "first_output_delay_ms": {
+        "left:3": null,
+        "right:5": null,
+        "both:7": null,
+        "gpio4:9": null,
+        "common_mode:11": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "left": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "right": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "both": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gpio4": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "common_mode": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "touch",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "ba62e045c7c6e36930b1023816ea3ccc0a20697943a06a8b591e9e76b1b634c3",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004125076039604369,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "left": 0,
+        "right": 0,
+        "both": 0,
+        "gpio4": 0,
+        "common_mode": 0
+      },
+      "first_output_delay_ms": {
+        "left:3": null,
+        "right:5": null,
+        "both:7": null,
+        "gpio4:9": null,
+        "common_mode:11": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "left": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "right": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "both": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gpio4": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "common_mode": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "touch",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "ba62e045c7c6e36930b1023816ea3ccc0a20697943a06a8b591e9e76b1b634c3",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004125076039604369,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "left": 0,
+        "right": 0,
+        "both": 0,
+        "gpio4": 0,
+        "common_mode": 0
+      },
+      "first_output_delay_ms": {
+        "left:3": null,
+        "right:5": null,
+        "both:7": null,
+        "gpio4:9": null,
+        "common_mode:11": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "left": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "right": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "both": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gpio4": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "common_mode": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "touch",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "ba62e045c7c6e36930b1023816ea3ccc0a20697943a06a8b591e9e76b1b634c3",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004125076039604369,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "left": 0,
+        "right": 0,
+        "both": 0,
+        "gpio4": 0,
+        "common_mode": 0
+      },
+      "first_output_delay_ms": {
+        "left:3": null,
+        "right:5": null,
+        "both:7": null,
+        "gpio4:9": null,
+        "common_mode:11": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "left": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "right": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "both": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gpio4": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "common_mode": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "touch",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "f9cee999474f07eb0bfa38a82dadf5ea33e1f58ec4aeab258a6d41d087f01ca8",
+      "frames": 4500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2212,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.004125094643163099,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "left": 0,
+        "right": 0,
+        "both": 0,
+        "gpio4": 0,
+        "common_mode": 0
+      },
+      "first_output_delay_ms": {
+        "left:3": null,
+        "right:5": null,
+        "both:7": null,
+        "gpio4:9": null,
+        "common_mode:11": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "left": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "right": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "both": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gpio4": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "common_mode": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "backpressure",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "e07eb3f915850904317dee7875387034337e6d1169ba9068800ac6828f93cd29",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 2267,
+      "accepted_path_counts": 1875,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.027021665563622985,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -1851,
+        "backpressure": 0,
+        "return": -24
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 92.0,
+        "backpressure:4": null,
+        "sustained:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 132.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -319.05566001885654,
+          "std_x_counts_per_s": 44.22621368831425,
+          "peak_abs_x_counts_per_s": 326.667725
+        },
+        "backpressure": {
+          "mean_x_counts_per_s": -326.38511463333333,
+          "std_x_counts_per_s": 0.09565762878156742,
+          "peak_abs_x_counts_per_s": 326.530243
+        },
+        "return": {
+          "mean_x_counts_per_s": -6.220083590729271,
+          "std_x_counts_per_s": 38.585751269506936,
+          "peak_abs_x_counts_per_s": 326.629547
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -1875,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "backpressure",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "9e5d1a826d105f74685d0b4b5ca58a2e76eb56f33eab266275e7802961a0c3c2",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 2161,
+      "accepted_path_counts": 1787,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.027021665563622985,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -1759,
+        "backpressure": 0,
+        "return": -28
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 92.0,
+        "backpressure:4": null,
+        "sustained:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 140.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -303.33547540385104,
+          "std_x_counts_per_s": 43.565346223302605,
+          "peak_abs_x_counts_per_s": 311.184448
+        },
+        "backpressure": {
+          "mean_x_counts_per_s": -310.9214041033333,
+          "std_x_counts_per_s": 0.09607881187215929,
+          "peak_abs_x_counts_per_s": 311.040802
+        },
+        "return": {
+          "mean_x_counts_per_s": -7.274686882289711,
+          "std_x_counts_per_s": 41.01424660554367,
+          "peak_abs_x_counts_per_s": 311.145813
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -1787,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "backpressure",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "40e77054b5d630b52786f7dd9955302df7683c838e12ae3c178d99da459aa26f",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 4938,
+      "accepted_path_counts": 4086,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.027021665563622985,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -4025,
+        "backpressure": 0,
+        "return": -61
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 84.0,
+        "backpressure:4": null,
+        "sustained:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 148.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -693.5479878382524,
+          "std_x_counts_per_s": 97.08999931075502,
+          "peak_abs_x_counts_per_s": 710.510071
+        },
+        "backpressure": {
+          "mean_x_counts_per_s": -709.96853191,
+          "std_x_counts_per_s": 0.1929024711626629,
+          "peak_abs_x_counts_per_s": 710.219543
+        },
+        "return": {
+          "mean_x_counts_per_s": -15.93122414282118,
+          "std_x_counts_per_s": 91.92805953522485,
+          "peak_abs_x_counts_per_s": 710.429199
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -4086,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "backpressure",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "9623a38eed76f7ebec08c2288c0b09d5b3d77b0c243ee4a6c22941d53ce02087",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 1737,
+      "accepted_path_counts": 1436,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.027021665563622985,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -1411,
+        "backpressure": 0,
+        "return": -25
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 132.0,
+        "backpressure:4": null,
+        "sustained:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 140.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -243.16696265514898,
+          "std_x_counts_per_s": 39.49686133393047,
+          "peak_abs_x_counts_per_s": 251.163315
+        },
+        "backpressure": {
+          "mean_x_counts_per_s": -250.9146699,
+          "std_x_counts_per_s": 0.10612031204651681,
+          "peak_abs_x_counts_per_s": 251.03183
+        },
+        "return": {
+          "mean_x_counts_per_s": -6.584720212923077,
+          "std_x_counts_per_s": 35.64509678370351,
+          "peak_abs_x_counts_per_s": 251.117111
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -1436,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "backpressure",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "96da98aabea243f8ee72c345b641ac12230fe2e1866a3fcf564acaebb3a236a9",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 2820,
+      "accepted_path_counts": 2333,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.027014840850190673,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "sustained": -2296,
+        "backpressure": 0,
+        "return": -37
+      },
+      "first_output_delay_ms": {
+        "sustained:3": 92.0,
+        "backpressure:4": null,
+        "sustained:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 140.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "sustained": {
+          "mean_x_counts_per_s": -395.7212444034828,
+          "std_x_counts_per_s": 57.77243644320893,
+          "peak_abs_x_counts_per_s": 406.200531
+        },
+        "backpressure": {
+          "mean_x_counts_per_s": -405.84800022666667,
+          "std_x_counts_per_s": 0.13319017867543975,
+          "peak_abs_x_counts_per_s": 406.008606
+        },
+        "return": {
+          "mean_x_counts_per_s": -9.643118538233766,
+          "std_x_counts_per_s": 54.3900979723457,
+          "peak_abs_x_counts_per_s": 406.147095
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -2333,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "startup_outliers",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "46871d79d9e973193af0bc2e16ce2215b4d11570e9ea2ce9acf5fbaa83b0a76b",
+      "frames": 2000,
+      "first_bias_s": 1.724,
+      "first_neutral_s": 1.848,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005386110390832329,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 4
+    },
+    {
+      "case": "startup_outliers",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "9158e8d56fc57662939debb54da4ffe53e115d9e3fd6788477c267309aea30c2",
+      "frames": 2000,
+      "first_bias_s": 1.724,
+      "first_neutral_s": 1.852,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005386110390832329,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 4
+    },
+    {
+      "case": "startup_outliers",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "9158e8d56fc57662939debb54da4ffe53e115d9e3fd6788477c267309aea30c2",
+      "frames": 2000,
+      "first_bias_s": 1.724,
+      "first_neutral_s": 1.852,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005386110390832329,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 4
+    },
+    {
+      "case": "startup_outliers",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "9158e8d56fc57662939debb54da4ffe53e115d9e3fd6788477c267309aea30c2",
+      "frames": 2000,
+      "first_bias_s": 1.724,
+      "first_neutral_s": 1.852,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005386110390832329,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 4
+    },
+    {
+      "case": "startup_outliers",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "27402a2e5939f22728e7ace0df58804af8619f0b4edbd94b5ce7de965b100c28",
+      "frames": 2000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0031995775577049915,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "startup_motion",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "ebb9c05cb106707211c6b1c0ddabf3c6492b37957f91b23e2e84cf18b7e0b49e",
+      "frames": 2000,
+      "first_bias_s": 3.996,
+      "first_neutral_s": 4.12,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005845838435711862,
+      "phase_counts": {
+        "moving_startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {
+        "moving_startup:1": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "moving_startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 36
+    },
+    {
+      "case": "startup_motion",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "297d013073dee759fa97cba6dcb8dc09f1cddd3dd69902b885dbe416853cf1f2",
+      "frames": 2000,
+      "first_bias_s": 3.996,
+      "first_neutral_s": 4.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005812513768886386,
+      "phase_counts": {
+        "moving_startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {
+        "moving_startup:1": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "moving_startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 36
+    },
+    {
+      "case": "startup_motion",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "297d013073dee759fa97cba6dcb8dc09f1cddd3dd69902b885dbe416853cf1f2",
+      "frames": 2000,
+      "first_bias_s": 3.996,
+      "first_neutral_s": 4.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005812513768886386,
+      "phase_counts": {
+        "moving_startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {
+        "moving_startup:1": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "moving_startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 36
+    },
+    {
+      "case": "startup_motion",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "297d013073dee759fa97cba6dcb8dc09f1cddd3dd69902b885dbe416853cf1f2",
+      "frames": 2000,
+      "first_bias_s": 3.996,
+      "first_neutral_s": 4.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005812513768886386,
+      "phase_counts": {
+        "moving_startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {
+        "moving_startup:1": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "moving_startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 36
+    },
+    {
+      "case": "startup_motion",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "5894fde487a05d5b01a3032ccf7af2da57f111bb5a9e7face84d2e4a7d1a9547",
+      "frames": 2000,
+      "first_bias_s": 3.996,
+      "first_neutral_s": 4.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.005812553182899665,
+      "phase_counts": {
+        "moving_startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {
+        "moving_startup:1": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "moving_startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 36
+    },
+    {
+      "case": "archived_bias_reconstruction",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic_reconstruction",
+      "output_sha256": "9c77cc89e8c77293a977645f8b6691525a5a88f41ae97f548e268889fef435e7",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0031016740918010446,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "archived_bias_reconstruction",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic_reconstruction",
+      "output_sha256": "cb87377a9b4009c22411962625ef19a2166fb1895ebf01e1a24a62a91f092b6e",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0031016740918010446,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "archived_bias_reconstruction",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic_reconstruction",
+      "output_sha256": "cb87377a9b4009c22411962625ef19a2166fb1895ebf01e1a24a62a91f092b6e",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0031016740918010446,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "archived_bias_reconstruction",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic_reconstruction",
+      "output_sha256": "cb87377a9b4009c22411962625ef19a2166fb1895ebf01e1a24a62a91f092b6e",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.0031016740918010446,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "archived_bias_reconstruction",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic_reconstruction",
+      "output_sha256": "d8dea7d7e113d75cf1af07d9a67558ef9de1fb3231c7c242ec900480fd5bc83d",
+      "frames": 3000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.003101704807276554,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0
+      },
+      "first_output_delay_ms": {},
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_disturbance",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "f13387a2d08b3e31e5bb4f41dd595a19532e518ba8cc24998803db49af9e95e6",
+      "frames": 7000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 72,
+      "accepted_path_counts": 72,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 1.3787454608098422,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "gyro_disturbance": -5,
+        "return": -67
+      },
+      "first_output_delay_ms": {
+        "gyro_disturbance:3": 20.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 668.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gyro_disturbance": {
+          "mean_x_counts_per_s": -101.33994754199999,
+          "std_x_counts_per_s": 97.44575733218251,
+          "peak_abs_x_counts_per_s": 300.927399
+        },
+        "return": {
+          "mean_x_counts_per_s": -2.761083739797494,
+          "std_x_counts_per_s": 21.05834708641622,
+          "peak_abs_x_counts_per_s": 300.927399
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -72,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_disturbance",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "2fb844d5e808ce7c77bb816ac1d47f9acd766ef368376921bfb55de18724bcbb",
+      "frames": 7000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 83,
+      "accepted_path_counts": 83,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 1.3787454608098422,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "gyro_disturbance": -2,
+        "return": -81
+      },
+      "first_output_delay_ms": {
+        "gyro_disturbance:3": 28.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 1220.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gyro_disturbance": {
+          "mean_x_counts_per_s": -45.653039806,
+          "std_x_counts_per_s": 49.37489022092273,
+          "peak_abs_x_counts_per_s": 158.575134
+        },
+        "return": {
+          "mean_x_counts_per_s": -3.2859628625691566,
+          "std_x_counts_per_s": 21.16181375567581,
+          "peak_abs_x_counts_per_s": 247.266312
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -83,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_disturbance",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "c61504deee612a5212e96c940f717b66e0413cd53ce1783a76ec14fd4f035a7e",
+      "frames": 7000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 189,
+      "accepted_path_counts": 189,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 1.3787454608098422,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "gyro_disturbance": -7,
+        "return": -182
+      },
+      "first_output_delay_ms": {
+        "gyro_disturbance:3": 20.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 1028.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gyro_disturbance": {
+          "mean_x_counts_per_s": -142.1169932088,
+          "std_x_counts_per_s": 151.7188754648174,
+          "peak_abs_x_counts_per_s": 471.021118
+        },
+        "return": {
+          "mean_x_counts_per_s": -7.362635679749582,
+          "std_x_counts_per_s": 50.07284144256361,
+          "peak_abs_x_counts_per_s": 600.93457
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -189,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_disturbance",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "70682abca323e82ba29d2a3fd02043a192b797b6e009f32ae4b5f008e077cbac",
+      "frames": 7000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 53,
+      "accepted_path_counts": 53,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 1.3787454608098422,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "gyro_disturbance": 0,
+        "return": -53
+      },
+      "first_output_delay_ms": {
+        "gyro_disturbance:3": null
+      },
+      "post_return_motion_ms": {
+        "return:4": 860.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gyro_disturbance": {
+          "mean_x_counts_per_s": -7.882696674,
+          "std_x_counts_per_s": 12.591960444086679,
+          "peak_abs_x_counts_per_s": 41.3018456
+        },
+        "return": {
+          "mean_x_counts_per_s": -2.1300481998959615,
+          "std_x_counts_per_s": 14.58815907230715,
+          "peak_abs_x_counts_per_s": 157.739212
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -53,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_disturbance",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "c703ca506337031377f9aa5131afdf90412bc2a728abca04ad5e2bf423889f7e",
+      "frames": 7000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 3648,
+      "accepted_path_counts": 3648,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 3462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 8.281049145827382,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "gyro_disturbance": -3,
+        "return": -3645
+      },
+      "first_output_delay_ms": {
+        "gyro_disturbance:3": 28.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 16084.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "gyro_disturbance": {
+          "mean_x_counts_per_s": -55.5563965316,
+          "std_x_counts_per_s": 66.09744094739007,
+          "peak_abs_x_counts_per_s": 212.697083
+        },
+        "return": {
+          "mean_x_counts_per_s": -146.07965866948786,
+          "std_x_counts_per_s": 130.68897913774984,
+          "peak_abs_x_counts_per_s": 398.000397
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -3648,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tilted_yaw",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "77939db6c7504ed4d707abb587d44b72cdd5d33a0135f2654218948f66bad602",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 4397,
+      "accepted_path_counts": 4397,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 7.416075114262992,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tilted_hold": -1244,
+        "yaw_hold": -2057,
+        "return": -78
+      },
+      "first_output_delay_ms": {
+        "tilted_hold:3": 108.0,
+        "yaw_hold:4": 4.0,
+        "tilted_hold:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 196.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tilted_hold": {
+          "mean_x_counts_per_s": -620.7769024675072,
+          "std_x_counts_per_s": 181.0612527586282,
+          "peak_abs_x_counts_per_s": 685.966064
+        },
+        "yaw_hold": {
+          "mean_x_counts_per_s": -685.766525388,
+          "std_x_counts_per_s": 0.17854598896357943,
+          "peak_abs_x_counts_per_s": 686.024719
+        },
+        "return": {
+          "mean_x_counts_per_s": -13.436193210097269,
+          "std_x_counts_per_s": 81.84603413882623,
+          "peak_abs_x_counts_per_s": 685.887512
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -3379,
+      "final_cursor_y": 1018,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tilted_yaw",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "665fc19ec0c50856d997e5ebb4e82de7a94e4ad41412ccbd74c461e80886eb9a",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 4293,
+      "accepted_path_counts": 4293,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 7.416075114262992,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tilted_hold": -1206,
+        "yaw_hold": -2011,
+        "return": -86
+      },
+      "first_output_delay_ms": {
+        "tilted_hold:3": 108.0,
+        "yaw_hold:4": 4.0,
+        "tilted_hold:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 364.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tilted_hold": {
+          "mean_x_counts_per_s": -602.1991421822896,
+          "std_x_counts_per_s": 182.17793779858377,
+          "peak_abs_x_counts_per_s": 670.357117
+        },
+        "yaw_hold": {
+          "mean_x_counts_per_s": -670.1764038813334,
+          "std_x_counts_per_s": 0.19316946249840458,
+          "peak_abs_x_counts_per_s": 670.427979
+        },
+        "return": {
+          "mean_x_counts_per_s": -14.675586387649833,
+          "std_x_counts_per_s": 85.18932252970674,
+          "peak_abs_x_counts_per_s": 670.330322
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -3303,
+      "final_cursor_y": 990,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tilted_yaw",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "be0fa45f3eb7c079fb1806ed982600408a28ac7030cdd4d9a4a3819f44d614d9",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 9142,
+      "accepted_path_counts": 9142,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 7.416075114262992,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tilted_hold": -2531,
+        "yaw_hold": -4192,
+        "return": -178
+      },
+      "first_output_delay_ms": {
+        "tilted_hold:3": 92.0,
+        "yaw_hold:4": 4.0,
+        "tilted_hold:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 228.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tilted_hold": {
+          "mean_x_counts_per_s": -1262.984320079452,
+          "std_x_counts_per_s": 369.69878472999005,
+          "peak_abs_x_counts_per_s": 1397.68481
+        },
+        "yaw_hold": {
+          "mean_x_counts_per_s": -1397.3467774266667,
+          "std_x_counts_per_s": 0.34273380726725855,
+          "peak_abs_x_counts_per_s": 1397.8125
+        },
+        "return": {
+          "mean_x_counts_per_s": -30.59067154216522,
+          "std_x_counts_per_s": 177.69323025107968,
+          "peak_abs_x_counts_per_s": 1397.60889
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -6901,
+      "final_cursor_y": 2241,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tilted_yaw",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "22f33e63e71ef04e4737abef03a1713aafe9e4a9d7c95ff6a1f7a4c0caaa4c6b",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 3776,
+      "accepted_path_counts": 3776,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 7.416075114262992,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tilted_hold": -1077,
+        "yaw_hold": -1827,
+        "return": -85
+      },
+      "first_output_delay_ms": {
+        "tilted_hold:3": 148.0,
+        "yaw_hold:4": 4.0,
+        "tilted_hold:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 252.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tilted_hold": {
+          "mean_x_counts_per_s": -537.458987536296,
+          "std_x_counts_per_s": 178.31109964340916,
+          "peak_abs_x_counts_per_s": 609.268555
+        },
+        "yaw_hold": {
+          "mean_x_counts_per_s": -609.08953992,
+          "std_x_counts_per_s": 0.22817981458942935,
+          "peak_abs_x_counts_per_s": 609.314148
+        },
+        "return": {
+          "mean_x_counts_per_s": -14.477807905996002,
+          "std_x_counts_per_s": 82.23096521186469,
+          "peak_abs_x_counts_per_s": 609.264954
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -2989,
+      "final_cursor_y": 787,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "tilted_yaw",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "8f4661ec9c797fd618a9448720d182f829eed33dde73ece892ecd4dd3a3e0b7f",
+      "frames": 3500,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 4381,
+      "accepted_path_counts": 4381,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 1712,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.03192444142807736,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "tilted_hold": -1600,
+        "yaw_hold": -2667,
+        "return": -114
+      },
+      "first_output_delay_ms": {
+        "tilted_hold:3": 108.0,
+        "yaw_hold:4": 4.0,
+        "tilted_hold:5": 4.0
+      },
+      "post_return_motion_ms": {
+        "return:6": 244.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "tilted_hold": {
+          "mean_x_counts_per_s": -797.9863845920357,
+          "std_x_counts_per_s": 243.85830512926734,
+          "peak_abs_x_counts_per_s": 889.455933
+        },
+        "yaw_hold": {
+          "mean_x_counts_per_s": -889.174188412,
+          "std_x_counts_per_s": 0.23356429351403737,
+          "peak_abs_x_counts_per_s": 889.490051
+        },
+        "return": {
+          "mean_x_counts_per_s": -19.622592154309128,
+          "std_x_counts_per_s": 114.28361000717466,
+          "peak_abs_x_counts_per_s": 889.436646
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -4381,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_bias_wander",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "c8977c28656d2451dadd068ffd94933d4ec7da5cca0755d5455b7ac7ecd614ee",
+      "frames": 30000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 14962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.676132041035698,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "bias_wander": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "bias_wander:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "bias_wander": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_bias_wander",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "fc77b7130c9db4478968f260c3a6b9a1df5921a7a0eedff56cecd37211646a96",
+      "frames": 30000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 145,
+      "accepted_path_counts": 145,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 14962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.676132041035698,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "bias_wander": -137,
+        "return": -8
+      },
+      "first_output_delay_ms": {
+        "bias_wander:3": 23596.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 3884.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "bias_wander": {
+          "mean_x_counts_per_s": -1.5315922369704276,
+          "std_x_counts_per_s": 0.9463014980865139,
+          "peak_abs_x_counts_per_s": 2.25095844
+        },
+        "return": {
+          "mean_x_counts_per_s": -0.4049572572879158,
+          "std_x_counts_per_s": 0.7426944901501353,
+          "peak_abs_x_counts_per_s": 2.22497535
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -145,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_bias_wander",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "1329b0501beeba6c5877d99feacb81ea21e48ead5a784d3dd661688e628e7529",
+      "frames": 30000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 14962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.676132041035698,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "bias_wander": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "bias_wander:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "bias_wander": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_bias_wander",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "1329b0501beeba6c5877d99feacb81ea21e48ead5a784d3dd661688e628e7529",
+      "frames": 30000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 0,
+      "accepted_path_counts": 0,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 14962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.676132041035698,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "bias_wander": 0,
+        "return": 0
+      },
+      "first_output_delay_ms": {
+        "bias_wander:3": null
+      },
+      "post_return_motion_ms": {},
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "bias_wander": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "gyro_bias_wander",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "bcab7013b8feff3d3f6a69e769ce522448442488328f8846cc1dc10fc0054d7b",
+      "frames": 30000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 95,
+      "accepted_path_counts": 95,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 14962,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.6761850902030455,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "bias_wander": -90,
+        "return": -5
+      },
+      "first_output_delay_ms": {
+        "bias_wander:3": 28284.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 3308.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "bias_wander": {
+          "mean_x_counts_per_s": -1.0097674527978737,
+          "std_x_counts_per_s": 0.6838257865295256,
+          "peak_abs_x_counts_per_s": 1.56509829
+        },
+        "return": {
+          "mean_x_counts_per_s": -0.22544466092852833,
+          "std_x_counts_per_s": 0.47484299529561413,
+          "peak_abs_x_counts_per_s": 1.53786671
+        }
+      },
+      "directional_symmetry_ratio": null,
+      "final_cursor_x": -95,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "two_axis_targeting",
+      "profile": "reference",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "f3b3378d0c3a74c46bbd04f1940a1ee100de2584ebca52f5994342c69196a84f",
+      "frames": 5000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.124,
+      "generated_path_counts": 250,
+      "accepted_path_counts": 250,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.016084123695611265,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "pitch_pos": 0,
+        "return": 0,
+        "pitch_neg": 0,
+        "diagonal_pos": -57,
+        "diagonal_neg": 57
+      },
+      "first_output_delay_ms": {
+        "pitch_pos:3": 452.0,
+        "pitch_neg:6": 724.0,
+        "diagonal_pos:9": 196.0,
+        "diagonal_neg:12": 236.0
+      },
+      "post_return_motion_ms": {
+        "return:10": 12.0,
+        "return:13": 52.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "pitch_pos": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.0071769915299999985,
+          "std_x_counts_per_s": 3.367523918130352,
+          "peak_abs_x_counts_per_s": 20.5728359
+        },
+        "pitch_neg": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "diagonal_pos": {
+          "mean_x_counts_per_s": -19.2310419239208,
+          "std_x_counts_per_s": 4.176238318192628,
+          "peak_abs_x_counts_per_s": 20.3246346
+        },
+        "diagonal_neg": {
+          "mean_x_counts_per_s": 19.472397284933333,
+          "std_x_counts_per_s": 4.226860748851868,
+          "peak_abs_x_counts_per_s": 20.58815
+        }
+      },
+      "directional_symmetry_ratio": 1.0,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "two_axis_targeting",
+      "profile": "precision",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "be208dc75fc7bdc2a6e8672f1df9d04896d941cfa8d8a486fd66c4ba5631a57e",
+      "frames": 5000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 526,
+      "accepted_path_counts": 526,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.016084123695611265,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "pitch_pos": 0,
+        "return": 1,
+        "pitch_neg": 0,
+        "diagonal_pos": -102,
+        "diagonal_neg": 102
+      },
+      "first_output_delay_ms": {
+        "pitch_pos:3": 196.0,
+        "pitch_neg:6": 196.0,
+        "diagonal_pos:9": 156.0,
+        "diagonal_neg:12": 156.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 44.0,
+        "return:7": 116.0,
+        "return:10": 100.0,
+        "return:13": 124.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "pitch_pos": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.012475213958999956,
+          "std_x_counts_per_s": 7.795288864943205,
+          "peak_abs_x_counts_per_s": 36.0062027
+        },
+        "pitch_neg": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "diagonal_pos": {
+          "mean_x_counts_per_s": -33.98946582057947,
+          "std_x_counts_per_s": 6.8889922823894505,
+          "peak_abs_x_counts_per_s": 35.7615051
+        },
+        "diagonal_neg": {
+          "mean_x_counts_per_s": 34.2296224314952,
+          "std_x_counts_per_s": 6.933811003289352,
+          "peak_abs_x_counts_per_s": 36.0235443
+        }
+      },
+      "directional_symmetry_ratio": 1.0,
+      "final_cursor_x": 1,
+      "final_cursor_y": -1,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "two_axis_targeting",
+      "profile": "rapid",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "61eb61866c90ac63c44baf1214f2deb79cd46393b9ade84cefabd8abb86acd11",
+      "frames": 5000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 1106,
+      "accepted_path_counts": 1106,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.016084123695611265,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "pitch_pos": 0,
+        "return": 0,
+        "pitch_neg": 0,
+        "diagonal_pos": -224,
+        "diagonal_neg": 226
+      },
+      "first_output_delay_ms": {
+        "pitch_pos:3": 180.0,
+        "pitch_neg:6": 180.0,
+        "diagonal_pos:9": 140.0,
+        "diagonal_neg:12": 140.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 76.0,
+        "return:7": 52.0,
+        "return:10": 100.0,
+        "return:13": 92.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "pitch_pos": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.027299483051749996,
+          "std_x_counts_per_s": 15.685495217826253,
+          "peak_abs_x_counts_per_s": 79.4792786
+        },
+        "pitch_neg": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "diagonal_pos": {
+          "mean_x_counts_per_s": -74.79636180011585,
+          "std_x_counts_per_s": 15.729509239407019,
+          "peak_abs_x_counts_per_s": 78.8236237
+        },
+        "diagonal_neg": {
+          "mean_x_counts_per_s": 75.43515050455306,
+          "std_x_counts_per_s": 15.855027839677497,
+          "peak_abs_x_counts_per_s": 79.5205154
+        }
+      },
+      "directional_symmetry_ratio": 0.9911504424778761,
+      "final_cursor_x": 2,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "two_axis_targeting",
+      "profile": "steady",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "6618f276614d64c6f00e1b288c9a7e59c8bb0ab2637f56665b179d044ac69bb4",
+      "frames": 5000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 204,
+      "accepted_path_counts": 204,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.016084123695611265,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "pitch_pos": 0,
+        "return": -1,
+        "pitch_neg": 0,
+        "diagonal_pos": -42,
+        "diagonal_neg": 43
+      },
+      "first_output_delay_ms": {
+        "pitch_pos:3": 444.0,
+        "pitch_neg:6": 444.0,
+        "diagonal_pos:9": 268.0,
+        "diagonal_neg:12": 268.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 76.0,
+        "return:7": 52.0,
+        "return:10": 84.0,
+        "return:13": 68.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "pitch_pos": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.007542752500174999,
+          "std_x_counts_per_s": 3.532812429546878,
+          "peak_abs_x_counts_per_s": 15.5837936
+        },
+        "pitch_neg": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "diagonal_pos": {
+          "mean_x_counts_per_s": -14.256381868547733,
+          "std_x_counts_per_s": 3.6254071535215826,
+          "peak_abs_x_counts_per_s": 15.428606
+        },
+        "diagonal_neg": {
+          "mean_x_counts_per_s": 14.4068052565776,
+          "std_x_counts_per_s": 3.6620137708668223,
+          "peak_abs_x_counts_per_s": 15.5958481
+        }
+      },
+      "directional_symmetry_ratio": 0.9767441860465116,
+      "final_cursor_x": 0,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    },
+    {
+      "case": "two_axis_targeting",
+      "profile": "adaptive",
+      "touch": "adaptive",
+      "origin": "synthetic",
+      "output_sha256": "df282146b481349ddb0fec6149fe8dec82d53e103040357a08d4ea9a0333bda8",
+      "frames": 5000,
+      "first_bias_s": 1.0,
+      "first_neutral_s": 1.128,
+      "generated_path_counts": 617,
+      "accepted_path_counts": 617,
+      "stationary_path_counts": 0,
+      "stationary_net_x": 0,
+      "stationary_net_y": 0,
+      "saturated_reports": 0,
+      "generated_reports": 2462,
+      "unexpected_button_frames": 0,
+      "button_mismatch_frames": 0,
+      "orientation_rmse_deg": 0.016019178375157275,
+      "phase_counts": {
+        "startup": 0,
+        "idle": 0,
+        "pitch_pos": 0,
+        "return": 0,
+        "pitch_neg": 0,
+        "diagonal_pos": -120,
+        "diagonal_neg": 121
+      },
+      "first_output_delay_ms": {
+        "pitch_pos:3": 196.0,
+        "pitch_neg:6": 196.0,
+        "diagonal_pos:9": 164.0,
+        "diagonal_neg:12": 164.0
+      },
+      "post_return_motion_ms": {
+        "return:4": 100.0,
+        "return:7": 84.0,
+        "return:10": 116.0,
+        "return:13": 108.0
+      },
+      "phase_velocity": {
+        "startup": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "idle": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "pitch_pos": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "return": {
+          "mean_x_counts_per_s": 0.01563341290699998,
+          "std_x_counts_per_s": 9.44950444835122,
+          "peak_abs_x_counts_per_s": 42.8045197
+        },
+        "pitch_neg": {
+          "mean_x_counts_per_s": 0.0,
+          "std_x_counts_per_s": 0.0,
+          "peak_abs_x_counts_per_s": 0.0
+        },
+        "diagonal_pos": {
+          "mean_x_counts_per_s": -40.229538160248,
+          "std_x_counts_per_s": 8.530160988262287,
+          "peak_abs_x_counts_per_s": 42.5042648
+        },
+        "diagonal_neg": {
+          "mean_x_counts_per_s": 40.53231296030133,
+          "std_x_counts_per_s": 8.589556225966488,
+          "peak_abs_x_counts_per_s": 42.8294983
+        }
+      },
+      "directional_symmetry_ratio": 0.9917355371900827,
+      "final_cursor_x": 1,
+      "final_cursor_y": 0,
+      "final_bias_rejected": 0
+    }
+  ],
+  "frozen_reference_comparison": []
+}

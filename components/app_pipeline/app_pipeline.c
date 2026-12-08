@@ -27,6 +27,7 @@ tm_app_config_t tm_app_default_config(void)
         .click_motion_window_us = TM_CLICK_MOTION_WINDOW_US,
         .startup_quiet_samples = 32,
         .startup_gyro_limit_dps = 8.0f,
+        .swap_touch_buttons = true,
         .orientation = tiltmouse_orientation_default_config(),
         .motion = tiltmouse_mouse_motion_default_config(),
         .touch = tiltmouse_touch_buttons_default_config(),
@@ -117,6 +118,7 @@ static void invalidate_imu(tm_app_pipeline_t *app, bool driver_error)
     app->imu_valid = false;
     app->imu_faulted = true;
     app->quiet_samples = 0;
+    tiltmouse_neutral_confidence_reset(&app->neutral_confidence);
     tiltmouse_orientation_clear_neutral(&app->orientation);
     stop_motion(app);
 }
@@ -153,10 +155,19 @@ bool tm_app_on_imu(tm_app_pipeline_t *app,
     app->imu_valid = true;
     if (status == TILTMOUSE_ORIENTATION_GAP_REBASED) {
         app->quiet_samples = 0;
+        tiltmouse_neutral_confidence_reset(&app->neutral_confidence);
         tiltmouse_orientation_clear_neutral(&app->orientation);
         stop_motion(app);
     }
-    if (!app->orientation.neutral_valid) {
+    if (!app->orientation.neutral_valid && app->config.confidence_neutral) {
+        const bool confidence_ready = tiltmouse_neutral_confidence_update(
+            &app->neutral_confidence, sample);
+        app->quiet_samples = app->neutral_confidence.samples;
+        if (confidence_ready && quiet_imu(app, sample) &&
+            tiltmouse_orientation_capture_neutral(&app->orientation)) {
+            stop_motion(app);
+        }
+    } else if (!app->orientation.neutral_valid) {
         if (quiet_imu(app, sample)) {
             if (app->quiet_samples < app->config.startup_quiet_samples) {
                 ++app->quiet_samples;
@@ -183,8 +194,9 @@ static void reset_touch_after_fault(tm_app_pipeline_t *app, bool driver_error)
     app->touch_valid = false;
     app->touch_faulted = true;
     app->buttons = (tiltmouse_touch_buttons_output_t){0};
-    (void)tiltmouse_touch_buttons_init(&app->touch, &app->config.touch);
+    tiltmouse_touch_buttons_invalidate(&app->touch);
     app->safety_release_latched = false;
+    app->touch_release_pending = true;
 }
 
 void tm_app_touch_error(tm_app_pipeline_t *app)
@@ -203,12 +215,25 @@ bool tm_app_on_touch(tm_app_pipeline_t *app,
         (app->last_touch_us != 0 && timestamp_us <= app->last_touch_us)) {
         return false;
     }
+    /* Acquisition can precede the next report/freshness check. Do not let a
+     * new timestamp hide a stale gap or join debounce/rearm samples across it. */
+    if (app->last_touch_us != 0u &&
+        timestamp_us - app->last_touch_us > app->config.touch_fresh_us) {
+        reset_touch_after_fault(app, false);
+    }
     tiltmouse_touch_buttons_output_t output = {0};
     tiltmouse_touch_buttons_update(&app->touch, raw, &output);
     app->buttons = output;
     app->last_touch_us = timestamp_us;
-    app->touch_valid = output.calibrated;
-    if (output.calibrated && app->touch_faulted) {
+    const bool touch_valid = output.calibrated && output.input_valid && output.armed;
+    if (app->touch_valid && !touch_valid) {
+        /* A successful hardware read can still be rejected by conditioning.
+         * Its retained press must be fenced just like a read failure. */
+        app->touch_release_pending = true;
+        app->safety_release_latched = false;
+    }
+    app->touch_valid = touch_valid;
+    if (app->touch_valid && app->touch_faulted) {
         ++app->touch_recoveries;
         app->touch_faulted = false;
     }
@@ -246,6 +271,7 @@ void tm_app_boot_sample(tm_app_pipeline_t *app, bool pressed, uint64_t now_us)
         return;
     }
     ++app->recenters;
+    tiltmouse_neutral_confidence_reset(&app->neutral_confidence);
     stop_motion(app);
     if (!app->imu_valid ||
         !recent(app->last_imu_us, now_us, app->config.imu_fresh_us) ||
@@ -303,14 +329,8 @@ static void record_candidate(
     }
 }
 
-bool tm_app_make_report(tm_app_pipeline_t *app, uint64_t now_us,
-                        tm_mouse_report_t *report)
+static void expire_inputs(tm_app_pipeline_t *app, uint64_t now_us)
 {
-    if (app == NULL || !app->initialized || report == NULL ||
-        app->switch_pending || app->switch_rearm) {
-        return false;
-    }
-    *report = (tm_mouse_report_t){0};
     if (app->imu_valid &&
         !recent(app->last_imu_us, now_us, app->config.imu_fresh_us)) {
         invalidate_imu(app, false);
@@ -319,6 +339,17 @@ bool tm_app_make_report(tm_app_pipeline_t *app, uint64_t now_us,
         !recent(app->last_touch_us, now_us, app->config.touch_fresh_us)) {
         reset_touch_after_fault(app, false);
     }
+}
+
+bool tm_app_make_report(tm_app_pipeline_t *app, uint64_t now_us,
+                        tm_mouse_report_t *report)
+{
+    if (app == NULL || !app->initialized || report == NULL ||
+        app->switch_pending || app->switch_rearm) {
+        return false;
+    }
+    *report = (tm_mouse_report_t){0};
+    expire_inputs(app, now_us);
     if (!app->touch_valid) {
         stop_motion(app);
         if (!app->safety_release_latched) {
@@ -330,9 +361,15 @@ bool tm_app_make_report(tm_app_pipeline_t *app, uint64_t now_us,
         return false;
     }
     app->safety_release_latched = false;
+    /* Fusion retains physical groups GPIO1-3 / GPIO5-7. Operator-selected
+     * placement is applied once at logical-report creation for both outputs. */
+    const uint32_t group_1_3 = app->config.swap_touch_buttons
+        ? TM_MOUSE_BUTTON_RIGHT : TM_MOUSE_BUTTON_LEFT;
+    const uint32_t group_5_7 = app->config.swap_touch_buttons
+        ? TM_MOUSE_BUTTON_LEFT : TM_MOUSE_BUTTON_RIGHT;
     const uint32_t buttons =
-        (app->buttons.left_pressed ? TM_MOUSE_BUTTON_LEFT : 0u) |
-        (app->buttons.right_pressed ? TM_MOUSE_BUTTON_RIGHT : 0u);
+        (app->buttons.left_pressed ? group_1_3 : 0u) |
+        (app->buttons.right_pressed ? group_5_7 : 0u);
     int8_t x = 0;
     int8_t y = 0;
     const bool fresh_imu = app->imu_valid &&
@@ -375,8 +412,17 @@ bool tm_app_dispatch(tm_app_pipeline_t *app, uint64_t now_us,
         app->switch_pending) {
         return false;
     }
+    expire_inputs(app, now_us);
     tm_mouse_report_t candidate = {0};
-    if (app->switch_rearm) {
+    const bool touch_fence = app->touch_release_pending;
+    if (touch_fence) {
+        /* Recovery can qualify fresh touch before the next report slot, but
+         * that must not erase the obligation to discard pre-fault presses. */
+        stop_motion(app);
+        candidate.kind = TM_MOUSE_REPORT_RELEASE_ALL;
+        app->safety_release_latched = !app->touch_valid;
+        record_candidate(app, &candidate, now_us);
+    } else if (app->switch_rearm) {
         if (!app->touch_valid ||
             !recent(app->last_touch_us, now_us, app->config.touch_fresh_us) ||
             app->buttons.left_pressed || app->buttons.right_pressed ||
@@ -390,12 +436,17 @@ bool tm_app_dispatch(tm_app_pipeline_t *app, uint64_t now_us,
     /* A candidate is terminal: never retry it on a different transport. */
     *result = app->output.publish(
         app->output.context, &candidate, now_us, now_us);
+    if (touch_fence && result->reason != TM_MOUSE_REASON_INACTIVE) {
+        /* Selected transports retain RELEASE_ALL even when busy/not ready
+         * or when immediate submission fails. No motion is retried here. */
+        app->touch_release_pending = false;
+    }
     if (result->motion == TM_MOUSE_MOTION_DROPPED &&
         (candidate.dx != 0 || candidate.dy != 0)) {
         ++app->dropped_motion;
     }
     ++app->reports_published;
-    if (app->switch_rearm &&
+    if (app->switch_rearm && !touch_fence &&
         result->reason != TM_MOUSE_REASON_NOT_READY &&
         result->reason != TM_MOUSE_REASON_BUSY &&
         result->reason != TM_MOUSE_REASON_SUBMIT_FAILED &&
@@ -425,6 +476,12 @@ void tm_app_service(tm_app_pipeline_t *app)
     if (app == NULL || !app->initialized) {
         return;
     }
+    if (app->touch_release_pending && !app->switch_pending) {
+        /* Wait for the normal due-slot dispatch to replace retained state.
+         * Calling service first can emit an old press as a busy slot clears.
+         * An already quiescing old route is safe to service: it owes all-up. */
+        return;
+    }
     (void)app->output.service(app->output.context);
     if (app->switch_pending &&
         app->output.is_quiesced(app->output.context)) {
@@ -434,8 +491,24 @@ void tm_app_service(tm_app_pipeline_t *app)
         app->switch_rearm = true;
         ++app->switch_completions;
         stop_motion(app);
-        (void)app->output.service(app->output.context);
+        if (!app->touch_release_pending) {
+            (void)app->output.service(app->output.context);
+        }
     }
+}
+
+void tm_app_service_at(tm_app_pipeline_t *app, uint64_t now_us)
+{
+    if (app == NULL || !app->initialized) {
+        return;
+    }
+    if (app->touch_valid &&
+        !recent(app->last_touch_us, now_us, app->config.touch_fresh_us)) {
+        /* Guard repair immediately, while preserving the existing due-slot
+         * freshness/calibration mutation and logical-report observations. */
+        app->touch_release_pending = true;
+    }
+    tm_app_service(app);
 }
 
 void tm_app_diagnostics(

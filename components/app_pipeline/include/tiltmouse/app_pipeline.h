@@ -8,6 +8,7 @@
 #include "tiltmouse/mouse_report.h"
 #include "tiltmouse/mouse_transport.h"
 #include "tiltmouse/orientation.h"
+#include "tiltmouse/neutral_confidence.h"
 #include "tiltmouse/touch_buttons.h"
 
 #ifdef __cplusplus
@@ -24,6 +25,11 @@ typedef struct {
     uint64_t click_motion_window_us;
     uint32_t startup_quiet_samples;
     float startup_gyro_limit_dps;
+    /* Physical GPIO1-3 / GPIO5-7 groups, before canonical HID bits. */
+    bool swap_touch_buttons;
+    /* Opt-in acquisition gates; false preserves the TM-008 reference. */
+    bool confidence_neutral;
+    bool robust_gyro_bias;
     tiltmouse_orientation_config_t orientation;
     tiltmouse_mouse_motion_config_t motion;
     tiltmouse_touch_buttons_config_t touch;
@@ -44,6 +50,7 @@ typedef struct {
 typedef struct {
     tm_app_config_t config;
     tiltmouse_orientation_state_t orientation;
+    tiltmouse_neutral_confidence_t neutral_confidence;
     tiltmouse_mouse_motion_state_t motion;
     tiltmouse_touch_buttons_t touch;
     tiltmouse_touch_buttons_output_t buttons;
@@ -83,6 +90,9 @@ typedef struct {
     bool boot_down;
     bool inhibit_motion_once;
     bool safety_release_latched;
+    /* A touch fault must replace retained button state before service can
+     * complete old work and publish a previously blocked press. */
+    bool touch_release_pending;
     bool switch_pending;
     bool switch_rearm;
     bool initialized;
@@ -137,12 +147,16 @@ void tm_app_touch_error(tm_app_pipeline_t *app);
 void tm_app_boot_sample(tm_app_pipeline_t *app, bool pressed, uint64_t now_us);
 
 /* At most one terminal logical report per due slot; false after a latched
- * safety release (service retained release obligations separately). */
+ * safety release. make_report creates the logical candidate only; owners use
+ * dispatch to publish it and transfer safety obligations to the transport. */
 bool tm_app_make_report(tm_app_pipeline_t *app, uint64_t now_us,
                         tm_mouse_report_t *report);
 bool tm_app_dispatch(tm_app_pipeline_t *app, uint64_t now_us,
                      tm_mouse_publish_result_t *result);
 void tm_app_service(tm_app_pipeline_t *app);
+/* Target/replay owners use the current post-acquisition clock to guard
+ * retained button repair. Normal reports still use their scheduled slots. */
+void tm_app_service_at(tm_app_pipeline_t *app, uint64_t now_us);
 
 /* Runtime handoff is opt-in. The already initialized old transport first
  * quiesces behind an all-up barrier. New output is installed only after that

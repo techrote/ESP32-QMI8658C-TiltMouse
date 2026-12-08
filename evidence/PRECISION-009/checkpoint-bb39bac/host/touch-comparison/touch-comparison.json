@@ -1,0 +1,558 @@
+{
+  "schema": "tiltmouse.touch-comparison.v1",
+  "evidence_kind": "deterministic synthetic; no archived raw-pin capture is available",
+  "sample_period_us": 8000,
+  "physical_group_order": [
+    "GPIO1..3",
+    "GPIO5..7"
+  ],
+  "canonical_owner_mapping": {
+    "left": "GPIO5..7",
+    "right": "GPIO1..3"
+  },
+  "replay_executable_sha256": "16f25233eb4d8ddb79adf2100e7cc53440aea51801e36ceea985de6b3e425543",
+  "metric_definition": {
+    "false_press_edges": "newly asserted physical group bits absent from intended safe output",
+    "false_active_ms": "sample time with any extra group, including release debounce",
+    "missing_active_ms": "sample time with any missing intended group, including press debounce",
+    "max_matching_state_delay_ms": "first matching state after intended rising edge, sampled at 8 ms; not host latency",
+    "first_armed_ms": "synthetic device time of first armed frame; not physical startup time"
+  },
+  "scenarios": [
+    {
+      "name": "quiet_noise",
+      "description": "Independent bounded idle noise, 48 seconds.",
+      "samples": 6040,
+      "raw_sha256": "55113e57af71c71b7c13835d6ad2a331887f730706e2e93fa4324cfab925e3fa",
+      "comparison_sha256": "f0d055ec538d3ba45067ec28f672664e034fa6cea7f7673c6b4d325743adf49f"
+    },
+    {
+      "name": "common_mode_step",
+      "description": "Uniform 0.8% shared response with no intended button.",
+      "samples": 205,
+      "raw_sha256": "09c7bfaf77c4db37d7669cc52451193e66b88ed69850332577e8f665ded4a58d",
+      "comparison_sha256": "7cf95eca9187bbe811c7a5711232ca36ac219e1143905e697789d3a6f4cd1e72"
+    },
+    {
+      "name": "common_mode_ramp",
+      "description": "Shared drift ramp from 0 to 1%, then return.",
+      "samples": 540,
+      "raw_sha256": "1735590d48eccaa191e0420e081981a5bbde84d7c3a941c681ddde2ea0cc11ad",
+      "comparison_sha256": "8e8aa8d478e03231e95966d1edf12c69d7993cf4b535b99d7c0220fe79265280"
+    },
+    {
+      "name": "local_under_common",
+      "description": "Local independent contacts on a uniform 0.8% disturbance.",
+      "samples": 410,
+      "raw_sha256": "f2cf38ea9abdc375192563aa670e529284ddf6fba5caaf004ed62ff9e67ad4bb",
+      "comparison_sha256": "ad551e5817bc49615126e0e6bf686af5f7e108d2f4109d0fbbb632a6b46cd240"
+    },
+    {
+      "name": "coupled_high_group",
+      "description": "GPIO5..7 contact plus lesser row coupling through GPIO1..4.",
+      "samples": 205,
+      "raw_sha256": "2d1409929f94624ba80b875d211b3420b012cbe7a22f5bcc8bef9429102412db",
+      "comparison_sha256": "4cb0992603f2bc4092445714b96fd2d61f80aef06a33495da7bd7bcfce657465"
+    },
+    {
+      "name": "simultaneous_local",
+      "description": "Strong one-pin low contact and moderate two-pin high contact.",
+      "samples": 205,
+      "raw_sha256": "a0f7a6558c46858f81aa0acedabae87bbc6b70ee864d6f1903a4a89492296fd2",
+      "comparison_sha256": "acac85bb6429f5991396355b3f968db40aee1fd9c6e8758429c662ccdcdb1e75"
+    },
+    {
+      "name": "simultaneous_broad",
+      "description": "Both whole groups touched; GPIO4 remains quiet.",
+      "samples": 205,
+      "raw_sha256": "6746055d14ba2d71c82982299d56ec29621394c3fc229921bc49f3b37f10c36b",
+      "comparison_sha256": "78a1c8ede148f49145f0be93c262cb2bbdc5062e8e4ddf216cc81417e63b7144"
+    },
+    {
+      "name": "ambiguous_both",
+      "description": "Negative control: desired both-held produces identical signal on all seven pins.",
+      "samples": 205,
+      "raw_sha256": "e935e35ac4202fe44a2c350869be623cd4025d7c289621a8241cdb725e8c3d8c",
+      "comparison_sha256": "e1900ae1bf0cb181bcbd8655bad797b55252758f1c193ed941139e1ea70f5c81"
+    },
+    {
+      "name": "overrange_shared",
+      "description": "Synthetic uniform 4% excursion; cannot be classified as real wet contact.",
+      "samples": 205,
+      "raw_sha256": "b99f628663d25570ca63bdc6fcebe756a67580359a248e2e7900dc0d2f2b3b49",
+      "comparison_sha256": "d3c68712cedffad9780085a67443447431ecd7bd19facacfef914d63d090cfb6"
+    },
+    {
+      "name": "single_sample_impulses",
+      "description": "Isolated one-frame 5% spikes must not click.",
+      "samples": 280,
+      "raw_sha256": "6d50f1895aeed88b0effac5aff11138c42b5e88cfe3ce447cb3c0bce79c42c1b",
+      "comparison_sha256": "ba605f8d49f94d19513c83699d601b88efd4f6262233430be1e312f22de90657"
+    },
+    {
+      "name": "two_sample_noise",
+      "description": "Negative control: two-frame local pulses are indistinguishable from deliberate short taps.",
+      "samples": 280,
+      "raw_sha256": "2ca4d45cc6aaa0f06bb1e9e72167a444c981ead89edc206e9707b777b1967373",
+      "comparison_sha256": "7c971f5abaaf85e092f1b5179c4fd2a9faaac707eaeec94910ad35e5526759b8"
+    },
+    {
+      "name": "slow_idle_drift",
+      "description": "Small 0.2% environmental drift over eight seconds.",
+      "samples": 1165,
+      "raw_sha256": "139600fb0658dc6865a1aa149b4f2cf2b90f55d54c73953a96bc11c7519f6b81",
+      "comparison_sha256": "26b6e67ab7ff50640f3971982f9b9fd538247e8dd1c46ae81d0900d198b9ff18"
+    },
+    {
+      "name": "fault_while_held",
+      "description": "A fault releases; continued contact and pressure changes must not synthesize a second press.",
+      "samples": 437,
+      "raw_sha256": "8414a2a927ddc76843dadbdfa0e480424d9b555af76ef29975506e2dbea9c943",
+      "comparison_sha256": "ec01e59aadb65477943e28a6e0148e026618232af6d5079ef740e130317fcb2b"
+    },
+    {
+      "name": "unstable_startup",
+      "description": "Calibration receives moving contact, followed by a stable untouched window.",
+      "samples": 365,
+      "raw_sha256": "2580259395bc4e068290ae1970315991c87b48e4a0e3974df716121d2fe5529f",
+      "comparison_sha256": "3cea1605335909433a6c8b77bdc2a96fc9980bd18b8672b0f2f6f43b5f1103eb"
+    },
+    {
+      "name": "held_at_startup",
+      "description": "Negative observability control: static startup contact is learned as baseline without emitting a click.",
+      "samples": 830,
+      "raw_sha256": "1a29d00f86fd48ba4a47ed81816cb13a54a1a55f59afaf3b100583fc35e7d872",
+      "comparison_sha256": "48067078d7521f60e956a5806e2886b17f84df964566b96766296b024e331424"
+    },
+    {
+      "name": "gpio4_only",
+      "description": "Strong separator-only contact has no button authority.",
+      "samples": 205,
+      "raw_sha256": "fec5e3c75d2135e716234b942c89b3c0a9d6c73b450d90df59eefe28be8162c2",
+      "comparison_sha256": "ff63f2683f0f4b9af2f8b7582d3681679d807b0b1e6f3d32c3a39c77dc6bb368"
+    },
+    {
+      "name": "long_both_hold",
+      "description": "50 seconds of both-held input; release without baseline absorption.",
+      "samples": 6330,
+      "raw_sha256": "3e606ea608f01653647ad10777cc55aa23b15239088f759d205590eeff7fcd05",
+      "comparison_sha256": "1d32bf8c00173bff3f52ce5a9b9dcfd625cf1fefeaa8721a51e3dabe20ff6a79"
+    }
+  ],
+  "source_files_sha256": {
+    "components/touch_buttons/touch_buttons.c": "b050c1bb314502b3d915aad2c36e075cb9dbce1df79f0d4998cb40b0119832d2",
+    "components/touch_buttons/include/tiltmouse/touch_buttons.h": "b1d7f5c50d77d8758aaa2ad32da6f95ef451093a7a2c0027f7ffe583447bb671",
+    "tools/touch_replay.c": "5a91bb037a36b109fb8a2c5497b649e9df83b92059d62b78866d93eb4532f199",
+    "tools/compare_touch.py": "77f662ebb3ccd622436d571580253b5f2a75567283bbb2773a44f8d3b0e07a2b"
+  },
+  "metrics": [
+    {
+      "scenario": "quiet_noise",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "quiet_noise",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "common_mode_step",
+      "profile": "reference",
+      "false_press_edges": 2,
+      "false_active_ms": 1000.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "common_mode_step",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.00800000038
+    },
+    {
+      "scenario": "common_mode_ramp",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "common_mode_ramp",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.00999999978
+    },
+    {
+      "scenario": "local_under_common",
+      "profile": "reference",
+      "false_press_edges": 2,
+      "false_active_ms": 1640.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 0.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "local_under_common",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 16.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.00800000038
+    },
+    {
+      "scenario": "coupled_high_group",
+      "profile": "reference",
+      "false_press_edges": 1,
+      "false_active_ms": 1000.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "coupled_high_group",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.00700000022
+    },
+    {
+      "scenario": "simultaneous_local",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "simultaneous_local",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "simultaneous_broad",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "simultaneous_broad",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "ambiguous_both",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "ambiguous_both",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 1000.0,
+      "missed_intended_presses": 2,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0149999997
+    },
+    {
+      "scenario": "overrange_shared",
+      "profile": "reference",
+      "false_press_edges": 2,
+      "false_active_ms": 1000.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "overrange_shared",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 125,
+      "max_common_mode_ratio": 0.0299999993
+    },
+    {
+      "scenario": "single_sample_impulses",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "single_sample_impulses",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "two_sample_noise",
+      "profile": "reference",
+      "false_press_edges": 50,
+      "false_active_ms": 800.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "two_sample_noise",
+      "profile": "adaptive",
+      "false_press_edges": 50,
+      "false_active_ms": 800.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "slow_idle_drift",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "slow_idle_drift",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.00200000009
+    },
+    {
+      "scenario": "fault_while_held",
+      "profile": "reference",
+      "false_press_edges": 1,
+      "false_active_ms": 400.0,
+      "missing_active_ms": 1008.0,
+      "missed_intended_presses": 1,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 1,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "fault_while_held",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 16.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 1,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "unstable_startup",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "unstable_startup",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 1120.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "held_at_startup",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "held_at_startup",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "gpio4_only",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "gpio4_only",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 0.0,
+      "missing_active_ms": 0.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": null,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "long_both_hold",
+      "profile": "reference",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 128.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    },
+    {
+      "scenario": "long_both_hold",
+      "profile": "adaptive",
+      "false_press_edges": 0,
+      "false_active_ms": 8.0,
+      "missing_active_ms": 8.0,
+      "missed_intended_presses": 0,
+      "max_matching_state_delay_ms": 8.0,
+      "first_armed_ms": 320.0,
+      "invalid_frames": 0,
+      "max_common_mode_ratio": 0.0
+    }
+  ]
+}

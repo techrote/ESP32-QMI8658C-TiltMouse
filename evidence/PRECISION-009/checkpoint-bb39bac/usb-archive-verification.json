@@ -1,0 +1,71 @@
+{
+  "archive_sha256": "e1f48dc65f32271ce0f8f9fe038704de5e551a0b9ec87301ff03ea42fa79d93b",
+  "images": [
+    {
+      "manifest": "build/firmware-diag/manifest.json",
+      "manifest_sha256": "ae19dca40f1669b6275bd1888e1d2d555331a6228d2ebfcd989cae23b6b8999b",
+      "checked_archive_members": {
+        "build/firmware-diag/esp32_qmi8658c_tiltmouse.bin": "9d77179572925de77f0bc34b247c5c1ac2efb90ea4025175ebd6dd6953063d67",
+        "build/firmware-diag/esp32_qmi8658c_tiltmouse.elf": "c988e811181318b32aabfe04e668e992ae4eb08f49e4439010300b5d92a0274f",
+        "build/firmware-diag/bootloader/bootloader.bin": "618cca821e930980c2cdeafae57e0f047b0fc2422031121d7cc732cf71aa76c8",
+        "build/firmware-diag/bootloader/bootloader.elf": "bca0e60b23bbb90c9e30499412f5abff1dba7d72f5e96a61eb2db80ab8129aa1",
+        "build/firmware-diag/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "build/firmware-diag/CMakeCache.txt": "34f502867db25b8059663eb9351563fca0c6fa718a24fb27582b9562925c2e99",
+        "build/firmware-diag/compile_commands.json": "08d573c14d679f8762f5c056df451f1490e32891c28bf280d5752dd84f3725ed",
+        "build/firmware-diag/CMakeFiles/4.0.3/CMakeCCompiler.cmake": "c15c7e60a5987bdc0e04e3e35dd7ec9ddd65c0d8cea797061924ee37a2d62251",
+        "build/firmware-diag/flasher_args.json": "70e1f97f5f3ff277b01764f389c0dac669781700b9788328e80cc3e9c8ae3ea7",
+        "build/firmware-diag/project_description.json": "25143eee400c103b37386b0baa90e9da3d305397fcce5e63683369bcb6b26a8f",
+        "dependencies.lock": "b360dae1ee418b5a7ac0da35ff8392121679f56974a6bbdb76aa4238b5e44993",
+        "build/firmware-diag/config/sdkconfig.h": "2b9ec64365ae3638909390bd45c93f7f063abe1a25572a16232c60b129e04c90",
+        "build/firmware-diag/config/sdkconfig.json": "3f76de3a3093b17aedb970c298aee14b7e5302930186ae1675a9f2290568753b",
+        "build/firmware-diag/sdkconfig": "78bc6d83227d149c7420b6b01ad9244b9aeccff7973f6f4377812bbdd4044fdf",
+        "build/firmware-diag/source-snapshot.json": "0185956080ed5cea6188843de36120fbcfc0289591b1633072dacdd9c8a652f2"
+      },
+      "application_elf_digest_embedded_in_bin": "match"
+    },
+    {
+      "manifest": "build/firmware-raw/manifest.json",
+      "manifest_sha256": "626ebe5568714fbbf7649ce4b8e38663c5ed9250d110b823643b78875d29798e",
+      "checked_archive_members": {
+        "build/firmware-raw/esp32_qmi8658c_tiltmouse.bin": "c6665d28da9b5147c4a2593c238bb64e1db7fe1b60222b80bea956c606390edf",
+        "build/firmware-raw/esp32_qmi8658c_tiltmouse.elf": "0ffa3fc7e2eed9243fd21f2368eef0c1df6304d00b94b41bcf761c7122ba2d55",
+        "build/firmware-raw/bootloader/bootloader.bin": "10c8341b920c8061cc96ef2d2711760d7f5b8f3974fd83ce7c6a8e316237e1d7",
+        "build/firmware-raw/bootloader/bootloader.elf": "1639ace877aedfbd3fdbccf0190aefa751696c11ea737267b28adef14b6c0f02",
+        "build/firmware-raw/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "build/firmware-raw/CMakeCache.txt": "8ed72bcacb34c88c33aa6cec2a907bcc7c98373fca23c09002b3ae8fb3ebef65",
+        "build/firmware-raw/compile_commands.json": "3a3f6ce6cc08785092e9a3bacc7a21a52321c21dd2ca7f5b5c6f1bf063e27f5d",
+        "build/firmware-raw/CMakeFiles/4.0.3/CMakeCCompiler.cmake": "c15c7e60a5987bdc0e04e3e35dd7ec9ddd65c0d8cea797061924ee37a2d62251",
+        "build/firmware-raw/flasher_args.json": "70e1f97f5f3ff277b01764f389c0dac669781700b9788328e80cc3e9c8ae3ea7",
+        "build/firmware-raw/project_description.json": "4fcd9e39df7e97d624fabb8d5c79b0c9fccf3d2c35e15d9781f311470f122138",
+        "dependencies.lock": "b360dae1ee418b5a7ac0da35ff8392121679f56974a6bbdb76aa4238b5e44993",
+        "build/firmware-raw/config/sdkconfig.h": "45b7e8bb5b6b094a021f4c45d1bbe86eef626e6b7ea1a33d16faf369dad29d94",
+        "build/firmware-raw/config/sdkconfig.json": "8e173bfd819f73c5ebcb08f7e6b7a36da37a3c726c5d7002001e9619a29e6281",
+        "build/firmware-raw/sdkconfig": "65c4d093712a6594b7def4a025e6de7417de3547d3380faef036f8b867095545",
+        "build/firmware-raw/source-snapshot.json": "0185956080ed5cea6188843de36120fbcfc0289591b1633072dacdd9c8a652f2"
+      },
+      "application_elf_digest_embedded_in_bin": "match"
+    },
+    {
+      "manifest": "build/firmware-usb/manifest.json",
+      "manifest_sha256": "b68296790387be0e571ef65981076d3b08b3ba6eb7406b178924d9db97bb069e",
+      "checked_archive_members": {
+        "build/firmware-usb/esp32_qmi8658c_tiltmouse.bin": "dcd894a691c14207b0334a6f9f4d3e9bfbaf8d6ddcdd2645e82706cf08d515c0",
+        "build/firmware-usb/esp32_qmi8658c_tiltmouse.elf": "ae4898d62101b12c989a7f0885b384142354cf472b10e52c9bddc2481246023c",
+        "build/firmware-usb/bootloader/bootloader.bin": "7d84b4bd529bda4f23253e42131c46b045db4c39433a851b0469f74208e79c48",
+        "build/firmware-usb/bootloader/bootloader.elf": "e0f15af0cc2d92e4281313c6368c258bef52adc000d4cba55adcf4ed4463b47c",
+        "build/firmware-usb/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "build/firmware-usb/CMakeCache.txt": "841c4abcf97a9064d3e43283db95138dfaa9d40b0ea04d86ec91da8689a38a2e",
+        "build/firmware-usb/compile_commands.json": "7e94063e1e7821c0916e20d9f0e98db37b0f82ee0395bc0cea1226378942e3ae",
+        "build/firmware-usb/CMakeFiles/4.0.3/CMakeCCompiler.cmake": "c15c7e60a5987bdc0e04e3e35dd7ec9ddd65c0d8cea797061924ee37a2d62251",
+        "build/firmware-usb/flasher_args.json": "70e1f97f5f3ff277b01764f389c0dac669781700b9788328e80cc3e9c8ae3ea7",
+        "build/firmware-usb/project_description.json": "3fd34256170f2a2bc882680e8a495797b4ee6ab5b661e86553a60f8767465058",
+        "dependencies.lock": "b360dae1ee418b5a7ac0da35ff8392121679f56974a6bbdb76aa4238b5e44993",
+        "build/firmware-usb/config/sdkconfig.h": "180844084954a098ce2acc2529c4875c70d82c9a8453d0409646641619f7acac",
+        "build/firmware-usb/config/sdkconfig.json": "6b9bab98ec68a5515917361fa8115432dadd36c139a2a49324b8068468d03cbb",
+        "build/firmware-usb/sdkconfig": "a05ca90998f054d22527ef8d8bcc004f2c3c219ba40874842d5dc9e9f1f371e6",
+        "build/firmware-usb/source-snapshot.json": "0185956080ed5cea6188843de36120fbcfc0289591b1633072dacdd9c8a652f2"
+      },
+      "application_elf_digest_embedded_in_bin": "match"
+    }
+  ]
+}

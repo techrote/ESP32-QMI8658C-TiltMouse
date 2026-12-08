@@ -1,0 +1,4 @@
+# Retain the exact bytes recorded by evidence manifests on every checkout.
+evidence/PRECISION-009/** -text
+# The CSV schema permits CRLF, including the archived Python CSV outputs.
+evidence/PRECISION-009/**/*.csv whitespace=cr-at-eol

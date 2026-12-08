@@ -143,6 +143,7 @@ jobs:
           cmake --build build/replay-frozen --parallel 3
           git rev-parse HEAD > build/replay-source.txt
           git rev-parse 'HEAD^{tree}' >> build/replay-source.txt
+          git rev-parse "$TM_BASELINE_SHA" > build/replay-frozen-source.txt
           sha256sum build/replay/tm_replay build/replay-frozen/tm_replay > build/replay-sha256.txt
           uname -a > build/replay-platform.txt
           cc --version >> build/replay-platform.txt
@@ -172,6 +173,7 @@ jobs:
             build/replay-frozen/tm_replay
             build/replay-frozen/CMakeCache.txt
             build/replay-source.txt
+            build/replay-frozen-source.txt
             build/replay-sha256.txt
             build/replay-platform.txt
             build/receiver-interoperability/

@@ -252,7 +252,7 @@ and enters resumable full driver teardown before another generation may start.
 Partial initialization cleanup uses the same quarantine boundary. A negative
 test retains the limit of an API without a per-send callback cookie: an
 identical-peer callback delivered after complete driver teardown is not
-distinguishable if the driver violates its quiescence guarantee.
+distinguishable if the required driver-quiescence assumption does not hold.
 
 Final integration review reproduced a separate application ordering defect:
 a left press retained behind a busy transport could be submitted after touch

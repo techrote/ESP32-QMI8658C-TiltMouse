@@ -75,14 +75,16 @@ and `awaiting_callback` without key material. This relies on the pinned SDK's
 lifecycle contract: [ESP-IDF v6.1's Wi-Fi header](https://github.com/espressif/esp-idf/blob/v6.1/components/esp_wifi/include/esp_wifi.h)
 defines Wi-Fi deinitialization as stopping the Wi-Fi task, and its
 [ESP-NOW documentation](https://github.com/espressif/esp-idf/blob/v6.1/docs/en/api-reference/network/esp_now.rst)
-places send callbacks on that task. Successful full deinitialization is therefore
-the callback quiescence boundary. Stopping only ESP-NOW or clearing an atomic
-completion flag is insufficient.
+places send callbacks on that task. The recovery policy therefore uses successful
+full deinitialization as its callback-quiescence boundary. This is an inference
+from the SDK lifecycle documentation and an assumption to qualify on the device;
+it is not a per-send callback identity guarantee. Stopping only ESP-NOW or
+clearing an atomic completion flag is insufficient.
 
 The API provides no per-send application cookie. The retained adversarial witness
 `espnow_adapter --violate-driver-quiescence` injects an old same-MAC callback after
 successful full teardown, reinitialization and a new send. It demonstrates that
-such a driver-contract violation is indistinguishable from the new callback.
+such a violation of the recovery assumption is indistinguishable from the new callback.
 This is an explicit negative limit, not a passing claim of generation-tagged
 callbacks. If a future SDK cannot guarantee task quiescence, this recovery route
 must fail closed or obtain a driver-level cookie/quiescence mechanism. Physical

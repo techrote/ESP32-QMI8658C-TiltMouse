@@ -548,6 +548,7 @@ def compare_frozen(args):
                   "directional_symmetry_ratio": "Smaller/larger total absolute signed X phase displacement across matching _pos and _neg labels; not a sensor accuracy measure.",
               },
               "runner_sha256": digest(args.runner), "fixture_manifest_sha256": digest(args.fixtures / "manifest.json"),
+              "baseline_runner_sha256": digest(args.baseline_runner) if args.baseline_runner else None,
               "metrics": metrics, "frozen_reference_comparison": parity}
     (args.out / "comparison.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     fields = [key for key, value in metrics[0].items() if not isinstance(value, dict)]

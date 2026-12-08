@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 env:
   TM_BASELINE_SHA: 884be6619df988d69bfe1e1e4a8e520edcf9e6c7
   TM_RECEIVER_SHA: a49d95e61dc910c7db139db0280f80a31d10bfc8
@@ -27,6 +31,7 @@ jobs:
         shell: bash
         run: |
           . "$IDF_PATH/export.sh"
+          git config --global --add safe.directory "$PWD"
           idf.py --version | grep -F 'ESP-IDF v6.1'
           bash tools/build_qualification.sh usb reference reference build/firmware-usb
           bash tools/build_qualification.sh diagnostic reference reference build/firmware-diag
@@ -77,6 +82,7 @@ jobs:
           TM_PROFILE: ${{ matrix.profile }}
         run: |
           . "$IDF_PATH/export.sh"
+          git config --global --add safe.directory "$PWD"
           idf.py --version | grep -F 'ESP-IDF v6.1'
           bash tools/build_qualification.sh usb "$TM_PROFILE" reference build/firmware-profile
           grep -Fx "CONFIG_TILTMOUSE_PROFILE_${TM_PROFILE^^}=y" build/firmware-profile/sdkconfig
@@ -138,6 +144,7 @@ jobs:
           python3 tools/precision_replay.py generate --out build/precision-fixtures
           python3 tools/precision_replay.py run --runner build/replay/tm_replay --fixtures build/precision-fixtures --out build/precision-comparison --profiles reference precision rapid steady adaptive --touch reference --baseline-runner build/replay-frozen/tm_replay --plots
           python3 tools/precision_replay.py run --runner build/replay/tm_replay --fixtures build/precision-fixtures --out build/precision-touch-adaptive --profiles reference precision rapid steady adaptive --touch adaptive
+          python3 tools/target_acquisition.py --runner build/replay/tm_replay --output-dir build/target-acquisition --plots
           python3 tools/run_receiver_interop.py --receiver build/receiver --output build/receiver-interoperability
       - uses: actions/upload-artifact@v4
         if: always()
@@ -148,6 +155,7 @@ jobs:
             build/precision-fixtures/
             build/precision-comparison/
             build/precision-touch-adaptive/
+            build/target-acquisition/
             build/receiver-interoperability/
             build/host/Testing/Temporary/LastTest.log
             build/host/touch-comparison/
@@ -181,6 +189,7 @@ jobs:
           TM_PROFILE: ${{ matrix.profile }}
         run: |
           . "$IDF_PATH/export.sh"
+          git config --global --add safe.directory "$PWD"
           idf.py --version | grep -F 'ESP-IDF v6.1'
           bash tools/build_qualification.sh espnow-fixture "$TM_PROFILE" reference build/firmware-wireless
           grep -Fx 'CONFIG_TILTMOUSE_OUTPUT_ESPNOW=y' build/firmware-wireless/sdkconfig

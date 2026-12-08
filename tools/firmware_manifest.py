@@ -53,6 +53,15 @@ def git(root: Path, *arguments: str) -> bytes:
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
 
 
+def output_is_ignored(root: Path, relative: str) -> bool:
+    result = subprocess.run(["git", "-C", str(root), "check-ignore", "--quiet", relative],
+                            check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if result.returncode not in (0, 1):
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ValueError(f"Git could not check the snapshot output path: {detail}")
+    return result.returncode == 0
+
+
 def fixture_tokens(text: str) -> list[str]:
     # Compare tokens, including preprocessor line boundaries: a changed macro,
     # extra directive or private key must never receive the public-fixture label.
@@ -165,9 +174,7 @@ def main() -> None:
         output = args.output.resolve()
         if output.is_relative_to(root):
             relative = str(output.relative_to(root))
-            ignored = subprocess.run(["git", "-C", str(root), "check-ignore", "--quiet", relative],
-                                     check=False).returncode == 0
-            if not ignored:
+            if not output_is_ignored(root, relative):
                 raise ValueError("Snapshot output inside the repository must be gitignored")
         source = capture_source(root, args.public_wireless_fixture)
         if args.require_clean and source["dirty"]:

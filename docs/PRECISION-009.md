@@ -71,6 +71,10 @@ a stale acquisition gap. GPIO4 participates only as a reference/diagnostic
 observation and never produces a click.
 
 Localized left, right, both-held, long holds and release have executable tests.
+Group confidence is a clipped threshold score, not a probability or a wet
+contact classifier. It can be high before debounce or quiet rearming completes;
+the validity and armed gates remain necessary. Two-frame local pulses still
+produce false presses in both conditioners in the retained noise fixture.
 The adaptive mode rejects several synthetic coupled/noisy patterns, but cannot
 reliably distinguish a real broad two-button contact from a matching common-mode
 disturbance. A stable contact present during startup is also ambiguous without
@@ -142,6 +146,8 @@ disturbance, false movement from unit-norm translation under reference fusion,
 unidentifiable broad touch and deliberate movement loss during backpressure.
 Closed-loop target experiments use a fixed simulated controller; they do not
 measure human targeting time, Fitts throughput or hardware latency.
+Their [model, negative results and raw trajectory outputs](PRECISION-009-TARGET-ACQUISITION.md)
+remain separate from the identical-input open-loop comparisons.
 
 ## Transport reliability and qualification
 

@@ -20,7 +20,7 @@ gyro-disturbance recovery regression is known. Keep identical host settings.
 
 | Check | Minimal operation after owner resumes | Record and admission condition |
 | --- | --- | --- |
-| Startup | Three stationary cold starts, hands away from touch until ready; then one deliberately moving start | Power/reset-to-ready and first-acquisition-to-ready separately; no pointer movement or click before readiness; moving startup must wait for rest. Report every time, including values above two seconds. |
+| Startup | Three stationary cold starts, hands away from touch until ready; then one deliberately moving start | Power/reset-to-ready and first-acquisition-to-ready separately; no movement before IMU neutral or click before valid armed touch; moving startup must wait for rest. Report every time, including values above two seconds. |
 | Slow targeting | Ten small targets approached from alternating directions; same geometry/settings for reference and precision | Completion time, overshoot/corrections, missed/extra clicks, perceived effort and raw capture identity. Improved counts alone do not establish comfort. |
 | Rapid movement | Ten long traversals, alternating directions, ending on a target | Travel time, saturation, overshoot, stop time and directional asymmetry. No delayed jump after stopping. |
 | Neutral/drift | Two 60-second hands-off periods: after startup and after motion | Host displacement, neutral/bias changes, fault counts. Established neutral must not follow sustained intentional tilt. |

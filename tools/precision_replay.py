@@ -40,6 +40,8 @@ CASES = {
     "archived_bias_reconstruction": (12, "Synthetic stationary noise centred on TM-008 archived means."),
     "gyro_disturbance": (28, "40 ms 500 degree/s gyro-only disturbance; gravity remains stationary."),
     "tilted_yaw": (14, "30 degree roll with a coherent yaw turn; tests cross-axis kinematics."),
+    "gyro_bias_wander": (120, "Synthetic post-calibration gyro offset ramp to 2.5 degree/s, then recovery."),
+    "two_axis_targeting": (20, "Coherent pitch and diagonal targeting with both signs."),
 }
 COLORS = {
     "reference": "#65758b", "precision": "#176fba", "rapid": "#d87816",
@@ -91,6 +93,8 @@ def trajectory(case, t):
                 phase = "return"
     elif case == "tremor":
         roll, rate = pulse(t, 3, 11, 4, 0.3)
+        if 3 <= t < 3.3:
+            phase = "tremor_onset"
         if 3.3 <= t < 11:
             # A taper keeps the imposed physical tremor finite at both edges.
             amp, damp = pulse(t, 3.3, 10.7, 1.4, 0.3)
@@ -147,10 +151,29 @@ def fixture_rows(case, seconds):
     for i in range(round(seconds / dt)):
         t = (i + 1) * dt
         roll, roll_rate, phase = trajectory(case, t)
+        pitch, pitch_rate = 0.0, 0.0
+        if case == "two_axis_targeting":
+            for start, end, amplitude, label in ((3, 6, 4, "pitch_pos"),
+                                                (7, 10, -4, "pitch_neg"),
+                                                (11, 14, 6, "diagonal_pos"),
+                                                (15, 18, -6, "diagonal_neg")):
+                value, derivative = pulse(t, start, end, amplitude, 0.2)
+                pitch += value
+                pitch_rate += derivative
+                if label.startswith("diagonal"):
+                    roll += value
+                    roll_rate += derivative
+                if start <= t < end:
+                    phase = label
+                elif end <= t < end + 0.8:
+                    phase = "return"
         theta = math.radians(roll)
+        phi = math.radians(pitch)
         # Native frame is the inverse of the established (x,-y,-z) transform.
-        accel = [0.0, -math.sin(theta), -math.cos(theta)]
-        gyro = [bias[0] + roll_rate, bias[1], bias[2]]
+        accel = [-math.sin(phi), -math.sin(theta) * math.cos(phi),
+                 -math.cos(theta) * math.cos(phi)]
+        gyro = [bias[0] + roll_rate, bias[1] - pitch_rate * math.cos(theta),
+                bias[2] + pitch_rate * math.sin(theta)]
         if case == "tilted_yaw" and 4 <= t < 7:
             # Fixed roll/pitch under yaw: body rates are parallel to gravity.
             # Native Y/Z are inverted by the established board transform.
@@ -188,6 +211,15 @@ def fixture_rows(case, seconds):
             sink_ready, phase = 0, "backpressure"
         if case == "startup_outliers" and i in (100, 180):
             gyro[0] += 5.0
+        if case == "gyro_bias_wander":
+            rise, _ = ramp(t, 10, 40, 2.5)
+            fall, _ = ramp(t, 100, 10, 2.5)
+            drift = rise - fall
+            gyro[0] += drift
+            if 10 <= t < 100:
+                phase = "bias_wander"
+            elif t >= 100:
+                phase = "return"
         if case == "touch":
             if 3 <= t < 5:
                 raw[4] += 450
@@ -209,7 +241,7 @@ def fixture_rows(case, seconds):
             "timestamp_us": round(t * 1_000_000),
             "boot": boot, "imu_valid": imu_valid, "touch_valid": touch_valid,
             "sink_ready": sink_ready, "phase": phase,
-            "truth_roll_deg": format(roll, ".9g"), "truth_pitch_deg": "0",
+            "truth_roll_deg": format(roll, ".9g"), "truth_pitch_deg": format(pitch, ".9g"),
             "expected_buttons": expected,
         }
         row.update(zip(("ax_g", "ay_g", "az_g"), (format(v, ".9g") for v in accel)))
@@ -477,6 +509,7 @@ def run(args):
         if args.plots and entry["name"] in (
             "fine_targeting", "rapid_navigation", "tremor", "unit_norm_translation", "touch", "startup_outliers",
             "gyro_disturbance", "tilted_yaw",
+            "gyro_bias_wander", "two_axis_targeting",
         ):
             plot_case(entry["name"], stimulus, runs, args.out)
     report = {"schema": "tiltmouse-precision-comparison-v1",

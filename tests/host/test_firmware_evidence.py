@@ -156,6 +156,15 @@ class EvidenceTests(unittest.TestCase):
         (self.build / "app.bin").write_bytes(b"synthetic build output")
         manifest.verify_source_snapshot(self.root, self.snapshot)
 
+    def test_ignore_policy_distinguishes_git_access_failure(self):
+        self.assertTrue(manifest.output_is_ignored(self.root, "build/source.json"))
+        self.assertFalse(manifest.output_is_ignored(self.root, "source.json"))
+        failure = subprocess.CompletedProcess([], 128, stdout=b"",
+                                              stderr=b"fatal: detected dubious ownership")
+        with mock.patch.object(manifest.subprocess, "run", return_value=failure):
+            with self.assertRaisesRegex(ValueError, "Git could not check.*dubious ownership"):
+                manifest.output_is_ignored(self.root, "build/source.json")
+
     def test_public_fixture_is_bound_without_recording_key_contents(self):
         source = self.snapshot_source(True)
         record = source["inputs"][manifest.PUBLIC_FIXTURE_PATH]

@@ -2,6 +2,14 @@
 
 ## Principles
 
+The precision-instrument-009 extension keeps these boundaries and adds the
+profile configuration seam `app_profiles`, optional confidence-neutral and
+robust-bias acquisition, adaptive touch conditioning and a diagnostic-only
+raw observer. [The integrated profile document](PRECISION-009.md) records
+which changes are opt-in and why reference fusion remains in the ordinary
+control profiles. The standalone replay executable links the same pure C
+modules, with an explicit simulated transport sink.
+
 - Relative mouse motion.
 - Hardware drivers at the edges; deterministic logic in the middle.
 - One transport-neutral logical mouse-report stream.

@@ -21,9 +21,22 @@ static tm_espnow_health_t s_health;
 static tm_espnow_mouse_config_t s_config;
 static uint8_t s_receiver_mac[6];
 static atomic_int s_completion; /* 0=pending, 1=MAC success, 2=MAC failure */
+static atomic_bool s_accept_completion;
+static atomic_uint_fast32_t s_unexpected_callbacks;
 static esp_err_t s_last_error;
 static bool s_configured;
 static bool s_radio_up;
+enum {
+    TEARDOWN_UNREGISTER = 0,
+    TEARDOWN_ESPNOW,
+    TEARDOWN_WIFI_STOP,
+    TEARDOWN_WIFI_DEINIT,
+    TEARDOWN_COMPLETE,
+};
+static unsigned s_teardown_step = TEARDOWN_COMPLETE;
+static bool s_timeout_fence_pending;
+
+static esp_err_t teardown_radio(void);
 
 static void wipe(void *buffer, size_t length)
 {
@@ -103,11 +116,14 @@ static bool radio_submit(void *context, const tm_mouse_report_t *report)
     }
     /* Successful API submission consumes motion. Callback status is MAC
      * evidence only; receiver-level application ACK is not defined in v1. */
+    atomic_store(&s_accept_completion, true);
     const esp_err_t err = esp_now_send(s_receiver_mac, wire, length);
     const bool accepted = err == ESP_OK;
     tm_espnow_health_submit(
         &s_health, accepted, (uint64_t)esp_timer_get_time());
     if (!accepted) {
+        atomic_store(&s_accept_completion, false);
+        atomic_store(&s_completion, 0);
         s_last_error = err;
     }
     return accepted;
@@ -116,7 +132,13 @@ static bool radio_submit(void *context, const tm_mouse_report_t *report)
 static void on_send(const esp_now_send_info_t *info,
                     esp_now_send_status_t status)
 {
-    (void)info;
+    if (info == NULL || info->des_addr == NULL ||
+        info->ifidx != WIFI_IF_STA ||
+        memcmp(info->des_addr, s_receiver_mac, 6u) != 0 ||
+        !atomic_exchange(&s_accept_completion, false)) {
+        atomic_fetch_add(&s_unexpected_callbacks, 1u);
+        return;
+    }
     atomic_store(&s_completion, status == ESP_NOW_SEND_SUCCESS ? 1 : 2);
 }
 
@@ -126,7 +148,10 @@ static void drain_completion(void)
     if (result != 0) {
         const bool success = result == 1;
         const uint64_t now_us = (uint64_t)esp_timer_get_time();
-        tm_espnow_health_callback(&s_health, success, now_us);
+        if (!tm_espnow_health_callback(&s_health, success, now_us)) {
+            atomic_fetch_add(&s_unexpected_callbacks, 1u);
+            return;
+        }
         const uint64_t ticket = tm_mouse_transport_pending_ticket(&s_transport);
         if (ticket != 0) {
             (void)tm_mouse_transport_complete(&s_transport, ticket, success);
@@ -142,7 +167,14 @@ static void drain_completion(void)
 static esp_err_t init_wifi_and_peer(const tm_espnow_mouse_config_t *cfg,
                                     tm_fnr_auth_context_t *auth)
 {
-    esp_err_t err = nvs_flash_init();
+    /* A prior partial initialization may itself have failed cleanup. Finish
+     * that driver's teardown before allocating another generation, including
+     * when the caller retries initial startup rather than normal recovery. */
+    esp_err_t err = teardown_radio();
+    if (err != ESP_OK) {
+        return err;
+    }
+    err = nvs_flash_init();
     if (err != ESP_OK) {
         return err;
     }
@@ -155,8 +187,7 @@ static esp_err_t init_wifi_and_peer(const tm_espnow_mouse_config_t *cfg,
     if (err != ESP_OK) {
         return err;
     }
-    bool wifi_started = false;
-    bool now_started = false;
+    s_teardown_step = TEARDOWN_UNREGISTER;
     do {
         err = esp_wifi_set_storage(WIFI_STORAGE_RAM);
         if (err != ESP_OK) break;
@@ -164,7 +195,6 @@ static esp_err_t init_wifi_and_peer(const tm_espnow_mouse_config_t *cfg,
         if (err != ESP_OK) break;
         err = esp_wifi_start();
         if (err != ESP_OK) break;
-        wifi_started = true;
         err = esp_wifi_set_channel(cfg->channel, WIFI_SECOND_CHAN_NONE);
         if (err != ESP_OK) break;
         err = esp_wifi_get_mac(WIFI_IF_STA, auth->sender_mac);
@@ -179,7 +209,6 @@ static esp_err_t init_wifi_and_peer(const tm_espnow_mouse_config_t *cfg,
 
         err = esp_now_init();
         if (err != ESP_OK) break;
-        now_started = true;
 
         /* Derive a local PMK separate from the over-air LMK. Receiver PMK
          * protects its own local key storage and need not equal this PMK. */
@@ -213,28 +242,51 @@ static esp_err_t init_wifi_and_peer(const tm_espnow_mouse_config_t *cfg,
         }
     } while (false);
 
-    if (now_started) {
-        (void)esp_now_deinit();
-    }
-    if (wifi_started) {
-        (void)esp_wifi_stop();
-    }
-    (void)esp_wifi_deinit();
-    return err;
+    const esp_err_t cleanup = teardown_radio();
+    return cleanup == ESP_OK ? err : cleanup;
 }
 
 
-static void teardown_radio(void)
+static esp_err_t teardown_radio(void)
 {
-    if (!s_radio_up) {
-        return;
+    atomic_store(&s_accept_completion, false);
+    if (s_radio_up) {
+        s_teardown_step = TEARDOWN_UNREGISTER;
+        s_radio_up = false;
     }
-    (void)esp_now_unregister_send_cb();
-    (void)esp_now_deinit();
-    (void)esp_wifi_stop();
-    (void)esp_wifi_deinit();
-    s_radio_up = false;
+    /* Do not start a new driver generation until the old callback/radio
+     * resources are stopped. On an API error the next backoff attempt resumes
+     * at that step, rather than ignoring teardown failure and reusing state. */
+    while (s_teardown_step != TEARDOWN_COMPLETE) {
+        esp_err_t error = ESP_FAIL;
+        switch (s_teardown_step) {
+        case TEARDOWN_UNREGISTER:
+            error = esp_now_unregister_send_cb();
+            if (error == ESP_ERR_ESPNOW_NOT_INIT) error = ESP_OK;
+            break;
+        case TEARDOWN_ESPNOW:
+            error = esp_now_deinit();
+            if (error == ESP_ERR_ESPNOW_NOT_INIT) error = ESP_OK;
+            break;
+        case TEARDOWN_WIFI_STOP:
+            error = esp_wifi_stop();
+            if (error == ESP_ERR_WIFI_NOT_INIT ||
+                error == ESP_ERR_WIFI_NOT_STARTED) error = ESP_OK;
+            break;
+        case TEARDOWN_WIFI_DEINIT:
+            error = esp_wifi_deinit();
+            if (error == ESP_ERR_WIFI_NOT_INIT) error = ESP_OK;
+            break;
+        default:
+            break;
+        }
+        if (error != ESP_OK) {
+            return error;
+        }
+        ++s_teardown_step;
+    }
     atomic_store(&s_completion, 0);
+    return ESP_OK;
 }
 
 static bool activate_transport(void)
@@ -254,6 +306,32 @@ static void recover_radio_if_due(void)
         return;
     }
     const uint64_t now_us = (uint64_t)esp_timer_get_time();
+    const bool timed_out = tm_espnow_health_poll(&s_health, now_us);
+    if (timed_out) {
+        s_timeout_fence_pending = true;
+    }
+    if (s_timeout_fence_pending) {
+        if (!timed_out && !tm_espnow_health_recovery_due(&s_health, now_us)) {
+            return;
+        }
+        /* A callback deadline is not proof of failed delivery. Fence the
+         * driver before completing the local ticket as unknown/failed. Its
+         * movement stays consumed; recovery publishes only a neutral fence. */
+        const esp_err_t fence = teardown_radio();
+        if (fence != ESP_OK) {
+            s_last_error = fence;
+            if (!timed_out) {
+                tm_espnow_health_recovery_result(&s_health, false, now_us);
+            }
+            return;
+        }
+        const uint64_t ticket = tm_mouse_transport_pending_ticket(&s_transport);
+        if (ticket != 0u) {
+            (void)tm_mouse_transport_complete(&s_transport, ticket, false);
+        }
+        s_timeout_fence_pending = false;
+        s_last_error = ESP_ERR_TIMEOUT;
+    }
     if (!tm_espnow_health_recovery_due(&s_health, now_us)) {
         return;
     }
@@ -262,7 +340,12 @@ static void recover_radio_if_due(void)
     }
 
     const bool preserve_quiesce = s_transport.quiescing;
-    teardown_radio();
+    const esp_err_t stopped = teardown_radio();
+    if (stopped != ESP_OK) {
+        s_last_error = stopped;
+        tm_espnow_health_recovery_result(&s_health, false, now_us);
+        return;
+    }
     tm_fnr_auth_context_t auth = {0};
     const esp_err_t err = init_wifi_and_peer(&s_config, &auth);
     bool success = err == ESP_OK && activate_transport();
@@ -304,28 +387,25 @@ esp_err_t tm_espnow_mouse_init(const tm_espnow_mouse_config_t *cfg)
     } while (session == 0);
 
     if (!tm_fnr_sender_init(&s_sender, &auth, cfg->peer_key, session)) {
-        (void)esp_now_deinit();
-        (void)esp_wifi_stop();
-        (void)esp_wifi_deinit();
-        return ESP_ERR_INVALID_ARG;
+        const esp_err_t cleanup = teardown_radio();
+        s_last_error = cleanup == ESP_OK ? ESP_ERR_INVALID_ARG : cleanup;
+        return s_last_error;
     }
     memcpy(&s_config, cfg, sizeof(s_config));
     memcpy(s_receiver_mac, cfg->receiver_mac, 6);
     atomic_store(&s_completion, 0);
+    atomic_store(&s_accept_completion, false);
+    atomic_store(&s_unexpected_callbacks, 0u);
     s_configured = true;
     s_radio_up = true;
     s_last_error = ESP_OK;
     if (!activate_transport()) {
         s_configured = false;
-        s_radio_up = false;
         wipe(&s_sender, sizeof(s_sender));
         wipe(&s_config, sizeof(s_config));
-        (void)esp_now_unregister_send_cb();
-        (void)esp_now_deinit();
-        (void)esp_wifi_stop();
-        (void)esp_wifi_deinit();
-        s_last_error = ESP_FAIL;
-        return ESP_FAIL;
+        const esp_err_t cleanup = teardown_radio();
+        s_last_error = cleanup == ESP_OK ? ESP_FAIL : cleanup;
+        return s_last_error;
     }
     return ESP_OK;
 }
@@ -352,6 +432,9 @@ tm_espnow_mouse_status_t tm_espnow_mouse_status(void)
         .immediate_failures = s_health.immediate_failures,
         .callback_successes = s_health.callback_successes,
         .callback_failures = s_health.callback_failures,
+        .callback_timeouts = s_health.callback_timeouts,
+        .unexpected_callbacks = (uint32_t)atomic_load(&s_unexpected_callbacks),
+        .awaiting_callback = s_health.awaiting_callback,
         .recovery_attempts = s_health.recovery_attempts,
         .recovery_successes = s_health.recovery_successes,
         .recovery_failures = s_health.recovery_failures,

@@ -265,3 +265,40 @@ target_compile_options(sensor_indicator PRIVATE -Wall -Wextra -Wpedantic -Werror
 target_link_libraries(sensor_indicator PRIVATE m)
 add_test(NAME sensor_indicator_async COMMAND sensor_indicator)
 add_test(NAME sensor_indicator_stuck COMMAND sensor_indicator stuck)
+
+# Precision-009 components keep the reference defaults and add independent
+# acquisition/profile contracts. The actual-main fakes exercise target wiring.
+target_sources(app_pipeline PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/../../components/orientation/neutral_confidence.c)
+foreach(main_target app_main_timing app_main_bias)
+    target_sources(${main_target} PRIVATE
+        ${CMAKE_CURRENT_LIST_DIR}/../../components/app_pipeline/app_profiles.c
+        ${CMAKE_CURRENT_LIST_DIR}/../../components/orientation/neutral_confidence.c
+        ${CMAKE_CURRENT_LIST_DIR}/../../components/mouse_motion/motion_profiles.c
+        ${CMAKE_CURRENT_LIST_DIR}/../../components/gyro_bias/gyro_bias_robust.c)
+endforeach()
+
+include(${CMAKE_CURRENT_LIST_DIR}/motion_precision.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/precision_integration.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/touch_precision.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/touch_pipeline_recovery.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/raw_capture.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/raw_main.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/transport_precision.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/precision_replay.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/firmware_evidence.cmake)
+
+get_target_property(TM_PROFILE_MAIN_SOURCES app_main_timing SOURCES)
+get_target_property(TM_PROFILE_MAIN_INCLUDES app_main_timing INCLUDE_DIRECTORIES)
+foreach(profile PRECISION RAPID STEADY ADAPTIVE)
+    string(TOLOWER "${profile}" profile_lower)
+    add_executable(app_main_${profile_lower} ${TM_PROFILE_MAIN_SOURCES})
+    target_include_directories(app_main_${profile_lower} PRIVATE ${TM_PROFILE_MAIN_INCLUDES})
+    target_compile_definitions(app_main_${profile_lower} PRIVATE
+        CONFIG_TILTMOUSE_PROFILE_${profile}=1 CONFIG_TILTMOUSE_TOUCH_ADAPTIVE=1
+        TM_TEST_GYRO_BIAS=1 TM_TEST_COHERENT_TILT=1)
+    target_compile_features(app_main_${profile_lower} PRIVATE c_std_11)
+    target_compile_options(app_main_${profile_lower} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    target_link_libraries(app_main_${profile_lower} PRIVATE m)
+    add_test(NAME app_main_${profile_lower} COMMAND app_main_${profile_lower})
+endforeach()

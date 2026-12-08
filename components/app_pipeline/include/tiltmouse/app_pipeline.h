@@ -8,6 +8,7 @@
 #include "tiltmouse/mouse_report.h"
 #include "tiltmouse/mouse_transport.h"
 #include "tiltmouse/orientation.h"
+#include "tiltmouse/neutral_confidence.h"
 #include "tiltmouse/touch_buttons.h"
 
 #ifdef __cplusplus
@@ -26,6 +27,9 @@ typedef struct {
     float startup_gyro_limit_dps;
     /* Physical GPIO1-3 / GPIO5-7 groups, before canonical HID bits. */
     bool swap_touch_buttons;
+    /* Opt-in acquisition gates; false preserves the TM-008 reference. */
+    bool confidence_neutral;
+    bool robust_gyro_bias;
     tiltmouse_orientation_config_t orientation;
     tiltmouse_mouse_motion_config_t motion;
     tiltmouse_touch_buttons_config_t touch;
@@ -46,6 +50,7 @@ typedef struct {
 typedef struct {
     tm_app_config_t config;
     tiltmouse_orientation_state_t orientation;
+    tiltmouse_neutral_confidence_t neutral_confidence;
     tiltmouse_mouse_motion_state_t motion;
     tiltmouse_touch_buttons_t touch;
     tiltmouse_touch_buttons_output_t buttons;

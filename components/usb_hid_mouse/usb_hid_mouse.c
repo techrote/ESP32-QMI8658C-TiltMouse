@@ -11,7 +11,9 @@
 #include "tinyusb_default_config.h"
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
 #include "tinyusb_cdc_acm.h"
+#if !defined(CONFIG_TILTMOUSE_RAW_STREAM)
 #include "tinyusb_console.h"
+#endif
 #endif
 #include "tiltmouse/usb_hid_mouse_report.h"
 #include "tiltmouse/mouse_report.h"
@@ -237,10 +239,12 @@ esp_err_t tiltmouse_usb_hid_mouse_init(void)
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
         const tinyusb_config_cdcacm_t cdc = {.cdc_port = TINYUSB_CDC_ACM_0};
         esp_err_t diag_err = tinyusb_cdcacm_init(&cdc);
+#if !defined(CONFIG_TILTMOUSE_RAW_STREAM)
         if (diag_err == ESP_OK) {
             /* Pinned VFS writes are nonblocking and bounded by the CDC FIFO. */
             diag_err = tinyusb_console_init(TINYUSB_CDC_ACM_0);
         }
+#endif
         if (diag_err != ESP_OK) {
             return diag_err;
         }

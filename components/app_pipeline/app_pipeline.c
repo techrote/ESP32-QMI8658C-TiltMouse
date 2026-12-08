@@ -118,6 +118,7 @@ static void invalidate_imu(tm_app_pipeline_t *app, bool driver_error)
     app->imu_valid = false;
     app->imu_faulted = true;
     app->quiet_samples = 0;
+    tiltmouse_neutral_confidence_reset(&app->neutral_confidence);
     tiltmouse_orientation_clear_neutral(&app->orientation);
     stop_motion(app);
 }
@@ -154,10 +155,19 @@ bool tm_app_on_imu(tm_app_pipeline_t *app,
     app->imu_valid = true;
     if (status == TILTMOUSE_ORIENTATION_GAP_REBASED) {
         app->quiet_samples = 0;
+        tiltmouse_neutral_confidence_reset(&app->neutral_confidence);
         tiltmouse_orientation_clear_neutral(&app->orientation);
         stop_motion(app);
     }
-    if (!app->orientation.neutral_valid) {
+    if (!app->orientation.neutral_valid && app->config.confidence_neutral) {
+        const bool confidence_ready = tiltmouse_neutral_confidence_update(
+            &app->neutral_confidence, sample);
+        app->quiet_samples = app->neutral_confidence.samples;
+        if (confidence_ready && quiet_imu(app, sample) &&
+            tiltmouse_orientation_capture_neutral(&app->orientation)) {
+            stop_motion(app);
+        }
+    } else if (!app->orientation.neutral_valid) {
         if (quiet_imu(app, sample)) {
             if (app->quiet_samples < app->config.startup_quiet_samples) {
                 ++app->quiet_samples;
@@ -184,7 +194,7 @@ static void reset_touch_after_fault(tm_app_pipeline_t *app, bool driver_error)
     app->touch_valid = false;
     app->touch_faulted = true;
     app->buttons = (tiltmouse_touch_buttons_output_t){0};
-    (void)tiltmouse_touch_buttons_init(&app->touch, &app->config.touch);
+    tiltmouse_touch_buttons_invalidate(&app->touch);
     app->safety_release_latched = false;
 }
 
@@ -204,12 +214,18 @@ bool tm_app_on_touch(tm_app_pipeline_t *app,
         (app->last_touch_us != 0 && timestamp_us <= app->last_touch_us)) {
         return false;
     }
+    /* Acquisition can precede the next report/freshness check. Do not let a
+     * new timestamp hide a stale gap or join debounce/rearm samples across it. */
+    if (app->last_touch_us != 0u &&
+        timestamp_us - app->last_touch_us > app->config.touch_fresh_us) {
+        reset_touch_after_fault(app, false);
+    }
     tiltmouse_touch_buttons_output_t output = {0};
     tiltmouse_touch_buttons_update(&app->touch, raw, &output);
     app->buttons = output;
     app->last_touch_us = timestamp_us;
-    app->touch_valid = output.calibrated;
-    if (output.calibrated && app->touch_faulted) {
+    app->touch_valid = output.calibrated && output.input_valid && output.armed;
+    if (app->touch_valid && app->touch_faulted) {
         ++app->touch_recoveries;
         app->touch_faulted = false;
     }
@@ -247,6 +263,7 @@ void tm_app_boot_sample(tm_app_pipeline_t *app, bool pressed, uint64_t now_us)
         return;
     }
     ++app->recenters;
+    tiltmouse_neutral_confidence_reset(&app->neutral_confidence);
     stop_motion(app);
     if (!app->imu_valid ||
         !recent(app->last_imu_us, now_us, app->config.imu_fresh_us) ||

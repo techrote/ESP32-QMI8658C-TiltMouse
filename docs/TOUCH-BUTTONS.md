@@ -82,3 +82,11 @@ multiplied by 1000, not ESPsand's signed/common-mode-corrected z-score.
 No common-mode subtraction or sensitivity change is imported without physical
 evidence. Snapshots can miss brief contacts; transition/window logs retain the
 existing event timing and 100-ms peak-motion observation.
+
+## TM-009 selectable experimental conditioning
+
+The default remains the TM-008 reference policy. The opt-in implementation,
+shared raw-pin replay interface, measured synthetic improvements and retained
+negative controls are documented in [TM-009-TOUCH-PRECISION.md](TM-009-TOUCH-PRECISION.md).
+This is an experimental candidate for operator evaluation. It changes neither
+the physical group assignment nor either production transport descriptor.

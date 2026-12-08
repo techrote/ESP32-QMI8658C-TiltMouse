@@ -1,0 +1,3 @@
+# Requires sdkconfig.usb-diagnostics.defaults in the defaults list.
+# CDC carries TMR1 binary frames exclusively; text logs keep their original sink.
+CONFIG_TILTMOUSE_RAW_STREAM=y

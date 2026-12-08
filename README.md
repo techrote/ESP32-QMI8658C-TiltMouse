@@ -32,6 +32,13 @@ Read these before implementation:
 
 ## Current implementation
 
+**Precision instrument 009 remains Experimental / Draft / HOLD in PR #25.**
+The reference defaults and established physical corrections are preserved.
+Selectable motion/touch experiments, raw diagnostic replay, transport recovery
+and exact-source build qualification are documented in
+[docs/PRECISION-009.md](docs/PRECISION-009.md). No new physical acceptance or
+two-second startup pass is claimed; the owner-directed hardware stop remains.
+
 The project is pinned to ESP-IDF **v6.1**, with `espressif/esp_tinyusb` **2.3.0** and `espressif/tinyusb` **0.21.0~1**.
 
 Completed components now include:

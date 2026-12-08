@@ -1,0 +1,17 @@
+{
+  "mission": "TILTMOUSE-PRECISION-INSTRUMENT-RENAISSANCE-009",
+  "date_utc": "2026-12-08",
+  "disposition": "Experimental / Draft / HOLD",
+  "reference_commit": "884be6619df988d69bfe1e1e4a8e520edcf9e6c7",
+  "main_at_intake": "2be851985fefb55bc0df3063b66896c4ec900092",
+  "principal_pr": "https://github.com/techrote/ESP32-QMI8658C-TiltMouse/pull/25",
+  "receiver_reference": "a49d95e61dc910c7db139db0280f80a31d10bfc8",
+  "installed_source": "e8cfa99c3780df1296eb0fe76678224f67a33436",
+  "prior_unflashed_diagnostic_sha256": "69918e8fc3cad9cc1dfc865ec5f646d71100963756705bbe61add259a060e984",
+  "observed_startup_qualification_us": 8636711,
+  "observed_startup_rejected_windows": 73,
+  "physical_operations": "stopped; no flashing or device operations",
+  "baseline_host_tests": {"passed": 17, "failed": 0},
+  "baseline_style": "pass",
+  "raw_archived_trace_availability": "sparse public snapshots/windows only; private full-rate captures are not available"
+}

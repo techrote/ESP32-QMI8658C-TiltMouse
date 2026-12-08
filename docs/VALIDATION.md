@@ -1,5 +1,12 @@
 # Validation strategy
 
+Precision-instrument-009 extends these gates with exact-source firmware
+manifests, all selectable USB profiles, raw diagnostic isolation, frozen-source
+replay comparison and the pinned companion receiver's actual host components.
+The [integrated campaign](PRECISION-009.md) remains Experimental / Draft / HOLD.
+The [owner procedure](PRECISION-009-PHYSICAL.md) is not permission to resume
+hardware work and makes no claim of newly established USB/RF acceptance.
+
 ## Required automated checks
 
 TM-001 established these CI checks; later PRs preserve them:

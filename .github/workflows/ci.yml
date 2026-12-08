@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+env:
+  TM_BASELINE_SHA: 884be6619df988d69bfe1e1e4a8e520edcf9e6c7
+  TM_RECEIVER_SHA: a49d95e61dc910c7db139db0280f80a31d10bfc8
+
 jobs:
   firmware-build:
     name: ESP32-S3 firmware build
@@ -17,72 +21,189 @@ jobs:
       image: espressif/idf@sha256:81893c71bb5e570088901f21def8684c25cd2a9020281bd01b843a7655edb18c
     steps:
       - uses: actions/checkout@v4
-      - name: Verify pinned ESP-IDF release
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Build exact-source USB, diagnostics and raw capture
         shell: bash
         run: |
           . "$IDF_PATH/export.sh"
-          idf.py --version
-          idf.py --version | grep -F "ESP-IDF v6.1"
-      - name: Build firmware
+          idf.py --version | grep -F 'ESP-IDF v6.1'
+          bash tools/build_qualification.sh usb reference reference build/firmware-usb
+          bash tools/build_qualification.sh diagnostic reference reference build/firmware-diag
+          bash tools/build_qualification.sh raw precision adaptive build/firmware-raw
+          python tools/check_usb_descriptors.py --usb build/firmware-usb/esp32_qmi8658c_tiltmouse.elf --diagnostic build/firmware-diag/esp32_qmi8658c_tiltmouse.elf --diagnostic-indicator
+          python tools/check_usb_descriptors.py --usb build/firmware-usb/esp32_qmi8658c_tiltmouse.elf --diagnostic build/firmware-raw/esp32_qmi8658c_tiltmouse.elf --diagnostic-indicator
+      - name: Publish exact-source USB build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: usb-firmware-${{ github.event.pull_request.head.sha || github.sha }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            build/firmware-*/*.bin
+            build/firmware-*/*.elf
+            build/firmware-*/bootloader/bootloader.bin
+            build/firmware-*/bootloader/bootloader.elf
+            build/firmware-*/partition_table/partition-table.bin
+            build/firmware-*/sdkconfig
+            build/firmware-*/manifest.json
+            build/firmware-*/source-snapshot.json
+            build/firmware-*/project_description.json
+            build/firmware-*/flasher_args.json
+            build/firmware-*/defaults-list.txt
+            build/firmware-*/CMakeCache.txt
+            build/firmware-*/compile_commands.json
+            build/firmware-*/config/sdkconfig.h
+            build/firmware-*/config/sdkconfig.json
+            build/firmware-*/CMakeFiles/*/CMakeCCompiler.cmake
+            dependencies.lock
+
+  profile-firmware-build:
+    name: USB profile (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [precision, rapid, steady, adaptive]
+    container:
+      image: espressif/idf@sha256:81893c71bb5e570088901f21def8684c25cd2a9020281bd01b843a7655edb18c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Build selected profile with reference touch
         shell: bash
+        env:
+          TM_PROFILE: ${{ matrix.profile }}
         run: |
           . "$IDF_PATH/export.sh"
-          idf.py set-target esp32s3
-          idf.py build
-      - name: Build optional HID + CDC qualification telemetry
-        shell: bash
-        run: |
-          . "$IDF_PATH/export.sh"
-          idf.py -B build-usb-diag -D IDF_TARGET=esp32s3 -D SDKCONFIG=sdkconfig.usb-diag -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.usb-diagnostics.defaults' build
-          grep -Fx 'CONFIG_TILTMOUSE_USB_DIAGNOSTICS=y' sdkconfig.usb-diag
-          grep -Fx 'CONFIG_TILTMOUSE_SENSOR_INDICATOR=y' sdkconfig.usb-diag
-          python tools/check_usb_descriptors.py --usb build/esp32_qmi8658c_tiltmouse.elf --diagnostic build-usb-diag/esp32_qmi8658c_tiltmouse.elf --diagnostic-indicator
+          idf.py --version | grep -F 'ESP-IDF v6.1'
+          bash tools/build_qualification.sh usb "$TM_PROFILE" reference build/firmware-profile
+          grep -Fx "CONFIG_TILTMOUSE_PROFILE_${TM_PROFILE^^}=y" build/firmware-profile/sdkconfig
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profile-${{ matrix.profile }}-${{ github.event.pull_request.head.sha || github.sha }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            build/firmware-profile/*.bin
+            build/firmware-profile/*.elf
+            build/firmware-profile/bootloader/bootloader.bin
+            build/firmware-profile/bootloader/bootloader.elf
+            build/firmware-profile/partition_table/partition-table.bin
+            build/firmware-profile/sdkconfig
+            build/firmware-profile/manifest.json
+            build/firmware-profile/source-snapshot.json
+            build/firmware-profile/project_description.json
+            build/firmware-profile/flasher_args.json
+            build/firmware-profile/defaults-list.txt
+            build/firmware-profile/CMakeCache.txt
+            build/firmware-profile/compile_commands.json
+            build/firmware-profile/config/sdkconfig.h
+            build/firmware-profile/config/sdkconfig.json
+            build/firmware-profile/CMakeFiles/*/CMakeCCompiler.cmake
+            dependencies.lock
 
   host-tests:
     name: Host unit tests
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -S tests/host -B build/host -G Ninja
-      - name: Build
-        run: cmake --build build/host
-      - name: Test
-        run: ctest --test-dir build/host --output-on-failure
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Pin receiver and frozen sender source
+        run: |
+          mkdir -p build/receiver build/frozen-reference
+          git -C build/receiver init
+          git -C build/receiver remote add origin https://github.com/techrote/faikeow-now-reciever.git
+          git -C build/receiver fetch --depth=1 origin "$TM_RECEIVER_SHA"
+          git -C build/receiver checkout --detach FETCH_HEAD
+          test "$(git -C build/receiver rev-parse HEAD)" = "$TM_RECEIVER_SHA"
+          git archive "$TM_BASELINE_SHA" | tar -x -C build/frozen-reference
+      - name: Configure, build and test actual C modules
+        run: |
+          cmake -S tests/host -B build/host -G Ninja -DTM_FNR_SOURCE_DIR="$PWD/build/receiver"
+          cmake --build build/host --parallel 3
+          ctest --test-dir build/host --output-on-failure
+      - name: Compare all profiles against identical synthetic traces
+        run: |
+          python3 -m venv build/analysis-venv
+          . build/analysis-venv/bin/activate
+          python3 -m pip install matplotlib==3.10.8
+          cmake -S tools/replay -B build/replay -G Ninja
+          cmake --build build/replay --parallel 3
+          cmake -S tools/replay -B build/replay-frozen -G Ninja -DTM_REFERENCE_ONLY=ON -DTM_SOURCE_ROOT="$PWD/build/frozen-reference"
+          cmake --build build/replay-frozen --parallel 3
+          python3 tools/precision_replay.py generate --out build/precision-fixtures
+          python3 tools/precision_replay.py run --runner build/replay/tm_replay --fixtures build/precision-fixtures --out build/precision-comparison --profiles reference precision rapid steady adaptive --touch reference --baseline-runner build/replay-frozen/tm_replay --plots
+          python3 tools/precision_replay.py run --runner build/replay/tm_replay --fixtures build/precision-fixtures --out build/precision-touch-adaptive --profiles reference precision rapid steady adaptive --touch adaptive
+          python3 tools/run_receiver_interop.py --receiver build/receiver --output build/receiver-interoperability
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: host-replay-${{ github.event.pull_request.head.sha || github.sha }}
+          retention-days: 30
+          path: |
+            build/precision-fixtures/
+            build/precision-comparison/
+            build/precision-touch-adaptive/
+            build/receiver-interoperability/
+            build/host/Testing/Temporary/LastTest.log
+            build/host/touch-comparison/
 
   style:
     name: Text and style sanity
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Check repository text/style
         run: python3 tools/check_style.py
 
   wireless-firmware-build:
-    name: ESP32-S3 wireless-mode build (public test fixture)
+    name: ESP32-S3 wireless-mode build (public test fixture, ${{ matrix.profile }})
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [reference, adaptive]
     container:
       image: espressif/idf@sha256:81893c71bb5e570088901f21def8684c25cd2a9020281bd01b843a7655edb18c
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare PUBLIC-ONLY test pairing and wireless selection
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Build PUBLIC-ONLY paired fixture
         shell: bash
-        run: |
-          # This is the FNR-007 published interoperability key, not a real
-          # per-device deployment secret. Only the ignored local file gets it.
-          cat > main/tiltmouse_sender_config.local.h <<'EOF'
-          #ifndef TILTMOUSE_LOCAL_TEST_CONFIGURATION_H
-          #define TILTMOUSE_LOCAL_TEST_CONFIGURATION_H
-          #define TM_ESPNOW_LOCAL_CONFIG { .sender_mac = {2, 3, 4, 5, 6, 7}, .receiver_mac = {10, 11, 12, 13, 14, 15}, .peer_key = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, .channel = 6, .config_id = UINT64_C(0x123456789abcdef0), .generation = 1u }
-          #endif
-          EOF
-          sed '/^CONFIG_TILTMOUSE_OUTPUT_USB=/d' sdkconfig.defaults > sdkconfig.espnow.defaults
-          printf 'CONFIG_TILTMOUSE_OUTPUT_ESPNOW=y\n' >> sdkconfig.espnow.defaults
-      - name: Build selected ESP-NOW application
-        shell: bash
+        env:
+          TM_PROFILE: ${{ matrix.profile }}
         run: |
           . "$IDF_PATH/export.sh"
-          idf.py -D SDKCONFIG_DEFAULTS=sdkconfig.espnow.defaults set-target esp32s3
-          idf.py -D SDKCONFIG_DEFAULTS=sdkconfig.espnow.defaults build
-          grep -Fx 'CONFIG_TILTMOUSE_OUTPUT_ESPNOW=y' sdkconfig
-          test -f build/esp32_qmi8658c_tiltmouse.bin
+          idf.py --version | grep -F 'ESP-IDF v6.1'
+          bash tools/build_qualification.sh espnow-fixture "$TM_PROFILE" reference build/firmware-wireless
+          grep -Fx 'CONFIG_TILTMOUSE_OUTPUT_ESPNOW=y' build/firmware-wireless/sdkconfig
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PUBLIC-FIXTURE-wireless-${{ matrix.profile }}-${{ github.event.pull_request.head.sha || github.sha }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            build/firmware-wireless/*.bin
+            build/firmware-wireless/*.elf
+            build/firmware-wireless/bootloader/bootloader.bin
+            build/firmware-wireless/bootloader/bootloader.elf
+            build/firmware-wireless/partition_table/partition-table.bin
+            build/firmware-wireless/sdkconfig
+            build/firmware-wireless/manifest.json
+            build/firmware-wireless/source-snapshot.json
+            build/firmware-wireless/project_description.json
+            build/firmware-wireless/flasher_args.json
+            build/firmware-wireless/defaults-list.txt
+            build/firmware-wireless/CMakeCache.txt
+            build/firmware-wireless/compile_commands.json
+            build/firmware-wireless/config/sdkconfig.h
+            build/firmware-wireless/config/sdkconfig.json
+            build/firmware-wireless/CMakeFiles/*/CMakeCCompiler.cmake
+            dependencies.lock

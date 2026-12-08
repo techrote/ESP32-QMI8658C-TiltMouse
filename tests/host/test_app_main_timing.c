@@ -71,10 +71,30 @@ qmi8658_status_t qmi8658_read_sample(qmi8658_device_t *imu, qmi8658_sample_t *sa
     sample->gyro_dps[2] = -0.83f;
 #endif
     /* Leave enough initial quiet time for a bounded stationary calibration. */
+#if defined(TM_TEST_COHERENT_TILT)
+    /* Profile integration must include matching gyro motion. The historical
+     * acceleration-only step below is also a valid translation-rejection
+     * stimulus and must not be used to require adaptive cursor movement. */
+    float roll_deg = 0.0f;
+    float rate_dps = 0.0f;
+    if (iterations > 320 && iterations <= 350) {
+        roll_deg = (float)(iterations - 320) * 0.6f;
+        rate_dps = 150.0f;
+    } else if (iterations > 350 && iterations <= 470) {
+        roll_deg = 18.0f;
+    } else if (iterations > 470 && iterations <= 500) {
+        roll_deg = (float)(500 - iterations) * 0.6f;
+        rate_dps = -150.0f;
+    }
+    sample->accel_g[1] = -sinf(roll_deg * 0.01745329252f);
+    sample->accel_g[2] = -cosf(roll_deg * 0.01745329252f);
+    sample->gyro_dps[0] += rate_dps;
+#else
     if (iterations > 320 && iterations < 500) {
         sample->accel_g[1] = -0.3f;
         sample->accel_g[2] = -0.9539392f;
     }
+#endif
     return QMI8658_OK;
 }
 esp_err_t tiltmouse_touch_input_init(tiltmouse_touch_input_t *touch) { (void)touch; return ESP_OK; }

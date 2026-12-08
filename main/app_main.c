@@ -1,4 +1,5 @@
 #include <inttypes.h>
+#include <math.h>
 #include <stddef.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -10,16 +11,23 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "tiltmouse/app_pipeline.h"
+#include "tiltmouse/app_profiles.h"
 #include "tiltmouse/board.h"
 #include "tiltmouse/board_imu_frame.h"
 #include "tiltmouse/board_pins.h"
 #include "tiltmouse/gyro_bias.h"
+#include "tiltmouse/gyro_bias_robust.h"
 #include "tiltmouse/qmi8658.h"
 #include "tiltmouse/qmi8658_esp_idf.h"
 #include "tiltmouse/touch_input.h"
 #include "tiltmouse/usb_hid_mouse.h"
 #include "tiltmouse/espnow_mouse.h"
 #include "sdkconfig.h"
+
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+#include "tinyusb_cdc_acm.h"
+#include "tiltmouse/raw_capture.h"
+#endif
 
 #if defined(CONFIG_TILTMOUSE_SENSOR_INDICATOR)
 #include "tiltmouse/sensor_indicator.h"
@@ -50,6 +58,10 @@ typedef struct {
     uint64_t no_data_since_us;
     qmi8658_status_t last_status;
     tm_gyro_bias_t bias;
+    tm_gyro_bias_robust_t robust_bias;
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+    int8_t capture_event;
+#endif
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
     qmi8658_sample_t last_sample;
     float last_corrected_gyro[3];
@@ -72,11 +84,73 @@ typedef struct {
     uint32_t reinit_successes;
     uint64_t next_retry_us;
     esp_err_t last_error;
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+    int8_t capture_event;
+#endif
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
     uint32_t last_raw[TILTMOUSE_TOUCH_CHANNEL_COUNT];
     uint64_t last_sample_us;
 #endif
 } tm_touch_runtime_t;
+
+static tiltmouse_motion_profile_t build_profile(void)
+{
+#if defined(CONFIG_TILTMOUSE_PROFILE_PRECISION)
+    return TILTMOUSE_MOTION_PROFILE_PRECISION;
+#elif defined(CONFIG_TILTMOUSE_PROFILE_RAPID)
+    return TILTMOUSE_MOTION_PROFILE_RAPID;
+#elif defined(CONFIG_TILTMOUSE_PROFILE_STEADY)
+    return TILTMOUSE_MOTION_PROFILE_STEADY;
+#elif defined(CONFIG_TILTMOUSE_PROFILE_ADAPTIVE)
+    return TILTMOUSE_MOTION_PROFILE_ADAPTIVE;
+#else
+    return TILTMOUSE_MOTION_PROFILE_REFERENCE;
+#endif
+}
+
+static bool build_configuration(tm_app_config_t *config)
+{
+#if defined(CONFIG_TILTMOUSE_TOUCH_ADAPTIVE)
+    const bool adaptive_touch = true;
+#else
+    const bool adaptive_touch = false;
+#endif
+    if (!tm_app_profile_config(build_profile(), adaptive_touch, config)) {
+        return false;
+    }
+#if defined(CONFIG_TILTMOUSE_CUSTOM_TUNING)
+    const float scale = (float)CONFIG_TILTMOUSE_SPEED_PERCENT / 100.0f;
+    config->motion.x.gain_counts_per_s *= scale;
+    config->motion.y.gain_counts_per_s *= scale;
+    config->motion.x.linear_gain_counts_per_s_per_deg *= scale;
+    config->motion.y.linear_gain_counts_per_s_per_deg *= scale;
+    config->motion.x.max_velocity_counts_per_s *= scale;
+    config->motion.y.max_velocity_counts_per_s *= scale;
+    config->motion.x.deadzone_deg =
+        (float)CONFIG_TILTMOUSE_DEADZONE_MDEG / 1000.0f;
+    config->motion.y.deadzone_deg = config->motion.x.deadzone_deg;
+    config->motion.x.response_exponent =
+        (float)CONFIG_TILTMOUSE_EXPONENT_MILLI / 1000.0f;
+    config->motion.y.response_exponent = config->motion.x.response_exponent;
+    config->motion.neutral_hysteresis_deg = fminf(
+        config->motion.neutral_hysteresis_deg, config->motion.x.deadzone_deg);
+#endif
+    return tiltmouse_mouse_motion_config_valid(&config->motion);
+}
+
+static void reset_gyro_bias(tm_imu_runtime_t *runtime)
+{
+    tm_gyro_bias_reset(&runtime->bias);
+    tm_gyro_bias_robust_reset(&runtime->robust_bias);
+}
+
+#if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
+static const tm_gyro_bias_t *observed_gyro_bias(const tm_imu_runtime_t *runtime)
+{
+    return s_app.config.robust_gyro_bias ? &runtime->robust_bias.baseline :
+        &runtime->bias;
+}
+#endif
 
 static tm_mouse_publish_result_t usb_publish(
     void *context, const tm_mouse_report_t *report,
@@ -159,7 +233,7 @@ static void try_imu_reinit(
         return;
     }
     ++runtime->reinit_attempts;
-    tm_gyro_bias_reset(&runtime->bias);
+    reset_gyro_bias(runtime);
     const qmi8658_status_t recovery = qmi8658_init(imu, bus);
     runtime->last_status = recovery;
     runtime->next_retry_us = now_us + TM_DRIVER_RETRY_US;
@@ -199,7 +273,10 @@ static void read_imu(
     }
     runtime->no_data_since_us = 0u;
     if (status != QMI8658_OK) {
-        tm_gyro_bias_reset(&runtime->bias);
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+        runtime->capture_event = -1;
+#endif
+        reset_gyro_bias(runtime);
         tm_app_imu_error(&s_app);
         if (runtime->consecutive_failures != UINT32_MAX) {
             ++runtime->consecutive_failures;
@@ -208,6 +285,9 @@ static void read_imu(
         return;
     }
     runtime->consecutive_failures = 0;
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+    runtime->capture_event = 1;
+#endif
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
     /* Observe exactly the acquisition consumed below; no extra sensor reads. */
     runtime->last_sample = hardware;
@@ -245,9 +325,13 @@ static void read_imu(
     }
 #endif
     float corrected_gyro[3];
-    const tm_gyro_bias_result_t bias_result = tm_gyro_bias_update(
-        &runtime->bias, hardware.accel_g, hardware.gyro_dps,
-        hardware.host_time_us, corrected_gyro);
+    const tm_gyro_bias_result_t bias_result = s_app.config.robust_gyro_bias
+        ? tm_gyro_bias_robust_update(&runtime->robust_bias,
+            hardware.accel_g, hardware.gyro_dps, hardware.host_time_us,
+            corrected_gyro)
+        : tm_gyro_bias_update(&runtime->bias,
+            hardware.accel_g, hardware.gyro_dps, hardware.host_time_us,
+            corrected_gyro);
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
     for (size_t i = 0; i < 3u; ++i) {
         runtime->last_corrected_gyro[i] = corrected_gyro[i];
@@ -272,6 +356,18 @@ static void read_touch(
     tiltmouse_touch_raw_sample_t sample = {0};
     const esp_err_t err = tiltmouse_touch_input_read(input, &sample);
     runtime->last_error = err;
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+    runtime->capture_event = err == ESP_OK ? 1 : -1;
+#endif
+#if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
+    /* Capture successful hardware acquisitions even if fusion rejects them. */
+    if (err == ESP_OK) {
+        for (size_t i = 0; i < TILTMOUSE_TOUCH_CHANNEL_COUNT; ++i) {
+            runtime->last_raw[i] = sample.raw[i];
+        }
+        runtime->last_sample_us = sample.timestamp_us;
+    }
+#endif
     if (err != ESP_OK || !tm_app_on_touch(&s_app, sample.raw, sample.timestamp_us)) {
         tm_app_touch_error(&s_app);
         if (runtime->consecutive_failures != UINT32_MAX) {
@@ -291,13 +387,57 @@ static void read_touch(
         return;
     }
     runtime->consecutive_failures = 0;
-#if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
-    for (size_t i = 0; i < TILTMOUSE_TOUCH_CHANNEL_COUNT; ++i) {
-        runtime->last_raw[i] = sample.raw[i];
-    }
-    runtime->last_sample_us = sample.timestamp_us;
-#endif
 }
+
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+static size_t capture_write(void *context, const uint8_t *bytes, size_t length)
+{
+    (void)context;
+    const size_t queued = tinyusb_cdcacm_write_queue(
+        TINYUSB_CDC_ACM_0, bytes, length);
+    /* Zero timeout: a slow or absent reader cannot hold up mouse servicing. */
+    (void)tinyusb_cdcacm_write_flush(TINYUSB_CDC_ACM_0, 0);
+    return queued;
+}
+
+static void capture_tick(tm_raw_capture_t *capture,
+                         const tm_imu_runtime_t *imu,
+                         const tm_touch_runtime_t *touch,
+                         uint64_t now_us, uint64_t boot_us, bool boot,
+                         bool report_due, bool report_generated,
+                         const tm_mouse_publish_result_t *publication)
+{
+    tm_raw_capture_sample_t sample = {
+        .now_us = now_us,
+        .boot_timestamp_us = boot_us,
+        .imu_timestamp_us = imu->last_sample.host_time_us,
+        .touch_timestamp_us = touch->last_sample_us,
+        .imu_event = imu->capture_event,
+        .touch_event = touch->capture_event,
+        .profile = (uint8_t)build_profile(),
+        .touch_profile = (uint8_t)s_app.config.touch.conditioning,
+        .boot = boot,
+        .report_due = report_due,
+        .report_generated = report_generated,
+        .publish_motion = report_generated ? (uint8_t)publication->motion : 0u,
+        .publish_reason = report_generated ? (uint8_t)publication->reason : 0u,
+        .neutral_valid = s_app.orientation.neutral_valid,
+        .dx = report_generated ? s_app.last_dx : 0,
+        .dy = report_generated ? s_app.last_dy : 0,
+        .buttons = report_generated ? s_app.last_buttons : 0,
+        .group_confidence = {s_app.buttons.group_confidence[0],
+                             s_app.buttons.group_confidence[1]},
+    };
+    for (size_t i = 0; i < 3u; ++i) {
+        sample.accel_g[i] = imu->last_sample.accel_g[i];
+        sample.gyro_dps[i] = imu->last_sample.gyro_dps[i];
+    }
+    for (size_t i = 0; i < TILTMOUSE_TOUCH_CHANNEL_COUNT; ++i) {
+        sample.raw[i] = touch->last_raw[i];
+    }
+    (void)tm_raw_capture_tick(capture, &sample, capture_write, NULL);
+}
+#endif
 
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
 static uint32_t diagnostic_value(float value, double scale)
@@ -328,7 +468,9 @@ static void observe_touch(const tm_touch_runtime_t *runtime, uint64_t now_us)
              " noise=(%" PRIu32 ",%" PRIu32 ",%" PRIu32 ",%" PRIu32
              ",%" PRIu32 ",%" PRIu32 ",%" PRIu32 ")"
              " evidence_milli=(%" PRIu32 ",%" PRIu32 ",%" PRIu32 ",%" PRIu32
-             ",%" PRIu32 ",%" PRIu32 ",%" PRIu32 ")",
+             ",%" PRIu32 ",%" PRIu32 ",%" PRIu32 ")"
+             " confidence_milli=(%" PRIu32 ",%" PRIu32 ")"
+             " valid=%d armed=%d invalid=%" PRIu32 " restarts=%" PRIu32,
              now_us, runtime->last_sample_us, (int)s_app.touch_valid,
              (int)runtime->last_error, (int)s_app.config.swap_touch_buttons,
              (int)s_app.buttons.left_pressed, (int)s_app.buttons.right_pressed,
@@ -340,7 +482,11 @@ static void observe_touch(const tm_touch_runtime_t *runtime, uint64_t now_us)
              baseline[4], baseline[5], baseline[6],
              noise[0], noise[1], noise[2], noise[3], noise[4], noise[5], noise[6],
              evidence[0], evidence[1], evidence[2], evidence[3],
-             evidence[4], evidence[5], evidence[6]);
+             evidence[4], evidence[5], evidence[6],
+             diagnostic_value(s_app.buttons.group_confidence[0], 1000.0),
+             diagnostic_value(s_app.buttons.group_confidence[1], 1000.0),
+             (int)s_app.buttons.input_valid, (int)s_app.buttons.armed,
+             s_app.touch.invalid_frames, s_app.touch.calibration_restarts);
 }
 #endif
 
@@ -386,7 +532,13 @@ void app_main(void)
     };
     ESP_ERROR_CHECK(gpio_config(&boot));
 
-    const tm_app_config_t config = tm_app_default_config();
+    tm_app_config_t config;
+    if (!build_configuration(&config)) {
+        ESP_LOGE(TAG, "Configured precision profile is invalid");
+        (void)tiltmouse_touch_input_deinit(&touch);
+        qmi8658_esp_idf_bus_deinit(&bus);
+        return;
+    }
 #if defined(CONFIG_TILTMOUSE_OUTPUT_ESPNOW)
     const tm_mouse_transport_id_t selected = TM_MOUSE_TRANSPORT_ESPNOW;
     const tm_app_output_t output = {
@@ -434,6 +586,11 @@ void app_main(void)
 
     ESP_LOGI(TAG, "TM-006 selected=%s; neutral calibration required",
              selected == TM_MOUSE_TRANSPORT_USB ? "USB HID" : "ESP-NOW");
+    ESP_LOGI(TAG, "precision profile=%s touch=%s confidence_gate=%d robust_bias=%d",
+             tiltmouse_motion_profile_name(build_profile()),
+             config.touch.conditioning == TILTMOUSE_TOUCH_CONDITIONING_ADAPTIVE
+                ? "adaptive" : "reference",
+             (int)config.confidence_neutral, (int)config.robust_gyro_bias);
     uint64_t imu_poll_us = 0;
     uint64_t touch_poll_us = 0;
     uint64_t report_poll_us = 0;
@@ -448,6 +605,9 @@ void app_main(void)
     uint32_t collapsed_ticks = 0;
     tm_imu_runtime_t imu_runtime = {.last_status = QMI8658_OK};
     tm_touch_runtime_t touch_runtime = {.last_error = ESP_OK};
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+    tm_raw_capture_t capture = {0};
+#endif
     while (true) {
         /* Clear accumulated notifications; missed slots are never replayed. */
         (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
@@ -465,8 +625,15 @@ void app_main(void)
             }
         }
         last_loop_us = now_us;
-        tm_app_boot_sample(&s_app,
-            gpio_get_level(TILTMOUSE_GPIO_BOOT) == 0, now_us);
+        const bool boot_down = gpio_get_level(TILTMOUSE_GPIO_BOOT) == 0;
+        tm_app_boot_sample(&s_app, boot_down, now_us);
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+        imu_runtime.capture_event = 0;
+        touch_runtime.capture_event = 0;
+        bool report_due = false;
+        bool report_generated = false;
+        tm_mouse_publish_result_t capture_publication = {0};
+#endif
         if (imu_poll_us == 0 || now_us - imu_poll_us >= TM_IMU_POLL_US) {
             imu_poll_us = now_us;
             read_imu(&imu, &bus, &imu_runtime, now_us);
@@ -483,7 +650,13 @@ void app_main(void)
         if (report_poll_us == 0 || now_us - report_poll_us >= TM_REPORT_POLL_US) {
             report_poll_us = now_us;
             tm_mouse_publish_result_t result = {0};
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+            report_due = true;
+            report_generated = tm_app_dispatch(&s_app, output_now_us, &result);
+            capture_publication = result;
+#else
             (void)tm_app_dispatch(&s_app, output_now_us, &result);
+#endif
             tm_app_diagnostics_t event_diag;
             tm_app_diagnostics(&s_app, output_now_us, &event_diag);
             if (event_diag.last_button_transition_us != 0 &&
@@ -512,6 +685,11 @@ void app_main(void)
                          event_diag.click_motion_samples);
             }
         }
+#if defined(CONFIG_TILTMOUSE_RAW_STREAM)
+        capture_tick(&capture, &imu_runtime, &touch_runtime, output_now_us,
+                     now_us, boot_down, report_due, report_generated,
+                     &capture_publication);
+#endif
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
         /* Fixed one-Hz snapshots of the already-consumed input, no extra reads.
          * Fast transition timing remains in button-transition/window telemetry. */
@@ -535,6 +713,7 @@ void app_main(void)
             tm_app_diagnostics(&s_app, output_now_us, &diag);
 #if defined(CONFIG_TILTMOUSE_USB_DIAGNOSTICS)
             const qmi8658_sample_t *observed = &imu_runtime.last_sample;
+            const tm_gyro_bias_t *observed_bias = observed_gyro_bias(&imu_runtime);
             ESP_LOGI(TAG,
                      "imu-observe t=%" PRIu64 " sensor=%" PRIu32
                      " samples=%" PRIu32 " no_data=%" PRIu32 " status=%s"
@@ -564,11 +743,11 @@ void app_main(void)
                      " qualified_us=%" PRIu64
                      " offset_mdps=(%" PRId32 ",%" PRId32 ",%" PRId32 ")"
                      " corrected_mdps=(%" PRId32 ",%" PRId32 ",%" PRId32 ")",
-                     (int)imu_runtime.bias.ready, imu_runtime.bias.samples,
-                     imu_runtime.bias.rejected_windows, imu_runtime.bias.qualified_us,
-                     (int32_t)(imu_runtime.bias.bias_dps[0] * 1000.0f),
-                     (int32_t)(imu_runtime.bias.bias_dps[1] * 1000.0f),
-                     (int32_t)(imu_runtime.bias.bias_dps[2] * 1000.0f),
+                     (int)observed_bias->ready, observed_bias->samples,
+                     observed_bias->rejected_windows, observed_bias->qualified_us,
+                     (int32_t)(observed_bias->bias_dps[0] * 1000.0f),
+                     (int32_t)(observed_bias->bias_dps[1] * 1000.0f),
+                     (int32_t)(observed_bias->bias_dps[2] * 1000.0f),
                      (int32_t)(imu_runtime.last_corrected_gyro[0] * 1000.0f),
                      (int32_t)(imu_runtime.last_corrected_gyro[1] * 1000.0f),
                      (int32_t)(imu_runtime.last_corrected_gyro[2] * 1000.0f));

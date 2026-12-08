@@ -6,6 +6,16 @@ Deliver a no-solder wired/wireless tilt mouse on the Waveshare ESP32-S3-Matrix w
 
 Bluetooth LE HID/HOGP is deferred beyond v0.1.
 
+## Precision research extension of PR #25
+
+The owner's precision-instrument-009 campaign adds opt-in control/touch
+algorithms and reproducible host comparison before physical admission. It
+preserves TM-008 physical corrections and the existing release dependency.
+The campaign is **Experimental / Draft / HOLD**; it does not close TM-009/#9.
+See [integrated profiles and qualification](PRECISION-009.md),
+[replay contract](PRECISION-009-REPLAY.md) and
+[owner-only physical procedure](PRECISION-009-PHYSICAL.md).
+
 ## Dependency graph
 
 ```text

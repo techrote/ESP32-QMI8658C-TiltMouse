@@ -42,6 +42,9 @@ typedef struct {
     uint32_t immediate_failures;
     uint32_t callback_successes;
     uint32_t callback_failures;
+    uint32_t callback_timeouts;
+    uint32_t unexpected_callbacks;
+    bool awaiting_callback;
     uint32_t recovery_attempts;
     uint32_t recovery_successes;
     uint32_t recovery_failures;

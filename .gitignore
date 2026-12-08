@@ -5,6 +5,8 @@
 /sdkconfig.usb-diag.old
 /build-usb-diag/
 /managed_components/
+__pycache__/
+*.pyc
 
 # Secret per-device sender configuration; never commit.
 main/tiltmouse_sender_config.local.h

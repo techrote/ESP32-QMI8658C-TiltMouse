@@ -149,6 +149,27 @@ static void test_quiesce(void)
     assert(tiltmouse_usb_hid_mouse_is_quiesced());
 }
 
+static void test_reconnect_publication_before_service(void)
+{
+    complete_last(true);
+    (void)tiltmouse_usb_hid_mouse_status();
+    event(TINYUSB_EVENT_DETACHED);
+    g.mounted = false;
+    (void)tiltmouse_usb_hid_mouse_status();
+    g.mounted = true;
+    event(TINYUSB_EVENT_ATTACHED);
+    const tm_mouse_report_t move = current(47, -23, 0u);
+    const tm_mouse_publish_result_t first =
+        tiltmouse_usb_hid_mouse_publish(&move, 400u, 400u);
+    assert(first.motion == TM_MOUSE_MOTION_DROPPED);
+    assert(first.reason == TM_MOUSE_REASON_RELEASE_FIRST);
+    assert(g.last[0] == 0u && g.last[1] == 0u && g.last[2] == 0u);
+    complete_last(true);
+    (void)tiltmouse_usb_hid_mouse_status();
+    assert(tiltmouse_usb_hid_mouse_publish(&move, 401u, 401u).motion ==
+        TM_MOUSE_MOTION_ACCEPTED);
+}
+
 int main(void)
 {
     g = (fake_usb_t){.mounted = true, .ready = true, .accept = true};
@@ -162,8 +183,9 @@ int main(void)
     g.sends = 0u;
     test_suspend_resume_neutral_fence();
     test_detach_reconnect_and_failed_completion();
+    test_reconnect_publication_before_service();
     test_quiesce();
     const tm_usb_hid_mouse_status_t status = tiltmouse_usb_hid_mouse_status();
-    assert(status.attaches == 2u && status.resumes == 1u);
+    assert(status.attaches == 3u && status.resumes == 1u);
     return 0;
 }

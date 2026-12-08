@@ -4,6 +4,13 @@ This file is the compact authoritative context for implementation agents. If an 
 
 ## Mission
 
+The owner-requested **PRECISION-INSTRUMENT-RENAISSANCE-009** extends Draft PR #25
+with tested opt-in profiles, shared offline replay, adaptive touch experiments,
+bounded raw capture and transport lifecycle fixes. This campaign name does not
+close release issue TM-009/#9. [Precision programme](docs/PRECISION-009.md)
+is the integration entry point. Reference motion/touch remain default;
+Experimental / Draft / HOLD and the physical stop remain in force.
+
 Create firmware for the Waveshare ESP32-S3-Matrix that behaves as a no-solder tilt mouse. Cursor movement is controlled by board tilt and mouse buttons by grouped capacitive-touch channels.
 
 v0.1 supports two output paths over one transport-neutral logical mouse-report stream:

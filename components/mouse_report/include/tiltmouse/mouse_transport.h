@@ -74,6 +74,10 @@ typedef struct {
     bool dirty;
     bool fault_latched;
     bool quiescing;
+    /* Lifecycle/fault fences require an actually zero-motion all-up packet,
+     * even when the first fresh candidate already has no buttons held. */
+    bool neutral_required;
+    bool pending_neutral;
 } tm_mouse_transport_t;
 
 /* Activating/switching transport fences prior pending reports and starts with
